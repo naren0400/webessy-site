@@ -1,0 +1,32 @@
+{
+  "name": "Webessy Studios",
+  "whatsapp": "+91 80500 82158",
+  "whatsappLink": "https://wa.me/918050082158?text=Hi%2C%20I%20saw%20your%20site%20and%20I%27d%20like%20to%20start%20a%20project",
+  "email": "0400webessy@gmail.com",
+  "instagram": "@0400webessy",
+  "instagramLink": "https://www.instagram.com/0400webessy/",
+  "replyTime": "within 24 hours",
+  "cta": "Start your project",
+  "nav": [
+    {
+      "label": "Services",
+      "url": "/services/"
+    },
+    {
+      "label": "Work",
+      "url": "/work/"
+    },
+    {
+      "label": "Pricing",
+      "url": "/pricing/"
+    },
+    {
+      "label": "About",
+      "url": "/about/"
+    },
+    {
+      "label": "Contact",
+      "url": "/contact/"
+    }
+  ]
+}

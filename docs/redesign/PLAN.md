@@ -1,0 +1,142 @@
+# Webessy v2 — build plan
+
+The real build. No more prototypes. One phase per Claude Code session.
+Claude: read this file first, then only the files the current phase lists. Tick boxes as you finish them.
+
+**Current phase: P1** (Claude updates this line at the end of each phase.)
+
+---------------------------------------------------------------------------------------------------
+## P0 · Setup (Naren does this once, about 10 minutes, no Claude needed)
+
+You use the same tools as before: your `webessy-site` folder, GitHub, Node and Claude Code.
+Nothing new to download except this kit.
+
+1. Open a terminal in your `webessy-site` folder.
+2. Get the Eleventy branch and start a new branch for the redesign:
+   ```
+   git checkout phase0/eleventy
+   git pull
+   git checkout -b redesign
+   ```
+3. Unzip `webessy-redesign-kit.zip` **into that folder** (merge the folders). Say yes when it asks to
+   replace `CLAUDE.md`. (The old one is safe in git; P1 saves a copy.)
+4. Run `npm install` once.
+5. Start Claude Code in the folder: `claude`. Paste the P1 prompt below.
+
+Every later phase: open the folder, `claude`, paste that phase's prompt.
+
+## How to save your usage limit
+- **One phase per session.** When a phase is done, type `/clear` before the next one.
+- **Model:** type `/model`. Use **Opus** for P2, P3, P4, P5, P6 (heavy visual work). Use **Sonnet** for P1, P7, P8, P9.
+- Keep prompts short. Everything Claude needs is in these files, so you never re-explain.
+- Small fixes: describe one thing at a time, e.g. "On the pricing page at 390px the toggle overlaps the title. Fix it."
+- If the limit hits in the middle: next time paste
+  `Continue the current phase in docs/redesign/PLAN.md. Check the files to see what is already done.`
+- Check the site yourself with `npm start` and open http://localhost:8080. Tell Claude what you see. That is cheaper than Claude taking many screenshots.
+- Commit after every phase (Claude suggests the message). If something breaks, you can go back.
+
+---------------------------------------------------------------------------------------------------
+## P1 · Foundation (Sonnet)
+**Prompt:** `Phase P1. Read docs/redesign/PLAN.md (P1) and the files it lists. Give me a short plan, then build when I say go.`
+
+Read: CLAUDE.md, DESIGN.md §1–4 and C12, `studio.json`, `.eleventy.js`, `_src/_includes/*`, `design/prototype/src/util.js` and `style.css` (tokens and nav only).
+- [ ] Save the old instructions: `git show HEAD:CLAUDE.md > docs/old-site/CLAUDE.md`.
+- [ ] Add `'assets'` to the passthrough list in `.eleventy.js`.
+- [ ] `assets/css/tokens.css` (DESIGN §1, §2) and `assets/css/base.css` (reset, type voices, `.sr-only`, focus rings, `.btn--primary`, `.link`).
+- [ ] New layout `_src/_includes/layouts/v2.njk`: head (fonts.css preloads, canonical from `site.url`, OG tags), nav, `{{ content }}`, footer shell, Cloudflare snippet copied exactly from the old pages.
+- [ ] `assets/js/core.js`: the shared clock `WX.onFrame` and splitters from the prototype `util.js`, Lenis start (off with reduced motion), `data-fx` text effects (title, lines, decode, read), visibility pausing.
+- [ ] Nav with all of C12 (glass bar, Solar progress line, sliding active indicator, decode on hover, ember glow on the button, hide on scroll down, phone curtain menu with big staggered links). Keyboard and screen reader friendly. Esc closes the menu.
+- [ ] Page stubs on the new layout, at `_src/v2/`: home, services, work, pricing, about, contact. Each shows its title only. (They move to the real addresses in P9; the old pages stay live until then.)
+- [ ] `npm run build` works, console clean, checked at 390 and 1440.
+
+## P2 · Hero film (Opus)
+**Prompt:** `Phase P2. Read docs/redesign/PLAN.md (P2) and the files it lists. Short plan first.`
+
+Read: DESIGN C2, CONTENT "Hero", `design/prototype/src/hero.js`, `design/prototype/hero-cfg.json`, hero parts of the prototype `style.css` and `body.html`.
+- [ ] Port the hero to `assets/js/hero.js` + `assets/css/hero.css` (frames from `/assets/film/d|m/`).
+- [ ] C2: shorter run (desktop ~150svh, phones ~110svh), even pacing, smoothing rate ~16, crossfade kept.
+- [ ] C2: decode every frame before scrubbing, with a thin loading line. Until ready: frame 1, normal scroll.
+- [ ] Living sun, per-word ink colour by contrast, embers, shooting stars, altitude HUD (ported).
+- [ ] Beats overlap a little; the three lines read in order at both sizes.
+- [ ] Reduced motion: the last frame as a still picture, all text visible.
+- [ ] Checked at 360, 390, 430, 1440. No horizontal scroll. Console clean.
+
+## P3 · Home sections and footer (Opus)
+**Prompt:** `Phase P3. Read docs/redesign/PLAN.md (P3) and the files it lists. Short plan first.`
+
+Read: CONTENT "Home" and "Global", DESIGN §4 and C5, C6, `pricing.json` (teaser only), prototype `app.js` (only the parts named here).
+- [ ] Studio statement (`data-fx="read"`) and the three facts.
+- [ ] Services preview: five service-first cards (name + promise), link to Services.
+- [ ] Work teaser, How it works (4 steps), Pricing teaser (both toggles, odometer), Crew teaser, Vision (short), Let's talk.
+- [ ] Footer: C6 WEBESSY letters rise from behind a horizon line, a sunlight sweep, then hold. Same on phones.
+- [ ] Footer: C5 logo ignition (line draws the 0400 mark, fire fills from the bottom, embers, settles to exact logo colours, then the lockup fades in). Once per visit. Reduced motion: logo just appears.
+- [ ] Footer links: WhatsApp, Email, Instagram, Privacy, Terms, © 2026.
+- [ ] Checked at 390 and 1440. Console clean.
+
+## P4 · Services page (Opus)
+**Prompt:** `Phase P4. Read docs/redesign/PLAN.md (P4) and the files it lists. Short plan first.`
+
+Read: CONTENT "Services page", DESIGN §5 and C3, C4, C7, C8, prototype `app.js` (stage shader only).
+- [ ] Title block. Five chapters on one pinned WebGL stage. **The service is the headline**; the element is a small signature (Devanagari name + element word in its colour).
+- [ ] Each chapter's service motif from DESIGN §5 (web page wireframe; reels on the wind; heating film frame; self-typing search; route across the terrain).
+- [ ] C7 real fire: upward-advected noise, narrowing tongues, one black→red→orange→yellow-white ramp, slow flicker, heat shimmer, long-life embers, no bright seams.
+- [ ] C8 real earth: ridged-noise terrain, low warm sun hillshade, ochre contours (every fifth stronger), slow sunrise sweep, slight tilt. Plain WebGL, no Three.js.
+- [ ] C4: "The vision" is the last section before Let's talk.
+- [ ] Phones: each chapter still clear without the pin if needed. Reduced motion: still pictures.
+- [ ] One WebGL scene on screen at a time. JS under 150 KB. Checked at 390 and 1440.
+
+## P5 · Pricing page (Opus)
+**Prompt:** `Phase P5. Read docs/redesign/PLAN.md (P5) and the files it lists. Short plan first.`
+
+Read: CONTENT "Pricing page", DESIGN C1, C10, `pricing.json`.
+- [ ] Every price and row rendered from `pricing.json` (no numbers typed into templates).
+- [ ] C10 toggle "Website · one-time" / "Social media · per month" with the sliding Solar pill. Works with keyboard; both sets readable without JavaScript.
+- [ ] C10 desktop: pinned levels (LEVEL 01 → 05), the spotlight moves plan to plan, rows draw in one by one, odometer prices. No snapping, no scroll-jacking.
+- [ ] C10 phones: swipe row of plan cards with snap, odometer on each card, the full table below.
+- [ ] C1: best-for lines, footnotes, the glossary "What these words mean".
+- [ ] Website notes: startups, 45 days, Care ₹699.
+- [ ] Checked at 360, 390, 1440. Table never wider than the screen. AA everywhere.
+
+## P6 · About and the crew (Opus)
+**Prompt:** `Phase P6. Read docs/redesign/PLAN.md (P6) and the files it lists. Short plan first.`
+
+Read: CONTENT "About page", DESIGN C9, C11, prototype credits code.
+- [ ] Studio intro. C11: one full-screen title card per founder (name huge, role, 2–3 lines, light sweep).
+- [ ] C11: classic end credits roll, scroll-linked, departments, last line "Starring: Your business".
+- [ ] C9: on phones nothing slides sideways; only opacity, blur and a small upward move.
+- [ ] Vision (long) and "What you can count on".
+- [ ] No photos until Naren sends real ones. Checked at 390 and 1440.
+
+## P7 · Work, Contact, legal, 404 (Sonnet)
+**Prompt:** `Phase P7. Read docs/redesign/PLAN.md (P7) and the files it lists. Short plan first.`
+
+Read: CONTENT "Work", "Contact", "404"; old `WEBSITE-CONTENT.md` (Work section only); old `js/sections.js` (the two forms only); `_src/privacy.njk`, `_src/terms.njk`.
+- [ ] Work: Yauvana case study with the `images/work/` pictures copied to `assets/img/work/`.
+- [ ] Contact: Let's talk, WhatsApp first, email, Instagram, the short form (Web3Forms, honeypot, 3-second rule, plain error lines, inputs 16px+).
+- [ ] Privacy and Terms on the v2 layout, updated for the new services (social, ads, SEO). Ask Naren where the old wording no longer fits.
+- [ ] 404 "Lost in space" with `<base href="/">`.
+
+## P8 · Quality pass (Sonnet)
+**Prompt:** `Phase P8. Read docs/redesign/PLAN.md (P8). Check every v2 page against the list and fix what fails.`
+- [ ] Every text/background pair AA (work the numbers out). Focus visible everywhere.
+- [ ] 360, 390, 430, 1440: no sideways scroll, no text under 14px on phones, taps 44px.
+- [ ] Reduced motion on every page. No JavaScript: content still readable.
+- [ ] Per page JS under 150 KB, CSS under 60 KB (hero frames excluded). Images have width, height, alt, lazy.
+- [ ] Titles, meta descriptions, OG image, canonical on every page. No "small businesses" anywhere.
+- [ ] List every remaining `[CONFIRM]` and `[TODO]` for Naren.
+
+## P9 · Launch (Sonnet)
+**Prompt:** `Phase P9. Read docs/redesign/PLAN.md (P9). Plan first and wait for my go.`
+- [ ] Move the v2 pages from `/v2/` to the real addresses; old site files removed from the build.
+- [ ] GitHub Actions workflow: build with Eleventy and publish `_site` to GitHub Pages (keeps `CNAME`).
+- [ ] `sitemap.xml`, `robots.txt` for the new pages; `node tools/set-domain.js` run.
+- [ ] Naren merges `redesign` into `main` himself after checking the preview.
+
+---------------------------------------------------------------------------------------------------
+## Optional · a real fire video from Flow
+The shader fire (P4) comes first. If you still want real flames, make a loop in Flow and give it to Claude:
+> Pure black background. A single wide bed of real flames, filmed straight on, burning steadily upward.
+> Natural orange and yellow fire with deep red edges, slow realistic flicker, small embers rising and
+> drifting. No logs, no people, no smoke clouds, no text. Locked-off camera, no movement. Seamless loop.
+
+Download it at 1080p and put it in `assets/video/`. Claude blends it in with screen blending, so the black disappears.
