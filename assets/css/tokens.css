@@ -1,0 +1,58 @@
+/* Webessy v2 tokens (DESIGN.md §1 and §2).
+   Every colour, font and size on the site comes from here. Nothing else sets a colour.
+   Contrast (worked out): Cloud on Space 17:1 · Quiet on Space 8.3:1 · Solar on Space 6.3:1 ·
+   Ochre on Space 9.2:1 · Cobalt-lite on Space 6.2:1 · Space on Solar 6.3:1 · Space on Solar-hi 7.1:1 ·
+   Cloud on Cobalt 5.5:1 · Cobalt on Space 3.1:1 (big shapes only, never small text). */
+:root {
+  color-scheme: dark;
+
+  /* ---- colour: one dark base, five element colours */
+  --space: #07080D;        /* Akasha · the background of every page */
+  --cloud: #EEEDE8;        /* Vayu · all text */
+  --cobalt: #1558C9;       /* Jala · big shapes, water; never small text */
+  --cobalt-lite: #5B8DEB;  /* Jala · links and small text on dark */
+  --solar: #FF561D;        /* Agni · the one button, one accent word per heading, sparks */
+  --solar-hi: #FF6B37;     /* button hover (Space text on it) */
+  --ochre: #E0A54A;        /* Prithvi · labels, prices, contour lines */
+  --star: #B8C8F0;         /* Akasha marks */
+  --surface: #12141B;      /* raised areas */
+  --quiet: #A3A7B2;        /* secondary text */
+  --line: rgba(238, 237, 232, .14);    /* hairlines */
+  --line-2: rgba(238, 237, 232, .4);   /* outlines that must be seen (3.4:1 on Space, the 3:1 a control's edge needs) */
+
+  /* the same colours as plain numbers, for see-through versions: rgb(var(--solar-rgb) / .2) */
+  --space-rgb: 7 8 13;
+  --cloud-rgb: 238 237 232;
+  --solar-rgb: 255 86 29;
+  --shade-rgb: 0 0 0;      /* drop shadows only */
+
+  /* ---- type (DESIGN §2) */
+  --sans: "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --hud: "Michroma", "Eurostile", "Archivo", sans-serif;
+  --deva: "Tiro Devanagari Sanskrit", "Noto Serif Devanagari", "Kohinoor Devanagari", serif;
+
+  --fs-body: 17px;
+  --fs-lead: clamp(18px, 1.45vw, 21px);
+  --fs-statement: clamp(28px, 3.9vw, 66px);
+  --fs-h3: clamp(26px, 2.6vw, 40px);
+  --fs-h2: clamp(44px, 7.4vw, 132px);
+  --fs-power: min(14.4vw, 26svh);
+  --fs-label: 12px;        /* Michroma: 12px on desktop, 14px on phones (below) */
+
+  /* ---- space and layers */
+  --pad: clamp(16px, 4.4vw, 72px);
+  --gl: max(var(--pad), env(safe-area-inset-left, 0px));    /* left gutter, notch-safe */
+  --gr: max(var(--pad), env(safe-area-inset-right, 0px));   /* right gutter, notch-safe */
+  --nav-h: 64px;
+  --z-menu: 48;
+  --z-nav: 50;
+  --z-skip: 200;
+
+  /* ---- motion */
+  --ease: cubic-bezier(.16, 1, .3, 1);
+}
+
+/* On phones nothing is under 14px, labels included. */
+@media (max-width: 759px) {
+  :root { --fs-label: 14px; }
+}

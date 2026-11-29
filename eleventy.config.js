@@ -7,7 +7,10 @@
    server files) is copied into _site/ unchanged, at the same addresses as before. */
 
 // Copied as they are. Folders are copied whole.
+// 'assets' is the redesign (v2): its css, js, fonts, film frames and pictures.
+// The other folders belong to the old site, which stays until launch.
 const COPY = [
+  'assets',
   'css', 'js', 'fonts', 'images', 'frames',
   'favicon.ico', 'favicon.svg', 'apple-touch-icon.png',
   'robots.txt', 'sitemap.xml', 'CNAME', '.htaccess',

@@ -1,0 +1,26 @@
+{# The footer shell, used by every v2 page. P3 builds the finished footer on this (the WEBESSY letters
+   and the logo ignition). The line, the links and "© 2026 Webessy Studios" are from CONTENT.md "Global"
+   and _data/studio.json. Privacy and Terms are the old pages until P7 moves them to the v2 layout. -#}
+{% set base = urlBase or "" %}
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot__line">Bengaluru, India. Working with businesses anywhere.</p>
+    <nav class="foot__nav" aria-label="Footer">
+      {% for item in studio.nav %}
+      <a href="{{ base + item.url }}">{{ item.label }}</a>
+      {% endfor %}
+    </nav>
+    <div class="foot__contact">
+      <a href="{{ studio.whatsappLink }}" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="mailto:{{ studio.email }}">Email</a>
+      <a href="{{ studio.instagramLink }}" target="_blank" rel="noopener">Instagram</a>
+    </div>
+    <p class="foot__legal">
+      <span>© 2026 Webessy Studios</span>
+      <span aria-hidden="true">·</span>
+      <a href="/privacy.html">Privacy</a>
+      <span aria-hidden="true">·</span>
+      <a href="/terms.html">Terms</a>
+    </p>
+  </div>
+</footer>

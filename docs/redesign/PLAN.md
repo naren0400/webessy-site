@@ -3,7 +3,7 @@
 The real build. No more prototypes. One phase per Claude Code session.
 Claude: read this file first, then only the files the current phase lists. Tick boxes as you finish them.
 
-**Current phase: P1** (Claude updates this line at the end of each phase.)
+**Current phase: P2** (Claude updates this line at the end of each phase.)
 
 ---------------------------------------------------------------------------------------------------
 ## P0 · Setup (Naren does this once, about 10 minutes, no Claude needed)
@@ -37,20 +37,20 @@ Every later phase: open the folder, `claude`, paste that phase's prompt.
 
 ---------------------------------------------------------------------------------------------------
 ## P1 · Foundation (Sonnet)
-**Prompt:** `Phase P1. Read docs/redesign/PLAN.md (P1) and the files it lists. Give me a short plan, then build when I say go.`
+**Prompt:** `Phase P1. Read docs/redesign/PLAN.md (P1) and the files it lists. Build it now, no plan.`
 
 Read: CLAUDE.md, DESIGN.md §1–4 and C12, `studio.json`, `.eleventy.js`, `_src/_includes/*`, `design/prototype/src/util.js` and `style.css` (tokens and nav only).
-- [ ] Save the old instructions: `git show HEAD:CLAUDE.md > docs/old-site/CLAUDE.md`.
-- [ ] Add `'assets'` to the passthrough list in `.eleventy.js`.
-- [ ] `assets/css/tokens.css` (DESIGN §1, §2) and `assets/css/base.css` (reset, type voices, `.sr-only`, focus rings, `.btn--primary`, `.link`).
-- [ ] New layout `_src/_includes/layouts/v2.njk`: head (fonts.css preloads, canonical from `site.url`, OG tags), nav, `{{ content }}`, footer shell, Cloudflare snippet copied exactly from the old pages.
-- [ ] `assets/js/core.js`: the shared clock `WX.onFrame` and splitters from the prototype `util.js`, Lenis start (off with reduced motion), `data-fx` text effects (title, lines, decode, read), visibility pausing.
-- [ ] Nav with all of C12 (glass bar, Solar progress line, sliding active indicator, decode on hover, ember glow on the button, hide on scroll down, phone curtain menu with big staggered links). Keyboard and screen reader friendly. Esc closes the menu.
-- [ ] Page stubs on the new layout, at `_src/v2/`: home, services, work, pricing, about, contact. Each shows its title only. (They move to the real addresses in P9; the old pages stay live until then.)
-- [ ] `npm run build` works, console clean, checked at 390 and 1440.
+- [x] Save the old instructions: `git show HEAD:CLAUDE.md > docs/old-site/CLAUDE.md`. (Done from commit `b5c51bc` instead: HEAD already holds the v2 instructions.)
+- [x] Add `'assets'` to the passthrough list in `.eleventy.js`. (The file is `eleventy.config.js`.)
+- [x] `assets/css/tokens.css` (DESIGN §1, §2) and `assets/css/base.css` (reset, type voices, `.sr-only`, focus rings, `.btn--primary`, `.link`). Also `frame.css` (nav, phone menu, footer shell) and `stub.css` (temporary, delete with the last stub).
+- [x] New layout `_src/_includes/layouts/v2.njk`: head (fonts.css preloads, canonical from `site.url`, OG tags), nav, `{{ content }}`, footer shell, Cloudflare snippet copied exactly from the old pages. (Its parts are in `_src/_includes/v2/`: head, nav, footer, mark. A page can add `css:` and `js:` lists in its front matter.)
+- [x] `assets/js/core.js`: the shared clock `WX.onFrame` and splitters from the prototype `util.js`, Lenis start (off with reduced motion), `data-fx` text effects (title, lines, decode, read), visibility pausing. (Also `rise` and `ignite`, `WX.visible`, `WX.scrollTo`, `WX.lock`, ember sparks on `data-embers` buttons.)
+- [x] Nav with all of C12 (glass bar, Solar progress line, sliding active indicator, decode on hover, ember glow on the button, hide on scroll down, phone curtain menu with big staggered links). Keyboard and screen reader friendly. Esc closes the menu. (Behaviour is in `assets/js/nav.js`.)
+- [x] Page stubs on the new layout, at `_src/v2/`: home, services, work, pricing, about, contact. Each shows its title only. (They move to the real addresses in P9; the old pages stay live until then.) (`_src/v2/v2.json` sets `urlBase: "/v2"` so the nav links work now. At P9 the pages move out of the folder and the prefix goes away by itself.)
+- [x] `npm run build` works, console clean, checked at 390 and 1440. (Also 360, 430, reduced motion, no JavaScript. Chrome only.)
 
 ## P2 · Hero film (Opus)
-**Prompt:** `Phase P2. Read docs/redesign/PLAN.md (P2) and the files it lists. Short plan first.`
+**Prompt:** `Phase P2. Read docs/redesign/PLAN.md (P2) and the files it lists. Build it now, no plan.`
 
 Read: DESIGN C2, CONTENT "Hero", `design/prototype/src/hero.js`, `design/prototype/hero-cfg.json`, hero parts of the prototype `style.css` and `body.html`.
 - [ ] Port the hero to `assets/js/hero.js` + `assets/css/hero.css` (frames from `/assets/film/d|m/`).
@@ -62,7 +62,7 @@ Read: DESIGN C2, CONTENT "Hero", `design/prototype/src/hero.js`, `design/prototy
 - [ ] Checked at 360, 390, 430, 1440. No horizontal scroll. Console clean.
 
 ## P3 · Home sections and footer (Opus)
-**Prompt:** `Phase P3. Read docs/redesign/PLAN.md (P3) and the files it lists. Short plan first.`
+**Prompt:** `Phase P3. Read docs/redesign/PLAN.md (P3) and the files it lists. Build it now, no plan.`
 
 Read: CONTENT "Home" and "Global", DESIGN §4 and C5, C6, `pricing.json` (teaser only), prototype `app.js` (only the parts named here).
 - [ ] Studio statement (`data-fx="read"`) and the three facts.
@@ -74,7 +74,7 @@ Read: CONTENT "Home" and "Global", DESIGN §4 and C5, C6, `pricing.json` (teaser
 - [ ] Checked at 390 and 1440. Console clean.
 
 ## P4 · Services page (Opus)
-**Prompt:** `Phase P4. Read docs/redesign/PLAN.md (P4) and the files it lists. Short plan first.`
+**Prompt:** `Phase P4. Read docs/redesign/PLAN.md (P4) and the files it lists. Build it now, no plan.`
 
 Read: CONTENT "Services page", DESIGN §5 and C3, C4, C7, C8, prototype `app.js` (stage shader only).
 - [ ] Title block. Five chapters on one pinned WebGL stage. **The service is the headline**; the element is a small signature (Devanagari name + element word in its colour).
@@ -86,7 +86,7 @@ Read: CONTENT "Services page", DESIGN §5 and C3, C4, C7, C8, prototype `app.js`
 - [ ] One WebGL scene on screen at a time. JS under 150 KB. Checked at 390 and 1440.
 
 ## P5 · Pricing page (Opus)
-**Prompt:** `Phase P5. Read docs/redesign/PLAN.md (P5) and the files it lists. Short plan first.`
+**Prompt:** `Phase P5. Read docs/redesign/PLAN.md (P5) and the files it lists. Build it now, no plan.`
 
 Read: CONTENT "Pricing page", DESIGN C1, C10, `pricing.json`.
 - [ ] Every price and row rendered from `pricing.json` (no numbers typed into templates).
@@ -98,7 +98,7 @@ Read: CONTENT "Pricing page", DESIGN C1, C10, `pricing.json`.
 - [ ] Checked at 360, 390, 1440. Table never wider than the screen. AA everywhere.
 
 ## P6 · About and the crew (Opus)
-**Prompt:** `Phase P6. Read docs/redesign/PLAN.md (P6) and the files it lists. Short plan first.`
+**Prompt:** `Phase P6. Read docs/redesign/PLAN.md (P6) and the files it lists. Build it now, no plan.`
 
 Read: CONTENT "About page", DESIGN C9, C11, prototype credits code.
 - [ ] Studio intro. C11: one full-screen title card per founder (name huge, role, 2–3 lines, light sweep).
@@ -108,7 +108,7 @@ Read: CONTENT "About page", DESIGN C9, C11, prototype credits code.
 - [ ] No photos until Naren sends real ones. Checked at 390 and 1440.
 
 ## P7 · Work, Contact, legal, 404 (Sonnet)
-**Prompt:** `Phase P7. Read docs/redesign/PLAN.md (P7) and the files it lists. Short plan first.`
+**Prompt:** `Phase P7. Read docs/redesign/PLAN.md (P7) and the files it lists. Build it now, no plan.`
 
 Read: CONTENT "Work", "Contact", "404"; old `WEBSITE-CONTENT.md` (Work section only); old `js/sections.js` (the two forms only); `_src/privacy.njk`, `_src/terms.njk`.
 - [ ] Work: Yauvana case study with the `images/work/` pictures copied to `assets/img/work/`.

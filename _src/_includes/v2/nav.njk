@@ -1,0 +1,29 @@
+{# The nav: the glass bar and the phone menu. One copy, used by every v2 page. The links, the button
+   text and the WhatsApp address come from _data/studio.json.
+   urlBase is "/v2" while the v2 pages live in _src/v2/ (set in _src/v2/v2.json). After launch it is empty. -#}
+{% set base = urlBase or "" %}
+<header class="nav" id="nav">
+  <a class="nav__mark" href="{{ base }}/" aria-label="Webessy Studios, home">{% include "v2/mark.njk" %}</a>
+  <nav class="nav__links" aria-label="Main">
+    {% for item in studio.nav %}
+    {% set href = base + item.url %}
+    <a href="{{ href }}"{% if page.url.startsWith(href) %} aria-current="page"{% endif %}>{{ item.label }}</a>
+    {% endfor %}
+    <span class="nav__ind" aria-hidden="true"></span>
+  </nav>
+  <a class="btn btn--primary btn--sm nav__cta" href="{{ studio.whatsappLink }}" target="_blank" rel="noopener" data-embers>{{ studio.cta }}</a>
+  <button class="nav__menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu"><span class="t-open">Menu</span><span class="t-close">Close</span></button>
+  <span class="nav__progress" aria-hidden="true"><i></i></span>
+</header>
+
+<div class="menu" id="menu">
+  <div class="menu__curtain" aria-hidden="true"></div>
+  <nav class="menu__panel" aria-label="Menu">
+    <ul class="menu__links">
+      {% for item in studio.nav %}
+      <li><a href="{{ base + item.url }}" style="--i:{{ loop.index0 }}"><span class="menu__n" aria-hidden="true">0{{ loop.index }}</span>{{ item.label }}</a></li>
+      {% endfor %}
+    </ul>
+    <a class="btn btn--primary" href="{{ studio.whatsappLink }}" target="_blank" rel="noopener">{{ studio.cta }}</a>
+  </nav>
+</div>

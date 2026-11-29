@@ -63,7 +63,8 @@ Explain everything to Naren in simple, plain English. Short sentences.
 
 ## How we work (Naren has limited usage, so be economical)
 1. One phase per session. Start by reading `docs/redesign/PLAN.md`, then only the files that phase lists.
-2. Give a short plan (5–10 lines). For big phases wait for "go"; for small fixes just do it.
+2. No plans and no waiting for approval: build straight away. Ask only when something is truly blocked
+   (missing copy, a file that is not there). Launch (P9) is the one phase that waits for "go".
 3. Build, then check at 390px and 1440px, console clean. Don't loop on screenshots: one check, fix, done.
 4. Tick the phase checklist in PLAN.md, and tell Naren in plain English what changed and which files.
    Suggest a commit message. Don't commit.

@@ -1,0 +1,118 @@
+/* Webessy v2 page frame: the glass nav (C12), the phone menu, the footer shell.
+   Loaded on every page. The behaviour is in nav.js. */
+
+/* ------------------------------------------------------------ the glass bar (the only glass on the site) */
+.nav {
+  position: fixed; z-index: var(--z-nav);
+  top: calc(10px + env(safe-area-inset-top, 0px));
+  left: max(10px, env(safe-area-inset-left, 0px));
+  right: calc(max(10px, env(safe-area-inset-right, 0px)) + var(--sbw, 0px));
+  height: var(--nav-h);
+  display: flex; align-items: center; gap: 20px; padding: 0 10px 0 20px;
+  border: 1px solid rgb(var(--cloud-rgb) / .1); border-radius: 18px;
+  background: rgb(var(--space-rgb) / .72);
+  -webkit-backdrop-filter: blur(18px) saturate(150%); backdrop-filter: blur(18px) saturate(150%);
+  box-shadow: 0 20px 50px -30px rgb(var(--shade-rgb) / .8);
+  transition: transform .6s var(--ease);
+}
+.nav.is-hidden { transform: translateY(calc(-100% - 24px - env(safe-area-inset-top, 0px))); }   /* hides on scroll down */
+
+.nav__mark { display: flex; align-items: center; flex: none; height: 44px; padding: 0 4px; }
+.nav__mark svg { display: block; height: 20px; width: auto; }
+
+.nav__links { position: relative; display: flex; gap: 30px; margin-left: auto; }
+.nav__links a {
+  position: relative; display: grid; align-items: center; min-height: 44px;
+  color: var(--cloud); text-decoration: none; white-space: nowrap;
+  font: 400 var(--fs-label)/1 var(--hud); letter-spacing: .18em; text-transform: uppercase;
+}
+/* nav.js scrambles the letters on hover. This hidden copy holds the width, so the links never shuffle. */
+.nav__links a[data-t]::before { content: attr(data-t); grid-area: 1 / 1; visibility: hidden; }
+.nav__links a > [aria-hidden] { grid-area: 1 / 1; }
+/* Without nav.js the current page still gets its line. */
+.nav:not(.is-fx) .nav__links a[aria-current="page"]::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 6px; height: 2px; background: var(--solar);
+}
+/* One line that slides to the link you point at, and back to the current page. */
+.nav__ind {
+  position: absolute; left: 0; bottom: 6px; width: 1px; height: 2px; pointer-events: none;
+  background: var(--solar); transform-origin: 0 50%;
+  transform: translateX(var(--x, 0px)) scaleX(var(--w, 0)); opacity: 0;
+  transition: transform .55s var(--ease), opacity .3s;
+}
+.nav__ind.is-on { opacity: 1; }
+.nav__ind.no-slide { transition: opacity .3s; }   /* appear in place, do not slide in from the last spot */
+
+/* the Solar scroll-progress line on the lower edge */
+.nav__progress { position: absolute; left: 18px; right: 18px; bottom: -1px; height: 2px; overflow: hidden; pointer-events: none; }
+.nav__progress i { position: absolute; inset: 0; background: var(--solar); transform-origin: 0 50%; transform: scaleX(0); will-change: transform; }
+
+.nav__menu {
+  display: none; margin-left: auto; min-height: 44px; padding: 0 18px 0 calc(18px + .2em);
+  border: 1px solid var(--line-2); border-radius: 999px; background: transparent; cursor: pointer;
+  color: var(--cloud); font: 400 var(--fs-label)/1 var(--hud); letter-spacing: .2em; text-transform: uppercase;
+}
+.nav__menu .t-close, .nav__menu[aria-expanded="true"] .t-open { display: none; }
+.nav__menu[aria-expanded="true"] .t-close { display: inline; }
+
+@media (max-width: 980px) {
+  .nav { gap: 12px; padding: 0 8px 0 16px; }
+  .nav__links, .nav__cta { display: none; }
+  .nav__menu { display: inline-flex; align-items: center; }
+  html:not(.js) .nav__menu { display: none; }   /* no script, no menu: the footer lists every page */
+}
+
+/* ------------------------------------------------------------ the phone menu: a curtain, then big links one by one */
+.menu {
+  position: fixed; inset: 0; z-index: var(--z-menu);
+  visibility: hidden; pointer-events: none; transition: visibility 0s .7s;
+}
+.menu.is-open { visibility: visible; pointer-events: auto; transition: visibility 0s; }
+.menu__curtain {
+  position: absolute; inset: 0; background: var(--space);
+  transform: translateY(-101%); transition: transform .6s var(--ease);
+}
+.menu__curtain::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; background: var(--solar); }
+.menu.is-open .menu__curtain { transform: none; transition-duration: .75s; }
+.menu__panel {
+  position: relative; height: 100%; overflow-y: auto; overscroll-behavior: contain;
+  display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 44px;
+  padding: calc(var(--nav-h) + 40px + env(safe-area-inset-top, 0px)) var(--gr) calc(40px + env(safe-area-inset-bottom, 0px)) var(--gl);
+}
+.menu__links li { overflow: hidden; }                       /* the mask the links rise out of */
+.menu.is-settled .menu__links li { overflow: visible; }     /* once they have risen, so focus rings are not clipped */
+.menu__links a {
+  display: flex; align-items: baseline; gap: 16px; min-height: 44px; padding: 6px 0;
+  color: var(--cloud); text-decoration: none; text-transform: uppercase;
+  font-weight: 850; font-stretch: 100%; font-size: clamp(40px, 11vw, 76px); line-height: 1; letter-spacing: -.035em;
+  transform: translateY(105%); transition: transform .35s var(--ease);
+}
+.menu.is-open .menu__links a { transform: none; transition: transform .8s var(--ease) calc(.28s + var(--i) * .07s); }
+.menu__n { font: 400 var(--fs-label)/1 var(--hud); letter-spacing: .2em; color: var(--ochre); }
+.menu .btn { opacity: 0; transition: opacity .3s; }
+.menu.is-open .btn { opacity: 1; transition: opacity .6s .75s; }
+
+/* ------------------------------------------------------------ footer shell (P3 builds the finished footer on this) */
+.foot {
+  position: relative; z-index: 1; background: var(--space); border-top: 1px solid var(--line);
+  padding-top: clamp(48px, 6vw, 96px); padding-bottom: calc(32px + env(safe-area-inset-bottom, 0px));
+}
+.foot__line { font-size: var(--fs-lead); line-height: 1.4; max-width: 28em; }
+.foot__nav, .foot__contact { display: flex; flex-wrap: wrap; gap: 0 28px; margin-top: 20px; }
+.foot__nav a, .foot__contact a {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px;
+  color: var(--cloud); text-decoration: none;
+}
+.foot__nav a { font: 400 var(--fs-label)/1 var(--hud); letter-spacing: .18em; text-transform: uppercase; }
+.foot__legal {
+  display: flex; flex-wrap: wrap; align-items: center; column-gap: 10px;
+  margin-top: 28px; padding-top: 12px; border-top: 1px solid var(--line);
+  color: var(--quiet); font-size: 14px; line-height: 1.5;
+}
+.foot__legal a {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px;
+  color: var(--cloud); text-decoration: none;
+}
+@media (hover: hover) {
+  .foot a:hover { color: var(--solar); }
+}

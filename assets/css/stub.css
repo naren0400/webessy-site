@@ -1,0 +1,6 @@
+/* Temporary: the page stubs in _src/v2/ show their title and nothing else.
+   Delete this file when the last stub has been replaced (P2 to P7). */
+.stub {
+  min-height: 100svh; display: grid; align-content: center;
+  padding-top: calc(var(--nav-h) + 48px); padding-bottom: 48px;
+}
