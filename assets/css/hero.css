@@ -48,7 +48,7 @@
   background: linear-gradient(to top, rgb(var(--space-rgb) / .6), rgb(var(--space-rgb) / 0));
 }
 .hero__shade { position: absolute; inset: 0; z-index: 5; background: var(--space); opacity: 0; pointer-events: none; }
-/* C2: the thin loading line. It fills while the frames are decoded, then fades. */
+/* C2: the thin loading line. It fills while the frames' files arrive and the first of them are decoded, then fades. */
 .hero__load {
   position: absolute; z-index: 4; left: 0; right: 0; bottom: var(--low); height: 2px;
   pointer-events: none; transition: opacity .8s .3s;

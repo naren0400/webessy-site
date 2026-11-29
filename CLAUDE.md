@@ -59,12 +59,15 @@ Explain everything to Naren in simple, plain English. Short sentences.
 - Motion: only `transform` and `opacity` in loops; canvases/WebGL pause when off screen; one WebGL
   scene per screen; everything respects `prefers-reduced-motion` (then: still pictures, no splitting).
 - Performance budget per page (excluding hero frames): JS under 150 KB, CSS under 60 KB.
-  Hero frames load progressively; the film does not scrub until its frames are decoded.
+  Hero frames load progressively; the film does not scrub until its first window
+  of frames is decoded. Only a moving window of ~20 full frames (+ small copies) is held decoded (memory).
 
 ## How we work (Naren has limited usage, so be economical)
 1. One phase per session. Start by reading `docs/redesign/PLAN.md`, then only the files that phase lists.
 2. No plans and no waiting for approval: build straight away. Ask only when something is truly blocked
    (missing copy, a file that is not there). Launch (P9) is the one phase that waits for "go".
 3. Build, then check at 390px and 1440px, console clean. Don't loop on screenshots: one check, fix, done.
+   Keep testing short (Naren's usage limit): no long measurement runs, device imitation sweeps or
+   repeated benchmarks unless Naren asks. Aim to finish a phase well under 200k tokens.
 4. Tick the phase checklist in PLAN.md, and tell Naren in plain English what changed and which files.
    Suggest a commit message. Don't commit.

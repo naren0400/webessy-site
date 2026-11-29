@@ -88,7 +88,8 @@ Effects are illustrations of the idea; they show no invented numbers or results.
   **"Social media · per month"**. Copy in CONTENT.md.
 - **C2 Hero faster, not a slideshow.** Shorter run (desktop ~150svh, phones ~110svh, was 240), even pacing
   (drop the prototype's slow 4-part pacing), faster catch-up (smoothing rate ~16, was 10), crossfade between
-  frames kept, and **decode every frame first** (`createImageBitmap` or `img.decode()`) with a thin loading
+  frames kept, and **decode the first window of frames first, then keep a moving window of ~20 decoded
+  frames plus small copies for fast scrolling (memory: 135 MB desktop, 62 MB phone)** (`createImageBitmap` or `img.decode()`) with a thin loading
   line; until ready, show frame 1 and let the page scroll normally. Beats overlap a little more.
 - **C3 Services: impetus on the service**, not on "Agni, Vayu". Element = signature (see §5).
 - **C4 The vision goes last** on the Services page (and a short version near the end of Home and on About):

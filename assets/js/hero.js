@@ -5,11 +5,12 @@
    embers swirl round the cursor, shooting stars cross the sky. Every word picks its colour (Cloud, Space or
    Solar) from the picture behind it, so it always passes contrast.
 
-   C2, faster and not a slideshow: every frame is fetched and decoded before the film follows the scroll,
-   and a thin Solar line along the bottom of the hero shows how far that has got. Until then the hero holds
-   frame 1, the lines still change with the scroll, and the page scrolls as normal. Then the film moves
-   evenly with the scroll over a short run (150svh, phones 110svh: see hero.css), catches up quickly (RATE)
-   and crossfades between frames.
+   C2, faster and not a slideshow: every frame's file is fetched, and the first frames decoded, before the
+   film follows the scroll; a thin Solar line along the bottom of the hero shows how far that has got. Until
+   then the hero holds frame 1, the lines still change with the scroll, and the page scrolls as normal. Then
+   the film moves evenly with the scroll over a short run (150svh, phones 110svh: see hero.css), catches up
+   quickly (RATE) and crossfades between frames. Older iPhones cannot hold all 120 frames decoded, so only
+   a window of them travels with the film, plus small stand-ins for fast scrolling.
 
    Also here: the opening title card ("A Webessy Studios production", first visit in a tab).
    With reduced motion this script does nothing: hero.css shows one still picture and all the words. */
@@ -202,17 +203,44 @@
     });
   }
 
-  /* ------------------------------------------------------------ frames: fetch and decode all of them, then play */
-  // Chrome, Edge, Firefox: fetch + createImageBitmap (decoded off the main thread, drawn without a hitch).
-  // Safari and every iPhone browser, and pages opened from disk: plain pictures and img.decode().
-  // All 120 decoded frames take about 690 MB (desktop) or 315 MB (phone). Where the browser says the device
-  // has little memory, frames after the first are decoded smaller.
-  var BITMAPS = !/Apple/.test(navigator.vendor || '') && location.protocol !== 'file:' &&
-    typeof fetch === 'function' && typeof createImageBitmap === 'function';
+  /* ------------------------------------------------------------ frames: keep every file, decode only some */
+  // All 120 files are fetched and kept as they are (about 5 MB desktop, 3 MB phone). All of them decoded would
+  // take 690 MB (desktop) or 315 MB (phone), too much for older iPhones. So only these are held decoded:
+  //   a window of HOLD full-size frames that travels with the film: the frame on screen, the way to where the
+  //   scroll is, more ahead of it and a few behind. The rest are let go with close().
+  //   stand-ins: every STEP-th frame at a third of the size, made once and kept. While the film races (a
+  //   flick, a jump) faster than frames can be decoded, they carry it: no waiting, never blank.
+  // Together about 135 MB (desktop) or 60 MB (phone).
+  // Decoding, without holding up the page:
+  //   Chrome and Edge: createImageBitmap(file).
+  //   Safari, every iPhone browser, Firefox (there createImageBitmap(file) is reported to hold up the page):
+  //   img.decode(), then createImageBitmap(img), so the frame can still be closed.
+  //   Pages opened from disk (no fetch): plain pictures.
+  var HOLD = 20, BEHIND = 4, STEP = 4;   // full-size frames held; how many of them behind; a stand-in every STEP-th
+  function hasStandIn(k) { return k % STEP === 0 || k === N - 1; }
+  var STAND = HC.pick.map(function (p, k) { return k; }).filter(hasStandIn);
+  var FETCH = location.protocol !== 'file:' && typeof fetch === 'function';
+  var BITMAP = typeof createImageBitmap === 'function';
+  var DIRECT = FETCH && BITMAP && /Google/.test(navigator.vendor || '');
+  var DECODERS = DIRECT ? 4 : 3;         // frames decoding at the same time
   var L = null, firstDone = null, firstFrame = new Promise(function (res) { firstDone = res; });
   var tcv = document.createElement('canvas'), tctx = tcv.getContext('2d', { willReadFrequently: true });
   function pad(n) { return ('00' + n).slice(-3); }
-  function free(src) { if (src && src.close) src.close(); }
+  function path(job, k) { return '/assets/film/' + job.cfg.dir + '/' + pad(k + 1) + '.webp'; }
+  function free(src) {   // let a decoded frame go
+    if (!src) return;
+    if (src.close) src.close();
+    else if (src.getContext) src.width = src.height = 0;
+    else { src.onload = src.onerror = null; src.removeAttribute('src'); }
+  }
+  function standIn(job, src) {   // a copy a third of the size
+    var c = document.createElement('canvas');
+    c.width = Math.round(job.cfg.w / 3); c.height = Math.round(job.cfg.h / 3);
+    var x = c.getContext('2d', { willReadFrequently: true });   // never read: this keeps the full frame off the graphics card
+    x.imageSmoothingQuality = 'high';
+    x.drawImage(src, 0, 0, c.width, c.height);
+    return c;
+  }
   function picture(url) {
     return new Promise(function (res, rej) {
       var im = new Image();
@@ -222,62 +250,136 @@
       im.src = url;
     });
   }
-  function get(job, k) {
-    var url = '/assets/film/' + job.cfg.dir + '/' + pad(k + 1) + '.webp';
-    if (!BITMAPS) return picture(url);
-    var small = job.scale < 1 && k > 0 ?
-      { resizeWidth: Math.round(job.cfg.w * job.scale), resizeHeight: Math.round(job.cfg.h * job.scale), resizeQuality: 'high' } : undefined;
-    return fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); })
-      .then(function (blob) { return createImageBitmap(blob, small); })
-      .catch(function () { return picture(url); });
-  }
-  function keep(job, k, src) {   // store the frame and its small copy for the word colours
-    job.store[k] = src;
+  function thumb(job, k, src) {   // the small copy of a frame, for the word colours: made once, then kept
+    if (job !== L || job.thumbs[k]) return;
     try {
       tctx.drawImage(src, 0, 0, TW, TH);
       job.thumbs[k] = tctx.getImageData(0, 0, TW, TH).data;
     } catch (e) { /* opened from disk: the canvas may not be read, so the words keep the colour they have */ }
   }
-  function work(job) {
-    if (job !== L || job.next >= N) return;
-    var k = job.next++;
-    get(job, k).then(function (src) {
-      if (job !== L) { free(src); return; }
-      keep(job, k, src);
-    }, function () { /* a frame that will not load: the frame next to it stands in */ }).then(function () {
+  function fromPicture(job, k, file) {   // through an <img>: Safari, Firefox, from disk, and if the direct way fails
+    var url = file ? URL.createObjectURL(file) : path(job, k);
+    function done() { if (file) URL.revokeObjectURL(url); }
+    return picture(url).then(function (im) {
+      thumb(job, k, im);
+      if (!file || !BITMAP) return im;
+      return createImageBitmap(im).then(function (bm) { free(im); return bm; }, function () { return im; });
+    }).then(function (src) { done(); return src; }, function (e) { done(); throw e; });
+  }
+  function decode(job, k, forWindow) {
+    var file = job.file[k], began = performance.now();
+    job.busy[k] = true; job.working++;
+    if (forWindow) job.coming++;
+    (file && DIRECT ? createImageBitmap(file).catch(function () { return fromPicture(job, k, file); }) : fromPicture(job, k, file))
+      .then(function (src) {
+        if (job !== L) { free(src); return; }
+        job.lag += (Math.min(0.25, (performance.now() - began) / 1000) - job.lag) * 0.2;   // how long a frame takes here
+        thumb(job, k, src);
+        if (hasStandIn(k) && !job.small[k]) job.small[k] = standIn(job, src);
+        if (job.held < HOLD && (forWindow || job.keep[k])) { job.store[k] = src; job.held++; } else free(src);
+        if (Math.abs(k - cur) < STEP) dirty = true;   // it may sharpen the picture on screen
+      })
+      .catch(function () { job.bad[k] = true; /* a frame that will not load: the frames next to it stand in */ })
+      .then(function () {
+        if (job !== L) return;
+        job.busy[k] = false; job.working--;
+        if (forWindow) job.coming--;
+        if (k === 0) { dirty = true; firstDone(); }
+        pump(job); progress(job);
+      });
+  }
+  function letGo(job) {   // close the held frame furthest from the film that the window no longer asks for
+    var far = -1, most = -1;
+    for (var k = 0; k < N; k++) if (job.store[k] && !job.keep[k] && Math.abs(k - cur) > most) { most = Math.abs(k - cur); far = k; }
+    if (far < 0) return false;
+    free(job.store[far]); job.store[far] = null; job.held--;
+    return true;
+  }
+  function pump(job) {   // start decoding what is missing, a few frames at a time
+    if (job !== L || (job.ready && job.racing)) return;   // racing: decoding now would only slow the film down
+    var i, k;
+    for (i = 0; i < job.want.length && job.working < DECODERS; i++) {   // the window, never holding more than HOLD
+      k = job.want[i];
+      if (job.store[k] || job.busy[k] || job.bad[k] || job.file[k] === undefined) continue;
+      if (job.held + job.coming >= HOLD && !letGo(job)) break;
+      decode(job, k, true);
+    }
+    for (i = 0; i < STAND.length && job.working < DECODERS; i++) {      // then the stand-ins (all made while loading)
+      k = STAND[i];
+      if (!job.small[k] && !job.busy[k] && !job.bad[k] && job.file[k] !== undefined) decode(job, k, false);
+    }
+  }
+  // The window: the full-size frames to hold, the most urgent first. at: the film now; to: where the scroll is.
+  function plan(job, at, to) {
+    var want = [], keep = new Uint8Array(N), a = Math.floor(at), z = Math.floor(to), way = z < a ? -1 : 1, k, i;
+    function add(k) { if (k >= 0 && k < N && !keep[k] && want.length < HOLD) { keep[k] = 1; want.push(k); } }
+    add(a); add(a + 1); add(z); add(z + 1);                                     // on screen now, and where it is going
+    for (k = a + way; (z - k) * way > 0 && want.length < HOLD - BEHIND; k += way) add(k);       // the way there
+    for (i = 1; i < N && want.length < HOLD - BEHIND; i++) add(z + dir * i);    // ahead of the scroll
+    for (i = 1; i <= BEHIND; i++) add(a - dir * i);                             // a few behind, in case it turns round
+    for (i = 1; i < N && want.length < HOLD; i++) { add(z + dir * i); add(a - dir * i); }       // near an end: use the room left
+    job.want = want; job.keep = keep;
+  }
+  function steer(at, to) {   // move the window when the film or the scroll has moved on, or has stopped racing
+    var key = Math.floor(at) + ' ' + Math.floor(to) + ' ' + dir + ' ' + L.racing;
+    if (key === L.key) return;
+    L.key = key;
+    plan(L, at, to); pump(L); progress(L);
+  }
+  // The loading line: the files, then the first window and the stand-ins. Then the film follows the scroll.
+  function progress(job) {
+    if (job.ready) return;
+    var n = job.want.filter(function (k) { return job.store[k] || job.bad[k]; }).length;
+    var s = STAND.filter(function (k) { return job.small[k] || job.bad[k]; }).length;
+    var all = job.got === N && n === job.want.length && s === STAND.length;
+    job.p = all ? 1 : Math.max(job.p, (job.got + n + s) / (N + HOLD + STAND.length));
+    loadLine.style.setProperty('--p', job.p.toFixed(3));
+    if (all) { job.ready = true; dirty = true; hero.classList.add('is-ready'); loadLine.classList.add('is-done'); loadEnd(); }
+  }
+  function pull(job) {   // fetch the files, six at a time: the window's first, then the rest in order
+    if (job !== L) return;
+    var k = -1, i;
+    for (i = 0; i < job.want.length && k < 0; i++) if (!job.asked[job.want[i]]) k = job.want[i];
+    for (i = 0; i < N && k < 0; i++) if (!job.asked[i]) k = i;
+    if (k < 0) return;
+    job.asked[k] = true;
+    function arrived(file) {
       if (job !== L) return;
-      job.done++;
-      if (k === 0) { dirty = true; firstDone(); }
-      loadLine.style.setProperty('--p', (job.done / N).toFixed(3));
-      if (job.done === N) { job.ready = true; hero.classList.add('is-ready'); loadLine.classList.add('is-done'); loadEnd(); }
-      work(job);
-    });
+      job.file[k] = file; job.got++;
+      pump(job); progress(job); pull(job);
+    }
+    (FETCH ? fetch(path(job, k)).then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); }) : Promise.resolve(null))
+      .then(arrived, function () { arrived(null); });   // no file: decoding tries the address as a picture
   }
   function load(set) {
-    if (L) { L.store.forEach(free); L.store.length = 0; }
+    if (L) { L.store.forEach(free); L.small.forEach(free); L.store.length = L.small.length = 0; }
     SET = set; CFG = HC[set];
-    var s = 192 / Math.max(CFG.w, CFG.h), bytes = CFG.w * CFG.h * 4 * N, mem = navigator.deviceMemory || 8;
+    var s = 192 / Math.max(CFG.w, CFG.h);
     TW = tcv.width = Math.round(CFG.w * s); TH = tcv.height = Math.round(CFG.h * s);
-    L = { cfg: CFG, store: new Array(N), thumbs: new Array(N), next: 0, done: 0, ready: false,
-      scale: Math.min(1, Math.sqrt((mem <= 2 ? 150e6 : mem <= 4 ? 400e6 : 800e6) / bytes)) };
+    L = { cfg: CFG, file: [], asked: [], got: 0, store: [], small: [], busy: [], bad: [], thumbs: [], held: 0, working: 0,
+      coming: 0, lag: 0.05, racing: false, want: [], keep: null, key: '', p: 0, ready: false };
     hero.classList.remove('is-ready'); loadLine.classList.remove('is-done'); loadLine.style.setProperty('--p', '0');
-    liveReady = false; cur = 0; dirty = true;
-    for (var w = 0; w < 6; w++) work(L);
+    liveReady = false; cur = 0; aim = 0; dir = 1; speed = 0; dirty = true;
+    plan(L, 0, 0);
+    for (var w = 0; w < 6; w++) pull(L);
   }
+  function shot(k) { return L.store[k] || L.small[k]; }   // the frame if it is held, else its stand-in
   function nearest(k) {
-    var st = L.store;
-    if (st[k]) return k;
-    for (var d = 1; d < N; d++) { if (st[k - d]) return k - d; if (st[k + d]) return k + d; }
+    if (shot(k)) return k;
+    for (var d = 1; d < N; d++) { if (shot(k - d)) return k - d; if (shot(k + d)) return k + d; }
     return -1;
   }
-  function drawFilm(f) {
-    var a = nearest(Math.floor(f)); if (a < 0) return;
-    var b = nearest(Math.min(N - 1, Math.floor(f) + 1)), t = f - Math.floor(f);
+  function drawFilm(f) {   // film position f: the frames either side of it, crossfaded
+    var a = Math.floor(f), b = a + 1, t = 0;
+    while (a >= 0 && !shot(a)) a--;
+    while (b < N && !shot(b)) b++;
+    if (a >= 0 && b < N && b - a <= STEP) t = (f - a) / (b - a);
+    else { a = b = nearest(Math.round(f)); if (a < 0) return; }
     camera(0, 0);
     var z = view.zoom * dpr, dw = CFG.w * z, dh = CFG.h * z, x = -view.ox * z, y = -view.oy * z;
-    fctx.globalAlpha = 1; fctx.drawImage(L.store[a], x, y, dw, dh);
+    fctx.globalAlpha = 1; fctx.drawImage(shot(a), x, y, dw, dh);
     var fade = t > 0.02 && b !== a;
-    if (fade) { fctx.globalAlpha = t; fctx.drawImage(L.store[b], x, y, dw, dh); fctx.globalAlpha = 1; }
+    if (fade) { fctx.globalAlpha = t; fctx.drawImage(shot(b), x, y, dw, dh); fctx.globalAlpha = 1; }
     paintInks(a, fade ? b : -1);
   }
 
@@ -525,26 +627,37 @@
 
   /* ------------------------------------------------------------ the one loop (on the shared clock) */
   var cur = 0, alive = false, arrived = 0, t0 = performance.now(), lastShade = -1, cueGone = false;
+  // for the window of decoded frames: where the scroll was heading (aim), which way (dir) and how fast the
+  // film moves (speed, frames a second)
+  var aim = 0, dir = 1, speed = 0;
   WX.onFrame(function (dt, T, now) {
     var sy = window.scrollY;
     if (sy > heroEnd() + 10) {   // the page has covered the hero: nothing to draw until it comes back
       if (alive) { alive = false; hero.classList.remove('alive'); }
       if (L.ready && cur !== N - 1) { cur = N - 1; dirty = true; }
+      speed = 0; L.racing = false; steer(N - 1, N - 1);   // the window waits at the end of the film
       return;
     }
     var fe = filmEnd(), sh = Math.round(smooth(fe, fe + H * 0.95, sy) * 1000) / 1000;
     if (sh !== lastShade) { shade.style.opacity = sh; lastShade = sh; }
 
-    // The words follow the scroll. The picture follows it smoothly, once every frame is ready (until then, frame 1).
+    // The words follow the scroll. The picture follows it smoothly, once the film is loaded (until then, frame 1).
     var g = goal();
+    if ((g - aim) * dir > 0) aim = g;                              // which way the scroll is going
+    else if (Math.abs(g - aim) > 0.75) { dir = -dir; aim = g; }    // it has really turned round
     if (go) { for (var i = 0; i < 3; i++) setBeat(i, g >= BEATS[i][0] && g < BEATS[i][1]); }
     if (cue && (sy > 30) !== cueGone) { cueGone = sy > 30; cue.classList.toggle('is-gone', cueGone); }
+    var was = cur;
     if (L.ready) {
       var nc = cur + (g - cur) * (1 - Math.exp(-dt * RATE));
       if (Math.abs(g - nc) < 0.01) nc = g;
       if (nc !== cur) { cur = nc; dirty = true; }
     }
-    if (dirty && L.store[0]) { dirty = false; drawFilm(cur); hud(cur); }
+    speed += (Math.abs(cur - was) / Math.max(dt, 0.008) - speed) * Math.min(1, dt * 15);
+    // racing: more than 1.5 frames go by in the time one takes to decode (under 1 ends it)
+    L.racing = speed * L.lag / DECODERS > (L.racing ? 1 : 1.5);
+    if (dirty && (L.ready || L.store[0])) { dirty = false; drawFilm(cur); hud(cur); }
+    steer(cur, g);
 
     var atEnd = liveReady && L.ready && cur >= N - 1.02;
     if (atEnd && !alive) { alive = true; arrived = now; hero.classList.add('alive'); }
@@ -627,5 +740,6 @@
   })();
 
   // For checks (P8): what the hero is doing right now.
-  WX.state.hero = { get ready() { return !!(L && L.ready); }, get frame() { return cur; }, get alive() { return alive; }, get set() { return SET; } };
+  WX.state.hero = { get ready() { return !!(L && L.ready); }, get frame() { return cur; }, get alive() { return alive; }, get set() { return SET; },
+    get held() { return L ? L.held : 0; } };   // frames held decoded
 })();
