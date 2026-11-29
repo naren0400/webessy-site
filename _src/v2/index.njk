@@ -2,7 +2,66 @@
 layout: layouts/v2.njk
 title: "Webessy Studios · Digital marketing agency"
 description: "[TODO: meta description for Home, written in P8]"
+css: ["/assets/css/hero.css"]
+js: ["/assets/js/hero.js"]
 ---
-<div class="stub wrap">
-  <h1 class="power">Home</h1>
+{# Home. The hero (the ascent) is P2: hero.js plays the film, hero.css lays it out. The words are CONTENT.md
+   "Home" (Hero) and "Global" (the opening title card). The sections after the hero come in P3: the first
+   of them keeps the class hero-next, which slides it up over the hero. -#}
+{% set base = urlBase or "" %}
+<div class="intro" id="intro" aria-hidden="true">
+  <p class="intro__line">A Webessy Studios production</p>
+</div>
+{# Seen in this tab already: no title card, and no flash of it before hero.js runs. #}
+<script>try{if(sessionStorage.getItem('wx-intro')==='1')document.getElementById('intro').className+=' is-gone'}catch(e){}</script>
+
+<div class="hero-wrap" id="heroWrap">
+  <div class="hero" id="hero">
+    <canvas class="hero__layer" id="hFrames" aria-hidden="true"></canvas>
+    <canvas class="hero__layer hero__live" id="hLive" aria-hidden="true"></canvas>
+    <canvas class="hero__layer hero__live" id="hFx" aria-hidden="true"></canvas>
+    <div class="hero__veil" aria-hidden="true"></div>
+    <div class="hero__floor" aria-hidden="true"></div>
+
+    <div class="beat beat--1" id="beat1">
+      <p class="hud-kicker"><span class="ink" data-ink="small">Webessy Studios · Digital marketing agency</span></p>
+      <h1 class="b1">
+        <span class="b1__big"><span class="ink" data-ink="big" data-split>Dominate</span></span>
+        <span class="b1__thin"><span class="ink" data-ink="big" data-split>your business game.</span></span>
+      </h1>
+    </div>
+
+    <div class="beat beat--2" id="beat2">
+      <p class="b2">
+        <span class="b2__thin"><span class="ink" data-ink="big" data-split>Rise above</span></span>
+        <span class="b2__big"><span class="ink" data-ink="big" data-split>the competition.</span></span>
+      </p>
+    </div>
+
+    <div class="beat beat--3" id="beat3" tabindex="-1">
+      <p class="b3">
+        <span class="b3__big"><span class="ink" data-ink="big" data-split>Lead your</span></span>
+        <span class="b3__big"><span class="ink" data-ink="accent" data-split>industry.</span></span>
+      </p>
+      <p class="b3__sub"><span class="ink" data-ink="small">Give your business an unfair advantage online.</span></p>
+      <div class="b3__cta">
+        <a class="btn btn--primary" href="{{ studio.whatsappLink }}" target="_blank" rel="noopener" data-embers>{{ studio.cta }}</a>
+        <a class="link ink b3__more" data-ink="small" href="{{ base }}/services/">See what we do</a>
+      </div>
+    </div>
+
+    <div class="hud" aria-hidden="true">
+      <p class="hud__label"><span class="ink" data-ink="small">Altitude</span></p>
+      <p class="hud__value"><span class="ink" data-ink="small"><b id="altV">001.2</b> km</span></p>
+      <p class="hud__layer"><span class="ink" data-ink="small" id="altL">Troposphere</span></p>
+    </div>
+    <a class="cue" id="cue" href="#studio"><span class="ink" data-ink="small"><span class="cue__t">Scroll to ascend</span><i aria-hidden="true"></i></span></a>
+    <span class="hero__load" id="hLoad" aria-hidden="true"><i></i></span>
+    <div class="hero__shade" id="hShade" aria-hidden="true"></div>
+  </div>
+</div>
+
+{# Until P3: something to slide up over the hero, so the end of the climb can be seen and checked. #}
+<div class="hero-next stub wrap" id="studio">
+  <p class="label">[TODO: P3 builds the home sections here, starting with the studio statement]</p>
 </div>

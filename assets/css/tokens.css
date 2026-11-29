@@ -46,6 +46,7 @@
   --nav-h: 64px;
   --z-menu: 48;
   --z-nav: 50;
+  --z-intro: 120;          /* the opening title card covers the nav too */
   --z-skip: 200;
 
   /* ---- motion */

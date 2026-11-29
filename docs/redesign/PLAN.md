@@ -3,7 +3,7 @@
 The real build. No more prototypes. One phase per Claude Code session.
 Claude: read this file first, then only the files the current phase lists. Tick boxes as you finish them.
 
-**Current phase: P2** (Claude updates this line at the end of each phase.)
+**Current phase: P3** (Claude updates this line at the end of each phase.)
 
 ---------------------------------------------------------------------------------------------------
 ## P0 · Setup (Naren does this once, about 10 minutes, no Claude needed)
@@ -53,13 +53,14 @@ Read: CLAUDE.md, DESIGN.md §1–4 and C12, `studio.json`, `.eleventy.js`, `_src
 **Prompt:** `Phase P2. Read docs/redesign/PLAN.md (P2) and the files it lists. Build it now, no plan.`
 
 Read: DESIGN C2, CONTENT "Hero", `design/prototype/src/hero.js`, `design/prototype/hero-cfg.json`, hero parts of the prototype `style.css` and `body.html`.
-- [ ] Port the hero to `assets/js/hero.js` + `assets/css/hero.css` (frames from `/assets/film/d|m/`).
-- [ ] C2: shorter run (desktop ~150svh, phones ~110svh), even pacing, smoothing rate ~16, crossfade kept.
-- [ ] C2: decode every frame before scrubbing, with a thin loading line. Until ready: frame 1, normal scroll.
-- [ ] Living sun, per-word ink colour by contrast, embers, shooting stars, altitude HUD (ported).
-- [ ] Beats overlap a little; the three lines read in order at both sizes.
-- [ ] Reduced motion: the last frame as a still picture, all text visible.
-- [ ] Checked at 360, 390, 430, 1440. No horizontal scroll. Console clean.
+- [x] Port the hero to `assets/js/hero.js` + `assets/css/hero.css` (frames from `/assets/film/d|m/`). (The markup is in `_src/v2/index.njk`; `hero-cfg.json` now lives inside hero.js. The opening title card "A Webessy Studios production" came with it: first visit in a tab, any key, tap or scroll skips it.)
+- [x] C2: shorter run (desktop ~150svh, phones ~110svh), even pacing, smoothing rate ~16, crossfade kept.
+- [x] C2: decode every frame before scrubbing, with a thin loading line. Until ready: frame 1, normal scroll. (A Solar line along the bottom of the hero. The lines still change with the scroll while it loads. Where the browser reports little memory, frames are decoded smaller.)
+- [x] Living sun, per-word ink colour by contrast, embers, shooting stars, altitude HUD (ported). (The colour picking now reads small copies of each frame made while decoding, never the big canvas. Words over mixed cloud and sky also get a soft halo of the opposite colour, as strong as needed; small text always has one. A soft dark fade along the bottom keeps the altitude readout legible over bright cloud.)
+- [x] Beats overlap a little; the three lines read in order at both sizes. (Line 1 to frame 24, line 2 from 27 to 84, line 3 from 88.)
+- [x] Reduced motion: the last frame as a still picture, all text visible. (Same for no JavaScript.)
+- [x] Checked at 360, 390, 430, 1440. No horizontal scroll. Console clean. (Every word measured from screenshot pixels at four points of the climb: all pass AA. Also checked: the Safari/iPhone loading path, a slow network, the title card, keyboard.)
+- The first section after the hero keeps the class `hero-next`: it slides up over the hero (P3 replaces the placeholder there).
 
 ## P3 · Home sections and footer (Opus)
 **Prompt:** `Phase P3. Read docs/redesign/PLAN.md (P3) and the files it lists. Build it now, no plan.`
