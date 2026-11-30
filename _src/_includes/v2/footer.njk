@@ -1,20 +1,42 @@
-{# The footer shell, used by every v2 page. P3 builds the finished footer on this (the WEBESSY letters
-   and the logo ignition). The line, the links and "© 2026 Webessy Studios" are from CONTENT.md "Global"
-   and _data/studio.json. Privacy and Terms are the old pages until P7 moves them to the v2 layout. -#}
+{# The footer, on every v2 page. foot.js plays it, once per page view:
+   C5 the 0400 mark is drawn by a thin line of light, fills with fire from the bottom, throws a few embers and
+      settles to its exact colours; then the rest of the lockup ("THE WEBESSY STUDIOS") fades in.
+   C6 at the very bottom the WEBESSY letters rise one by one from behind a thin horizon line, a sunlight sweep
+      crosses them, then they hold still.
+   Reduced motion or no script: everything is simply there. The logo is webessy-logo.svg exactly: the digits
+   inline (v2/digits.njk, the fire needs their shapes), the name as /assets/img/lockup-name.svg, both in the
+   lockup's own coordinates, so they line up. Words: CONTENT.md "Global" and _data/studio.json.
+   Privacy and Terms are the old pages until P7 moves them to the v2 layout. -#}
 {% set base = urlBase or "" %}
 <footer class="foot">
-  <div class="wrap">
-    <p class="foot__line">Bengaluru, India. Working with businesses anywhere.</p>
-    <nav class="foot__nav" aria-label="Footer">
-      {% for item in studio.nav %}
-      <a href="{{ base + item.url }}">{{ item.label }}</a>
-      {% endfor %}
-    </nav>
-    <div class="foot__contact">
-      <a href="{{ studio.whatsappLink }}" target="_blank" rel="noopener">WhatsApp</a>
-      <a href="mailto:{{ studio.email }}">Email</a>
-      <a href="{{ studio.instagramLink }}" target="_blank" rel="noopener">Instagram</a>
+  <div class="wrap foot__grid">
+    <div class="ign" role="img" aria-label="0400, The Webessy Studios">
+      <svg class="ign__mark" viewBox="346.7 200 521.6 323.472" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+        <g class="ign__solid">
+{% include "v2/digits.njk" %}
+        </g>
+      </svg>
+      <img class="ign__name" src="/assets/img/lockup-name.svg" width="522" height="323" alt="" loading="lazy" decoding="async">
     </div>
+    <div class="foot__info">
+      <p class="foot__line">Bengaluru, India. Working with businesses anywhere.</p>
+      <nav class="foot__nav" aria-label="Footer">
+        {% for item in studio.nav %}
+        <a href="{{ base + item.url }}">{{ item.label }}</a>
+        {% endfor %}
+      </nav>
+      <div class="foot__contact">
+        <a href="{{ studio.whatsappLink }}" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="mailto:{{ studio.email }}">Email</a>
+        <a href="{{ studio.instagramLink }}" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+  </div>
+  <div class="foot__rise" aria-hidden="true">
+    <p class="foot__word">Webessy</p>
+    <i class="foot__horizon"></i>
+  </div>
+  <div class="wrap">
     <p class="foot__legal">
       <span>© 2026 Webessy Studios</span>
       <span aria-hidden="true">·</span>

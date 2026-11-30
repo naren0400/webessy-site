@@ -1,5 +1,5 @@
 /* Webessy core: loaded on every page, after lenis.min.js.
-   The one animation clock, smooth scroll, the text splitters and the data-fx text effects.
+   The one animation clock, smooth scroll, the text splitters, the data-fx text effects and the odometer.
    Other scripts use window.WX. With reduced motion there is no smooth scroll and no splitting:
    the page stays plain. If the head script took "js" away (we were too slow), nothing here runs. */
 (function () {
@@ -239,6 +239,36 @@
     });
   }
 
+  /* ------------------------------------------------------------ odometer: prices roll up digit by digit */
+  // <span class="odo" data-odo>₹9,999</span>: every digit becomes a reel of 0 to 9 that rolls to its number when
+  // the price comes into view, or when roll() is called (a toggle showing it again: from0 starts from 0 again).
+  // Screen readers get the plain price. Nothing is split with reduced motion.
+  function odo(node) {
+    if (node.__odo) return node.__odo;
+    var text = textOf(node), sr = el('span', 'sr-only'), vis = el('span', 'odo__v'), reels = [];
+    sr.textContent = text; vis.setAttribute('aria-hidden', 'true');
+    Array.from(text).forEach(function (ch) {
+      if (ch < '0' || ch > '9') { vis.appendChild(document.createTextNode(ch)); return; }
+      var reel = el('span', 'reel'), inn = el('span', 'reel__in');
+      for (var d = 0; d < 10; d++) { var s = el('span'); s.textContent = d; inn.appendChild(s); }
+      inn.style.setProperty('--d', (reels.length * 0.08).toFixed(2) + 's');
+      inn.__to = +ch; reel.appendChild(inn); vis.appendChild(reel); reels.push(inn);
+    });
+    node.textContent = ''; node.appendChild(sr); node.appendChild(vis);
+    return (node.__odo = { reels: reels });
+  }
+  function roll(node, from0) {
+    if (RM) return;
+    var o = odo(node);
+    if (from0) {
+      node.classList.add('odo-snap');
+      o.reels.forEach(function (r) { r.style.transform = 'none'; });
+      void node.offsetWidth;   // the reels are at 0 now, so the roll below is animated
+      node.classList.remove('odo-snap');
+    }
+    o.reels.forEach(function (r) { r.style.transform = 'translateY(' + (-r.__to) + 'em)'; });
+  }
+
   /* ------------------------------------------------------------ embers on buttons marked data-embers (mouse devices) */
   var fine = !!(window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches);
   if (fine && !RM) {
@@ -261,7 +291,7 @@
     clamp: clamp, smooth: smooth, rand: rand, lerp: lerp,
     onFrame: onFrame, visible: visible,
     scrollTo: scrollTo, lock: lock, unlock: unlock,
-    split: split, splitLines: splitLines, prepDecode: prepDecode, decode: decode, reveal: reveal
+    split: split, splitLines: splitLines, prepDecode: prepDecode, decode: decode, reveal: reveal, odo: odo, roll: roll
   };
 
   /* ------------------------------------------------------------ data-fx text effects */
@@ -355,6 +385,18 @@
         r.lit = n;
       });
     });
+  }
+
+  // odometers: ready at once, rolling when they come into view (a price in a hidden panel rolls when shown)
+  var odos = RM ? [] : $('[data-odo]');
+  if (odos.length) {
+    try {
+      odos.forEach(odo);
+      var odoIO = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { odoIO.unobserve(e.target); roll(e.target); } });
+      }, { rootMargin: '0px 0px -8% 0px' }) : null;
+      odos.forEach(function (n) { if (odoIO) odoIO.observe(n); else roll(n); });
+    } catch (err) { if (window.console) console.error(err); }
   }
 
   window.dispatchEvent(new Event('wx:ready'));

@@ -3,7 +3,7 @@
 The real build. No more prototypes. One phase per Claude Code session.
 Claude: read this file first, then only the files the current phase lists. Tick boxes as you finish them.
 
-**Current phase: P3** (Claude updates this line at the end of each phase.)
+**Current phase: P4** (Claude updates this line at the end of each phase.)
 
 ---------------------------------------------------------------------------------------------------
 ## P0 · Setup (Naren does this once, about 10 minutes, no Claude needed)
@@ -66,13 +66,13 @@ Read: DESIGN C2, CONTENT "Hero", `design/prototype/src/hero.js`, `design/prototy
 **Prompt:** `Phase P3. Read docs/redesign/PLAN.md (P3) and the files it lists. Build it now, no plan.`
 
 Read: CONTENT "Home" and "Global", DESIGN §4 and C5, C6, `pricing.json` (teaser only), prototype `app.js` (only the parts named here).
-- [ ] Studio statement (`data-fx="read"`) and the three facts.
-- [ ] Services preview: five service-first cards (name + promise), link to Services.
-- [ ] Work teaser, How it works (4 steps), Pricing teaser (both toggles, odometer), Crew teaser, Vision (short), Let's talk.
-- [ ] Footer: C6 WEBESSY letters rise from behind a horizon line, a sunlight sweep, then hold. Same on phones.
-- [ ] Footer: C5 logo ignition (line draws the 0400 mark, fire fills from the bottom, embers, settles to exact logo colours, then the lockup fades in). Once per visit. Reduced motion: logo just appears.
-- [ ] Footer links: WhatsApp, Email, Instagram, Privacy, Terms, © 2026.
-- [ ] Checked at 390 and 1440. Console clean.
+- [x] Studio statement (`data-fx="read"`) and the three facts. (It is the `hero-next` section, with a soft top edge over the sun.)
+- [x] Services preview: five service-first cards (name + promise), link to Services. (Five big rows; the element is the small signature on the right, and a line in its colour draws under each row.)
+- [x] Work teaser, How it works (4 steps), Pricing teaser (both toggles, odometer), Crew teaser, Vision (short), Let's talk. (Work: one Yauvana picture in `assets/img/work/` and the line "A scroll-driven image sequence..." from the old Yauvana copy. How it works: contour lines and the flight line. Pricing: prices from pricing.json, the toggle is a keyboard tab pair; without script both sets show. The odometer now lives in core.js (`data-odo`, `WX.roll`) for P5. Let's talk is a partial, `v2/talk.njk`, for P4 too. "Read the vision" links to `/services/#vision`: P4 gives that section `id="vision"`.)
+- [x] Footer: C6 WEBESSY letters rise from behind a horizon line, a sunlight sweep, then hold. Same on phones. (At the very bottom of the footer; the word is sized to the width. Behaviour in `assets/js/foot.js`, on every page.)
+- [x] Footer: C5 logo ignition (line draws the 0400 mark, fire fills from the bottom, embers, settles to exact logo colours, then the lockup fades in). Once per visit. Reduced motion: logo just appears. ("Once per visit" is built as once per page view, the first time the logo is in view. The name part is `assets/img/lockup-name.svg`, cut from the logo file with its colours unchanged. Fire colours are new `--fire-*` tokens.)
+- [x] Footer links: WhatsApp, Email, Instagram, Privacy, Terms, © 2026. (Plus the five pages, as before.)
+- [x] Checked at 390 and 1440. Console clean. (No sideways scroll, no phone text under 14px, toggle by click and arrow keys, reduced motion: nothing armed or split. Home page CSS 55.6 KB, JS 107.6 KB.)
 
 ## P4 · Services page (Opus)
 **Prompt:** `Phase P4. Read docs/redesign/PLAN.md (P4) and the files it lists. Build it now, no plan.`

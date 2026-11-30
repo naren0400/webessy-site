@@ -19,11 +19,18 @@
   --quiet: #A3A7B2;        /* secondary text */
   --line: rgba(238, 237, 232, .14);    /* hairlines */
   --line-2: rgba(238, 237, 232, .4);   /* outlines that must be seen (3.4:1 on Space, the 3:1 a control's edge needs) */
+  /* fire (Agni), effects only, never text: one temperature ramp, black, deep red, red, Solar, gold, yellow-white.
+     The footer logo ignition and the sparks read these (foot.js). */
+  --fire-deep: #5C0B03;
+  --fire-red: #B8240A;
+  --fire-gold: #FFB04A;
+  --fire-white: #FFF0D4;
 
   /* the same colours as plain numbers, for see-through versions: rgb(var(--solar-rgb) / .2) */
   --space-rgb: 7 8 13;
   --cloud-rgb: 238 237 232;
   --solar-rgb: 255 86 29;
+  --ochre-rgb: 224 165 74;
   --shade-rgb: 0 0 0;      /* drop shadows only */
 
   /* ---- type (DESIGN §2) */

@@ -1,0 +1,27 @@
+{# "Let's talk": the last section of a page, just above the footer (Home, and Services in P4).
+   Words: CONTENT.md "Home"; contact details from _data/studio.json. foot.js lights it: sparks rise from
+   the bottom (more of them around the button while it is pointed at) and a low sun comes up behind it.
+   Styles are in frame.css. -#}
+<section class="talk" id="talk" aria-labelledby="talkH">
+  <canvas class="talk__fire" aria-hidden="true"></canvas>
+  <div class="talk__sun" aria-hidden="true"></div>
+  <div class="wrap talk__grid">
+    <div>
+      <h2 class="talk__h" id="talkH" data-fx="ignite">Let’s <span class="accent">talk.</span></h2>
+      <p class="lead talk__lead">Tell us about your business on WhatsApp. You will hear back within 24 hours.</p>
+      <p class="talk__cta"><a class="btn btn--primary btn--xl" href="{{ studio.whatsappLink }}" target="_blank" rel="noopener" data-embers>{{ studio.cta }}</a></p>
+    </div>
+    <div class="talk__side">
+      <ol class="talk__steps">
+        <li><span class="talk__n" aria-hidden="true">01</span>You message us.</li>
+        <li><span class="talk__n" aria-hidden="true">02</span>We reply within 24 hours.</li>
+        <li><span class="talk__n" aria-hidden="true">03</span>You get a written quote.</li>
+      </ol>
+      <dl class="talk__reach">
+        <div><dt class="label">WhatsApp</dt><dd><a class="link" href="{{ studio.whatsappLink }}" target="_blank" rel="noopener">{{ studio.whatsapp }}</a></dd></div>
+        <div><dt class="label">Email</dt><dd><a class="link" href="mailto:{{ studio.email }}">{{ studio.email }}</a></dd></div>
+        <div><dt class="label">Instagram</dt><dd><a class="link" href="{{ studio.instagramLink }}" target="_blank" rel="noopener">{{ studio.instagram }}</a></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>

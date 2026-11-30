@@ -184,10 +184,20 @@ main:focus { outline: none; }   /* only the skip link puts focus here */
   18%  { opacity: 1; color: var(--solar-hi); text-shadow: 0 0 28px rgb(var(--solar-rgb) / .9); }
   30%  { opacity: .35; }
   42%  { opacity: 1; color: var(--solar); text-shadow: 0 0 18px rgb(var(--solar-rgb) / .7); }
-  100% { opacity: 1; color: var(--cloud); text-shadow: 0 0 0 rgb(var(--solar-rgb) / 0); }
+  100% { opacity: 1; color: var(--to, var(--cloud)); text-shadow: 0 0 0 rgb(var(--solar-rgb) / 0); }
 }
+.accent { --to: var(--solar); }   /* an accent word cools to Solar, not Cloud */
 .js:not(.rm) [data-fx="ignite"] .ch { opacity: 0; }
 .js:not(.rm) [data-fx="ignite"].is-in .ch { animation: ignite 1.6s var(--d, 0s) both ease-out; }
+
+/* odometer: core.js turns [data-odo] prices into reels of digits that roll up when they come into view.
+   Screen readers get the plain price. Without script or with reduced motion the price is plain text. */
+.odo { font-variant-numeric: tabular-nums; }
+.odo__v { display: inline-flex; align-items: flex-end; line-height: 1; }
+.reel { display: inline-block; height: 1em; overflow: hidden; }
+.reel__in { display: flex; flex-direction: column; transition: transform 1.8s var(--ease) var(--d, 0s); }
+.reel__in > span { display: block; height: 1em; line-height: 1; }
+.odo-snap .reel__in { transition: none; }
 
 /* ------------------------------------------------------------ page change: a short fade and lift (browsers that can) */
 @media (prefers-reduced-motion: no-preference) {
