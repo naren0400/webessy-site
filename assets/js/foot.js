@@ -5,8 +5,10 @@
      embers, then it settles to its exact colours and "THE WEBESSY STUDIOS" fades in.
    - C6 WEBESSY: the word is sized to the width; its letters rise one by one from behind the horizon line and a
      band of sunlight crosses them. Then everything holds still.
-   The logo and the word play once per page view, the first time they come into view. With reduced motion
-   (or no script) nothing moves: the logo and the word are simply there. Fire colours are the --fire tokens. */
+   The logo plays once per visit to the site (sessionStorage "wx-ign"), the first time it comes into view; on
+   the pages after that it is simply there. If the browser keeps no session storage, it plays every time.
+   The word rises once per page view. With reduced motion (or no script) nothing moves: the logo and the word
+   are simply there. Fire colours are the --fire tokens. */
 (function () {
   'use strict';
   var WX = window.WX;
@@ -134,6 +136,8 @@
   (function () {
     var box = $('.ign'), svg = box && $('svg', box), solid = svg && $('.ign__solid', svg);
     if (!solid || RM || !('IntersectionObserver' in window) || !window.Path2D) return;
+    var KEY = 'wx-ign';
+    try { if (sessionStorage.getItem(KEY) === '1') return; } catch (e) { /* no storage: play it */ }
     var digits = Array.prototype.slice.call(solid.querySelectorAll('path'));
     var NS = 'http://www.w3.org/2000/svg', line = document.createElementNS(NS, 'g'), shape = new Path2D();
     // the line of light: the outlines of the four digits, a soft wide stroke under a thin bright one
@@ -172,6 +176,7 @@
     }
 
     function burn() {
+      try { sessionStorage.setItem(KEY, '1'); } catch (e) { /* no storage: it plays again on the next page */ }
       var bw = box.clientWidth, bh = box.clientHeight;
       if (!bw || !bh) { box.classList.add('is-settled', 'is-named'); return; }
       // the canvas reaches 12% past each side and 60% above the box (CSS); the logo's own units are the

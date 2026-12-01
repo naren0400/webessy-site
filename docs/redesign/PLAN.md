@@ -3,7 +3,7 @@
 The real build. No more prototypes. One phase per Claude Code session.
 Claude: read this file first, then only the files the current phase lists. Tick boxes as you finish them.
 
-**Current phase: P4** (Claude updates this line at the end of each phase.)
+**Current phase: P5** (Claude updates this line at the end of each phase.)
 
 ---------------------------------------------------------------------------------------------------
 ## P0 · Setup (Naren does this once, about 10 minutes, no Claude needed)
@@ -70,7 +70,7 @@ Read: CONTENT "Home" and "Global", DESIGN §4 and C5, C6, `pricing.json` (teaser
 - [x] Services preview: five service-first cards (name + promise), link to Services. (Five big rows; the element is the small signature on the right, and a line in its colour draws under each row.)
 - [x] Work teaser, How it works (4 steps), Pricing teaser (both toggles, odometer), Crew teaser, Vision (short), Let's talk. (Work: one Yauvana picture in `assets/img/work/` and the line "A scroll-driven image sequence..." from the old Yauvana copy. How it works: contour lines and the flight line. Pricing: prices from pricing.json, the toggle is a keyboard tab pair; without script both sets show. The odometer now lives in core.js (`data-odo`, `WX.roll`) for P5. Let's talk is a partial, `v2/talk.njk`, for P4 too. "Read the vision" links to `/services/#vision`: P4 gives that section `id="vision"`.)
 - [x] Footer: C6 WEBESSY letters rise from behind a horizon line, a sunlight sweep, then hold. Same on phones. (At the very bottom of the footer; the word is sized to the width. Behaviour in `assets/js/foot.js`, on every page.)
-- [x] Footer: C5 logo ignition (line draws the 0400 mark, fire fills from the bottom, embers, settles to exact logo colours, then the lockup fades in). Once per visit. Reduced motion: logo just appears. ("Once per visit" is built as once per page view, the first time the logo is in view. The name part is `assets/img/lockup-name.svg`, cut from the logo file with its colours unchanged. Fire colours are new `--fire-*` tokens.)
+- [x] Footer: C5 logo ignition (line draws the 0400 mark, fire fills from the bottom, embers, settles to exact logo colours, then the lockup fades in). Once per visit. Reduced motion: logo just appears. (Since P4 it plays once per visit to the site, the first time the logo is in view; on the next pages it is simply there. sessionStorage `wx-ign`; if the browser keeps none, it plays every time. The name part is `assets/img/lockup-name.svg`, cut from the logo file with its colours unchanged. Fire colours are new `--fire-*` tokens.)
 - [x] Footer links: WhatsApp, Email, Instagram, Privacy, Terms, © 2026. (Plus the five pages, as before.)
 - [x] Checked at 390 and 1440. Console clean. (No sideways scroll, no phone text under 14px, toggle by click and arrow keys, reduced motion: nothing armed or split. Home page CSS 55.6 KB, JS 107.6 KB.)
 
@@ -78,13 +78,14 @@ Read: CONTENT "Home" and "Global", DESIGN §4 and C5, C6, `pricing.json` (teaser
 **Prompt:** `Phase P4. Read docs/redesign/PLAN.md (P4) and the files it lists. Build it now, no plan.`
 
 Read: CONTENT "Services page", DESIGN §5 and C3, C4, C7, C8, prototype `app.js` (stage shader only).
-- [ ] Title block. Five chapters on one pinned WebGL stage. **The service is the headline**; the element is a small signature (Devanagari name + element word in its colour).
-- [ ] Each chapter's service motif from DESIGN §5 (web page wireframe; reels on the wind; heating film frame; self-typing search; route across the terrain).
-- [ ] C7 real fire: upward-advected noise, narrowing tongues, one black→red→orange→yellow-white ramp, slow flicker, heat shimmer, long-life embers, no bright seams.
-- [ ] C8 real earth: ridged-noise terrain, low warm sun hillshade, ochre contours (every fifth stronger), slow sunrise sweep, slight tilt. Plain WebGL, no Three.js.
-- [ ] C4: "The vision" is the last section before Let's talk.
-- [ ] Phones: each chapter still clear without the pin if needed. Reduced motion: still pictures.
-- [ ] One WebGL scene on screen at a time. JS under 150 KB. Checked at 390 and 1440.
+- [x] Title block. Five chapters on one pinned WebGL stage. **The service is the headline**; the element is a small signature (Devanagari name + element word in its colour). (`_src/v2/services.njk`, `assets/css/services.css`, `assets/js/services.js`. The title has a row of links to the five chapters. On screens 900px wide and 600px tall, when every chapter fits, the stage holds still and the chapters take turns; a link that gets keyboard focus brings its chapter forward. Chapter classes are `.chp`: `.ch` is core.js's split letter.)
+- [x] Each chapter's service motif from DESIGN §5 (web page wireframe; reels on the wind; heating film frame; self-typing search; route across the terrain). (Websites: star points fly in and join into a browser wireframe, then the real Yauvana page fills it. Social: six posts and reels turn on the wind into a phone. Branding: a film frame's aperture opens and the frame heats from below. SEO: "what you do" types itself, results rise like bubbles, "Your business" settles on top. Paid ads: the route is drawn in the terrain shader. No invented numbers anywhere.)
+- [x] C7 real fire: upward-advected noise, narrowing tongues, one black→red→orange→yellow-white ramp, slow flicker, heat shimmer, long-life embers, no bright seams. (The flames also lean and lick higher up, and burn cooler towards the text side, so they never turn olive under the dark shade. Scene changes are a soft noise dissolve with nothing added on the edge.)
+- [x] C8 real earth: ridged-noise terrain, low warm sun hillshade, ochre contours (every fifth stronger), slow sunrise sweep, slight tilt. Plain WebGL, no Three.js. (The sun rises and first light sweeps across the land when the chapter arrives; then the route draws itself in five legs to the summit, an ochre ring at each step and a Solar ring breathing at the top.)
+- [x] C4: "The vision" is the last section before Let's talk. (`id="vision"`, so Home's "Read the vision" lands on it. Before it, "How it works": DESIGN §4 asks for it and CONTENT.md has no separate Services copy, so it repeats the four approved Home steps.)
+- [x] Phones: each chapter still clear without the pin if needed. Reduced motion: still pictures. (Phones and short screens: the chapters scroll over the pinned scene, each with its picture on top and its words on a dark backing; the fire and the route follow their own chapter's picture. Reduced motion: no pin, every motif finished, one still scene per chapter. No script: plain chapters.)
+- [x] One WebGL scene on screen at a time. JS under 150 KB. Checked at 390 and 1440. (One canvas, built just before the stage arrives while the page is still, drawing only while on screen. Services page JS 76.7 KB, CSS 49.1 KB; Home CSS 54.3 KB. Each page loads only its own CSS: the shared section frame `.sec` moved to base.css. Also checked 360 and 430, keyboard, chapter links, reduced motion; console clean. Fixed on the way: the Home price odometer never rolled into view (core.js picked one element, not all).)
+- For P5: "See website plans" links to `/pricing/#websites` and "See social media plans" to `/pricing/#social`. P5 should open the matching plan set from the address.
 
 ## P5 · Pricing page (Opus)
 **Prompt:** `Phase P5. Read docs/redesign/PLAN.md (P5) and the files it lists. Build it now, no plan.`

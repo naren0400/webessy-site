@@ -1,12 +1,6 @@
 /* Webessy home (P3): the sections after the hero, from the studio statement to the vision.
    "Let's talk" and the footer are shared (frame.css); the hero is hero.css; the behaviour is home.js.
-   Text sits on plain Space everywhere here, except over the contour lines (worked out below). */
-
-/* ------------------------------------------------------------ the section frame */
-.sec { position: relative; padding-block: clamp(80px, 9vw, 150px); }
-.sec__h { margin-top: 22px; max-width: 14em; }
-.sec__lead { margin-top: 28px; color: var(--quiet); }
-.sec__more { margin-top: clamp(36px, 4vw, 56px); }
+   The section frame (.sec) is base.css. Text sits on plain Space everywhere here, except over the contour lines (worked out below). */
 
 /* ------------------------------------------------------------ the studio (slides up over the living sun) */
 .studio { padding-top: clamp(112px, 15vw, 240px); padding-bottom: clamp(96px, 11vw, 180px); }

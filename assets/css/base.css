@@ -48,6 +48,11 @@ main:focus { outline: none; }   /* only the skip link puts focus here */
 }
 .skip:focus { top: calc(12px + env(safe-area-inset-top, 0px)); }
 .wrap { padding-left: var(--gl); padding-right: var(--gr); }
+/* the frame of a content section (Home, Services and the pages after them) */
+.sec { position: relative; padding-block: clamp(80px, 9vw, 150px); }
+.sec__h { margin-top: 22px; max-width: 14em; }
+.sec__lead { margin-top: 28px; color: var(--quiet); }
+.sec__more { margin-top: clamp(36px, 4vw, 56px); }
 
 /* ------------------------------------------------------------ type voices (DESIGN §2) */
 /* Power: the huge heavy uppercase headline. Phones use a narrower width so it stays tall. */

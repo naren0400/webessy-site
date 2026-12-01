@@ -388,7 +388,7 @@
   }
 
   // odometers: ready at once, rolling when they come into view (a price in a hidden panel rolls when shown)
-  var odos = RM ? [] : $('[data-odo]');
+  var odos = RM ? [] : $$('[data-odo]');
   if (odos.length) {
     try {
       odos.forEach(odo);

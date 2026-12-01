@@ -2,7 +2,213 @@
 layout: layouts/v2.njk
 title: "Services · Webessy Studios"
 description: "[TODO: meta description for Services, written in P8]"
+override:css: ["/assets/css/services.css"]
+js: ["/assets/js/services.js"]
 ---
-<div class="stub wrap">
-  <h1 class="power">Services</h1>
+{# Services (P4). Words: CONTENT.md "Services page"; "How it works" is the Home copy (CONTENT.md "Home").
+   Order (DESIGN §4): title → the five chapters on one WebGL stage → how it works → the vision (last, C4)
+   → Let's talk (v2/talk.njk). The service is each chapter's headline; the element is its small signature (C3).
+   services.js runs the stage: on big screens the chapters take turns on one pinned screen while the WebGL
+   scene behind them changes element; on phones, short screens and with reduced motion the chapters simply
+   follow each other over the same scene (reduced motion: still pictures). Without script: plain chapters.
+   Each chapter has its service motif (DESIGN §5), drawn here and played by services.css / services.js; the
+   Paid ads route is drawn in the terrain shader. override:css drops the stub style. -#}
+{% set base = urlBase or "" %}
+{% set chapters = [
+  { id: "websites", name: "Websites", deva: "आकाश", word: "Space", el: "akasha",
+    promise: "Your space online.",
+    text: "A website that makes the first impression for you. Fast, made for phones, and built to turn visitors into enquiries.",
+    list: ["Business websites", "Landing pages", "Online stores", "Care plan"],
+    link: "See website plans", href: base + "/pricing/#websites" },
+  { id: "social-media", name: "Social media", deva: "वायु", word: "Air", el: "vayu",
+    promise: "Your voice, carried everywhere.",
+    text: "Content planned, shot and edited in-house, then posted on a rhythm your audience starts to expect.",
+    list: ["Content strategy", "Reels and posts", "Shooting and editing", "Account management"],
+    link: "See social media plans", href: base + "/pricing/#social" },
+  { id: "branding", name: "Branding, design and video", deva: "अग्नि", word: "Fire", el: "agni",
+    promise: "Work that stops the scroll.",
+    text: "Brand identities, posters and films with the heat to make people look twice, and the craft to make them remember.",
+    list: ["Brand identity", "Posters and creatives", "Video production", "Motion graphics"],
+    cta: true },
+  { id: "seo", name: "SEO", deva: "जल", word: "Water", el: "jala",
+    promise: "Be the first choice.",
+    text: "When someone searches for what you do, your name should be the one they find first. Like water, search works slowly and deeply, and it keeps working.",
+    list: ["Google Business Profile", "Search optimisation", "Local search", "Content that ranks"],
+    link: "Get found first", href: base + "/contact/" },
+  { id: "paid-ads", name: "Paid ads", deva: "पृथ्वी", word: "Earth", el: "prithvi",
+    promise: "Ground you can measure.",
+    text: "Meta and Google campaigns, planned and run against real numbers and reported in plain words. You see where every rupee goes.",
+    list: ["Meta ads", "Google ads", "Campaign strategy", "Clear reporting"],
+    link: "Start a campaign", href: base + "/contact/",
+    note: "Ad spend is paid by you directly to Meta or Google. Our fee covers planning and running the ads." }
+] %}
+
+{# ------------------------------------------------------------ title #}
+<section class="sv-title" aria-labelledby="svH">
+  <div class="wrap">
+    <p class="label" data-fx="decode">Services</p>
+    <h1 class="h2 sv-title__h" id="svH" data-fx="title">Everything your business needs <span class="accent">online.</span></h1>
+    <p class="lead sv-title__lead" data-fx="lines">Five crafts under one roof. Pick one, or let them work together.</p>
+    <nav class="chap" aria-label="The five services">
+      <ol>
+        {% for c in chapters %}
+        <li class="el--{{ c.el }}"><a href="#{{ c.id }}"><span class="chap__n" aria-hidden="true">0{{ loop.index }}</span>{{ c.name }}</a></li>
+        {% endfor %}
+      </ol>
+    </nav>
+  </div>
+</section>
+
+{# ------------------------------------------------------------ the five chapters on one stage #}
+<div class="stage" id="stage">
+  <div class="stage__pin" aria-hidden="true">
+    <canvas class="stage__gl"></canvas>
+    <div class="stage__scrim"></div>
+    <div class="stage__hud"><span class="stage__count"><b>01</b> / 05</span><span class="stage__bar"><i></i></span></div>
+  </div>
+  <div class="stage__chs">
+    {% for c in chapters %}
+    <article class="chp el--{{ c.el }}" id="{{ c.id }}" aria-labelledby="{{ c.id }}-h">
+      <div class="chp__text" data-fx="rise">
+        <p class="chp__sig"><span class="chp__n">0{{ loop.index }}</span><span class="deva" lang="sa">{{ c.deva }}</span><span class="chp__el">{{ c.word }}</span></p>
+        <h2 class="chp__name" id="{{ c.id }}-h">{{ c.name }}</h2>
+        <p class="chp__promise">{{ c.promise }}</p>
+        <p class="chp__p">{{ c.text }}</p>
+        <ul class="chp__list">
+          {% for item in c.list %}<li>{{ item }}</li>{% endfor %}
+        </ul>
+        {% if c.cta %}
+        <p class="chp__go"><a class="btn btn--primary" href="{{ studio.whatsappLink }}" target="_blank" rel="noopener" data-embers>{{ studio.cta }}</a></p>
+        {% else %}
+        <p class="chp__go"><a class="link" href="{{ c.href }}">{{ c.link }}</a></p>
+        {% endif %}
+        {% if c.note %}<p class="chp__note">{{ c.note }}</p>{% endif %}
+      </div>
+
+      <div class="chp__motif" aria-hidden="true">
+      {% if c.id == "websites" %}
+        {# star points join into the wireframe of a web page, then a real one fills it (Yauvana, our work) #}
+        {% set stars = [[8,8,-46,38],[392,8,52,-30],[392,250,40,44],[8,250,-58,-26],[8,34,-30,-52],[392,34,60,22],[214,72,-38,-60],[378,72,30,-48],[378,172,62,30],[214,172,-26,54],[22,92,-64,12],[190,92,44,-56],[22,188,-40,48],[378,188,58,-20],[22,238,-22,60],[378,238,34,52]] %}
+        <div class="mo mo-web">
+          <img class="mo-web__shot" src="/assets/img/work/yauvana-hero-720.webp" width="720" height="405" alt="" loading="lazy" decoding="async">
+          <svg class="mo-web__svg" viewBox="0 0 400 260" focusable="false">
+            <g class="wire">
+              <path class="w w--frame" style="--i:0" pathLength="1" d="M8 8H392V250H8Z"/>
+              <path class="w w--frame" style="--i:1" pathLength="1" d="M8 34H392"/>
+              <path class="w" style="--i:2" pathLength="1" d="M214 72H378V172H214Z"/>
+              <path class="w w--bold" style="--i:3" pathLength="1" d="M22 92H190"/>
+              <path class="w w--bold" style="--i:4" pathLength="1" d="M22 108H150"/>
+              <path class="w" style="--i:5" pathLength="1" d="M22 126H176M22 136H146"/>
+              <path class="w" style="--i:6" pathLength="1" d="M30 150H74A8 8 0 0 1 74 166H30A8 8 0 0 1 30 150Z"/>
+              <path class="w" style="--i:7" pathLength="1" d="M22 188H132V238H22Z"/>
+              <path class="w" style="--i:8" pathLength="1" d="M145 188H255V238H145Z"/>
+              <path class="w" style="--i:9" pathLength="1" d="M268 188H378V238H268Z"/>
+              <path class="w" style="--i:10" pathLength="1" d="M22 52H56M300 52H316M326 52H342M352 52H378"/>
+              <circle class="w-dot" cx="21" cy="21" r="3"/><circle class="w-dot" cx="33" cy="21" r="3"/><circle class="w-dot" cx="45" cy="21" r="3"/>
+            </g>
+            <g class="stars">
+              {% for s in stars %}<circle class="st" cx="{{ s[0] }}" cy="{{ s[1] }}" r="2.4" style="--dx:{{ s[2] }}px;--dy:{{ s[3] }}px;--i:{{ loop.index0 }}"/>{% endfor %}
+            </g>
+          </svg>
+        </div>
+      {% elif c.id == "social-media" %}
+        {# reels and posts drift and turn on the wind like leaves, and a phone catches them #}
+        {% set leaves = [["reel",-250,-170,-150],["post",-190,150,120],["carousel",-280,40,-95],["post",-150,-230,160],["reel",-230,210,-130],["post",-300,-60,100]] %}
+        <div class="mo mo-soc">
+          <div class="phone">
+            <span class="phone__me"><i></i><b></b></span>
+            <span class="phone__feed">
+              {% for l in leaves %}<span class="leaf leaf--{{ l[0] }}" style="--i:{{ loop.index0 }};--fx:{{ l[1] }}px;--fy:{{ l[2] }}px;--fr:{{ l[3] }}deg"><span class="leaf__in"></span></span>{% endfor %}
+            </span>
+          </div>
+        </div>
+      {% elif c.id == "branding" %}
+        {# a film frame: its aperture opens and the frame heats up; the embers are in the fire behind it #}
+        <div class="mo mo-film">
+          <svg viewBox="0 0 400 260" focusable="false">
+            <defs>
+              <clipPath id="filmGate"><rect x="40" y="52" width="320" height="156" rx="4"/></clipPath>
+              <radialGradient id="filmHeat" cx="50%" cy="108%" r="78%">
+                <stop offset="0" style="stop-color:var(--fire-white);stop-opacity:.9"/>
+                <stop offset=".3" style="stop-color:var(--fire-gold);stop-opacity:.62"/>
+                <stop offset=".62" style="stop-color:var(--solar);stop-opacity:.32"/>
+                <stop offset="1" style="stop-color:var(--fire-deep);stop-opacity:0"/>
+              </radialGradient>
+            </defs>
+            <g class="film__cool">
+              <rect x="10" y="22" width="380" height="216" rx="8"/>
+              <rect x="40" y="52" width="320" height="156" rx="4"/>
+            </g>
+            <g class="film__holes">
+              {% for k in range(0, 12) %}<rect x="{{ 28 + k * 30 }}" y="31" width="14" height="10" rx="2"/><rect x="{{ 28 + k * 30 }}" y="219" width="14" height="10" rx="2"/>{% endfor %}
+            </g>
+            <g clip-path="url(#filmGate)">
+              <rect class="film__heat" x="40" y="52" width="320" height="156" fill="url(#filmHeat)"/>
+              {% for k in range(0, 6) %}<g transform="rotate({{ k * 60 }} 200 130)"><path class="blade" style="--i:{{ k }}" d="M200 130L51 -83L349 -83Z"/></g>{% endfor %}
+            </g>
+            <path class="film__corners" d="M52 74V64H64M336 64H348V74M348 186V196H336M64 196H52V186"/>
+            <g class="film__hot">
+              <rect x="10" y="22" width="380" height="216" rx="8"/>
+              <rect x="40" y="52" width="320" height="156" rx="4"/>
+            </g>
+          </svg>
+        </div>
+      {% elif c.id == "seo" %}
+        {# a search types itself, results rise like bubbles, and "your business" settles at the top #}
+        <div class="mo mo-seo">
+          <div class="sb">
+            <svg class="sb__icon" viewBox="0 0 24 24" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4L21 21"/></svg>
+            <span class="sb__q">what you do</span><i class="sb__caret"></i>
+          </div>
+          <ol class="res">
+            <li class="res__row res__row--you"><i class="res__fav"></i><span class="res__t">Your business</span><i class="res__bar"></i></li>
+            {% for k in range(1, 4) %}<li class="res__row" style="--k:{{ k }}"><i class="res__fav"></i><i class="res__bar res__bar--t"></i><i class="res__bar"></i></li>{% endfor %}
+          </ol>
+          {% for k in range(0, 7) %}<i class="bub" style="--b:{{ k }}"></i>{% endfor %}
+        </div>
+      {% else %}
+        {# the route to the highest point is drawn on the terrain itself (services.js, the earth shader) #}
+        <div class="mo mo-land"></div>
+      {% endif %}
+      </div>
+    </article>
+    {% endfor %}
+  </div>
 </div>
+
+{# ------------------------------------------------------------ how we work together (the Home steps) #}
+<section class="sec sv-how" id="how" aria-labelledby="howH">
+  <div class="wrap">
+    <p class="label" data-fx="decode">How it works</p>
+    <h2 class="h2 sec__h" id="howH" data-fx="title">No <span class="accent">surprises.</span></h2>
+    <p class="lead sec__lead" data-fx="lines">You know the price, the plan and the date before any money changes hands.</p>
+    <ol class="sv-steps">
+      <li class="sv-step" data-fx="rise" style="--i:0"><span class="sv-step__n" aria-hidden="true">01</span><h3 class="sv-step__h">We talk.</h3><p>A call or a WhatsApp chat about your business, your customers and what you want to achieve. Free, with no pitch and no pressure.</p></li>
+      <li class="sv-step" data-fx="rise" style="--i:1"><span class="sv-step__n" aria-hidden="true">02</span><h3 class="sv-step__h">You get a written quote.</h3><p>One message with what we will make, one final number and the date. That number does not change later.</p></li>
+      <li class="sv-step" data-fx="rise" style="--i:2"><span class="sv-step__n" aria-hidden="true">03</span><h3 class="sv-step__h">We plan and make it.</h3><p>Pay 40% and the work starts. Send your photos, logo and content while we plan, because what you have shapes what we build.</p></li>
+      <li class="sv-step" data-fx="rise" style="--i:3"><span class="sv-step__n" aria-hidden="true">04</span><h3 class="sv-step__h">You see it first, then we launch.</h3><p>A private preview of the real thing, your changes, then launch. The balance is paid after the work, and websites get 45 days of free changes.</p></li>
+    </ol>
+  </div>
+</section>
+
+{# ------------------------------------------------------------ the vision: the last section before Let's talk (C4).
+   Home's "Read the vision" links here (#vision). The middle paragraph lights up as you read, each element in
+   its colour; it is set large (24px and up) because its unlit words only need 3:1. #}
+<section class="sec sv-vision" id="vision" aria-labelledby="visionH">
+  <div class="wrap">
+    <p class="label"><span data-fx="decode">The vision</span> · <span class="deva" lang="sa">पञ्चभूत</span></p>
+    <h2 class="h2 sec__h" id="visionH" data-fx="title">Why we built a studio on <span class="accent">five</span> elements.</h2>
+    <div class="sv-vision__body">
+      <p class="sv-vision__p" data-fx="lines">In Indian philosophy, everything is made of five elements, the Pancha Bhoota: space, air, fire, water and earth. The Taittiriya Upanishad names them in that order, each born from the one before.</p>
+      <ol class="lineage" aria-hidden="true">
+        {% for c in chapters %}
+        <li class="el--{{ c.el }}" data-fx="rise" style="--i:{{ loop.index0 }}"><span class="deva" lang="sa">{{ c.deva }}</span><span class="lineage__w">{{ c.word }}</span></li>
+        {% endfor %}
+      </ol>
+      <p class="sv-vision__read" data-fx="read">A business online is made the same way. It needs <strong class="el el--akasha">space</strong>: a home on the internet, your website. It needs <strong class="el el--vayu">air</strong>: a voice that travels, your social media. It needs <strong class="el el--agni">fire</strong>: design and film that make people feel something. It needs <strong class="el el--jala">water</strong>: search that brings customers to you, slowly and deeply. And it needs <strong class="el el--prithvi">earth</strong>: ads that give you ground you can measure.</p>
+      <p class="sv-vision__p" data-fx="lines">Most businesses get one or two of these from one agency and the rest from somewhere else. We built Webessy so all five come from one team, and each one makes the next stronger. That is the idea behind every colour, every effect and every page of this site.</p>
+    </div>
+  </div>
+</section>
+
+{% include "v2/talk.njk" %}
