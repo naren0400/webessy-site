@@ -3,7 +3,7 @@
 The real build. No more prototypes. One phase per Claude Code session.
 Claude: read this file first, then only the files the current phase lists. Tick boxes as you finish them.
 
-**Current phase: P5** (Claude updates this line at the end of each phase.)
+**Current phase: P6** (Claude updates this line at the end of each phase.)
 
 ---------------------------------------------------------------------------------------------------
 ## P0 · Setup (Naren does this once, about 10 minutes, no Claude needed)
@@ -91,13 +91,13 @@ Read: CONTENT "Services page", DESIGN §5 and C3, C4, C7, C8, prototype `app.js`
 **Prompt:** `Phase P5. Read docs/redesign/PLAN.md (P5) and the files it lists. Build it now, no plan.`
 
 Read: CONTENT "Pricing page", DESIGN C1, C10, `pricing.json`.
-- [ ] Every price and row rendered from `pricing.json` (no numbers typed into templates).
-- [ ] C10 toggle "Website · one-time" / "Social media · per month" with the sliding Solar pill. Works with keyboard; both sets readable without JavaScript.
-- [ ] C10 desktop: pinned levels (LEVEL 01 → 05), the spotlight moves plan to plan, rows draw in one by one, odometer prices. No snapping, no scroll-jacking.
-- [ ] C10 phones: swipe row of plan cards with snap, odometer on each card, the full table below.
-- [ ] C1: best-for lines, footnotes, the glossary "What these words mean".
-- [ ] Website notes: startups, 45 days, Care ₹699.
-- [ ] Checked at 360, 390, 1440. Table never wider than the screen. AA everywhere.
+- [x] Every price and row rendered from `pricing.json` (no numbers typed into templates). (`_src/v2/pricing.njk`, `assets/css/pricing.css`, `assets/js/pricing.js`. The best-for lines moved into `pricing.json` too (`best`, and `social.more` for "More than Legendary"), because they repeat numbers from the rows. A new `odo` filter in `eleventy.config.js` gives prices inside a sentence the odometer: "Add-on ₹2,299 / mo", "₹699 a month".)
+- [x] C10 toggle "Website · one-time" / "Social media · per month" with the sliding Solar pill. Works with keyboard; both sets readable without JavaScript. (A tab pair, arrow keys and Home/End. It stays at the top of the screen while the plans are on it, under the nav when the nav is out. `/pricing/#websites` and `/pricing/#social` open the right set (the Services links); choosing a set writes it into the address. Without script: no toggle, both sets one under the other.)
+- [x] C10 desktop: pinned levels (LEVEL 01 → 05), the spotlight moves plan to plan, rows draw in one by one, odometer prices. No snapping, no scroll-jacking. (The plans are monoliths that rise from a horizon, each level a step higher; a column of light glides from plan to plan as you scroll; the lit plan's best-for line shows under the horizon like a film subtitle and its price rolls; a LEVEL 03 / 05 counter at the top right. Social has a dashed level above the top: "More than Legendary · Ask us about the Boss plan." Pinned at 900×600 and up when everything fits (both sets at 1366×641; at 1024 wide the social set is too narrow and stands still). Then the full table: rows draw in one by one, the plan names stay at the top while it scrolls.)
+- [x] C10 phones: swipe row of plan cards with snap, odometer on each card, the full table below. (A small level meter on each card, a "03 / 05" count under the row, a card's price rolls again when you come back to it. The table becomes one block per row: its name, then the five plans and their values.)
+- [x] C1: best-for lines, footnotes, the glossary "What these words mean". (Glossary in three columns, two on tablets, one on phones.)
+- [x] Website notes: startups, 45 days, Care ₹699.
+- [x] Checked at 360, 390, 1440. Table never wider than the screen. AA everywhere. (Also 1366×641, 1024×700, reduced motion (a still staircase, nothing pinned or rolling), no JavaScript, keyboard. Console clean, no text under 14px on phones. Lowest text contrast 6.3:1 (Quiet on a lit monolith). Pricing page JS 65.5 KB, CSS 51.7 KB. Also fixed on Home: the toggle label "Social media · per month" broke inside a word pair at 390px; now it breaks before "per month".)
 
 ## P6 · About and the crew (Opus)
 **Prompt:** `Phase P6. Read docs/redesign/PLAN.md (P6) and the files it lists. Build it now, no plan.`

@@ -107,6 +107,7 @@
   background: none; cursor: pointer; color: var(--cloud); font-weight: 600; font-size: 15px; line-height: 1.25;
   transition: color .4s;
 }
+.ptab__b span { white-space: nowrap; }   /* a narrow phone breaks "Social media ·" / "per month", never inside them */
 .ptab:not(.is-2) .ptab__b:first-of-type, .ptab.is-2 .ptab__b:nth-of-type(2) { color: var(--space); }   /* on the pill: Space on Solar, 6.3:1 */
 .ptab__pill {
   position: absolute; left: 4px; top: 4px; bottom: 4px; width: calc(50% - 4px);

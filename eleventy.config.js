@@ -22,6 +22,13 @@ module.exports = function (eleventyConfig) {
   // A line that holds only a template tag leaves no empty line behind in the page.
   eleventyConfig.setNunjucksEnvironmentOptions({ trimBlocks: true, lstripBlocks: true });
 
+  // A price inside a sentence from pricing.json ("Add-on ₹2,299 / mo") gets the odometer, like every other
+  // price: the text is made safe first, then each rupee amount is wrapped. Use it as {{ text | odo | safe }}.
+  const SAFE = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+  eleventyConfig.addFilter('odo', (text) => String(text == null ? '' : text)
+    .replace(/[&<>"']/g, (c) => SAFE[c])
+    .replace(/₹[0-9][0-9,]*/g, (m) => `<span class="odo" data-odo>${m}</span>`));
+
   return {
     dir: { input: '_src', output: '_site', includes: '_includes', data: '_data' },
     templateFormats: ['njk'],

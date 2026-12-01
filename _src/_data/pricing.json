@@ -1,14 +1,18 @@
 {
-  "_note": "Single source for every price on the site. Website plans: one-time, from Naren's locked pricing (Oct 2026). Social media plans: per month, copied exactly from Naren's sheet 'Content that keeps your business seen' (29 Nov 2026). Change prices here only.",
+  "_note": "Single source for every price on the site. Website plans: one-time, from Naren's locked pricing (Oct 2026). Social media plans: per month, copied exactly from Naren's sheet 'Content that keeps your business seen' (29 Nov 2026). Change prices here only. 'best' is each plan's best-for line (CONTENT.md, Pricing page): it repeats some numbers from the rows, so change it with them.",
   "websites": {
     "label": "Website plans",
     "billing": "one-time",
     "intro": "Every website is quoted to what you actually need, in writing, before you pay.",
     "plans": [
-      { "id": "w-starter",  "name": "Starter",  "from": 6499,  "price": "₹6,499" },
-      { "id": "w-business", "name": "Business", "from": 9999,  "price": "₹9,999" },
-      { "id": "w-advanced", "name": "Advanced", "from": 18499, "price": "₹18,499" },
-      { "id": "w-boss",     "name": "Boss",     "from": null,  "price": null, "talk": "Let’s talk scope and ideas directly." }
+      { "id": "w-starter",  "name": "Starter",  "from": 6499,  "price": "₹6,499",
+        "best": "A clean, fast website to get your business online properly." },
+      { "id": "w-business", "name": "Business", "from": 9999,  "price": "₹9,999",
+        "best": "A bigger site for a business that is ready to grow." },
+      { "id": "w-advanced", "name": "Advanced", "from": 18499, "price": "₹18,499",
+        "best": "Custom design, motion and features for brands that want to stand out." },
+      { "id": "w-boss",     "name": "Boss",     "from": null,  "price": null, "talk": "Let’s talk scope and ideas directly.",
+        "best": "Big ideas, custom builds, enterprise needs. Let’s talk." }
     ],
     "notes": [
       "Special pricing for startups.",
@@ -22,12 +26,18 @@
     "heading": "Content that keeps your business seen.",
     "intro": "Reels, posts and stories planned, shot and edited for you every month. Pick the plan that fits where your business is today.",
     "plans": [
-      { "id": "s-starter",   "name": "Starter",          "price": 9999,  "display": "₹9,999" },
-      { "id": "s-business",  "name": "Business",         "price": 14999, "display": "₹14,999" },
-      { "id": "s-advanced",  "name": "Advanced",         "price": 22499, "display": "₹22,499" },
-      { "id": "s-premium",   "name": "Premium Business", "price": 34999, "display": "₹34,999" },
-      { "id": "s-legendary", "name": "Legendary",        "price": 47999, "display": "₹47,999", "badge": "Top tier" }
+      { "id": "s-starter",   "name": "Starter",          "price": 9999,  "display": "₹9,999",
+        "best": "For a business that wants to start posting properly. Reels, posts and stories every month, shot at your place 2–3 times." },
+      { "id": "s-business",  "name": "Business",         "price": 14999, "display": "₹14,999",
+        "best": "More content, a few motion graphics reels, and Meta ads available as an add-on." },
+      { "id": "s-advanced",  "name": "Advanced",         "price": 22499, "display": "₹22,499",
+        "best": "A brand video, product photos, trend-led content and Meta ads included, with a monthly call." },
+      { "id": "s-premium",   "name": "Premium Business", "price": 34999, "display": "₹34,999",
+        "best": "Premium reels, unlimited motion graphics on your reels, festival and offer campaigns, a full profile refresh and a report every two weeks." },
+      { "id": "s-legendary", "name": "Legendary",        "price": 47999, "display": "₹47,999", "badge": "Top tier",
+        "best": "The most content and shoots, 20 edited photos, and a report with a call every week." }
     ],
+    "more": { "name": "More than Legendary", "best": "Ask us about the Boss plan." },
     "rows": [
       { "key": "reels",       "label": "Reels",                           "values": ["8", "12", "16", "20 premium", "25 premium"] },
       { "key": "posts",       "label": "Posts (static + carousel)",       "values": ["12 (2 carousels)", "16 (4 carousels)", "20 (6 carousels)", "24 (8 carousels)", "30 (10 carousels)"] },

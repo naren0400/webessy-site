@@ -165,8 +165,8 @@ js: ["/assets/js/hero.js", "/assets/js/home.js"]
     <h2 class="h2 sec__h" id="priceH" data-fx="title">Clear numbers. <span class="accent">In writing.</span></h2>
     <div class="ptab" data-tabs>
       <div class="ptab__bar" aria-labelledby="priceH">
-        <button class="ptab__b" type="button" id="ptWeb" data-panel="ppWeb">Website · {{ pricing.websites.billing }}</button>
-        <button class="ptab__b" type="button" id="ptSoc" data-panel="ppSoc">Social media · {{ pricing.social.billing }}</button>
+        <button class="ptab__b" type="button" id="ptWeb" data-panel="ppWeb">Website · <span>{{ pricing.websites.billing }}</span></button>
+        <button class="ptab__b" type="button" id="ptSoc" data-panel="ppSoc">Social media · <span>{{ pricing.social.billing }}</span></button>
         <i class="ptab__pill" aria-hidden="true"></i>
       </div>
       <div class="pp is-on" id="ppWeb">
