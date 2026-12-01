@@ -2,7 +2,7 @@
 layout: layouts/v2.njk
 title: "Services · Webessy Studios"
 description: "[TODO: meta description for Services, written in P8]"
-override:css: ["/assets/css/services.css"]
+override:css: ["/assets/css/services.css", "/assets/css/vision.css"]
 js: ["/assets/js/services.js"]
 ---
 {# Services (P4). Words: CONTENT.md "Services page"; "How it works" is the Home copy (CONTENT.md "Home").
@@ -192,23 +192,7 @@ js: ["/assets/js/services.js"]
 </section>
 
 {# ------------------------------------------------------------ the vision: the last section before Let's talk (C4).
-   Home's "Read the vision" links here (#vision). The middle paragraph lights up as you read, each element in
-   its colour; it is set large (24px and up) because its unlit words only need 3:1. #}
-<section class="sec sv-vision" id="vision" aria-labelledby="visionH">
-  <div class="wrap">
-    <p class="label"><span data-fx="decode">The vision</span> · <span class="deva" lang="sa">पञ्चभूत</span></p>
-    <h2 class="h2 sec__h" id="visionH" data-fx="title">Why we built a studio on <span class="accent">five</span> elements.</h2>
-    <div class="sv-vision__body">
-      <p class="sv-vision__p" data-fx="lines">In Indian philosophy, everything is made of five elements, the Pancha Bhoota: space, air, fire, water and earth. The Taittiriya Upanishad names them in that order, each born from the one before.</p>
-      <ol class="lineage" aria-hidden="true">
-        {% for c in chapters %}
-        <li class="el--{{ c.el }}" data-fx="rise" style="--i:{{ loop.index0 }}"><span class="deva" lang="sa">{{ c.deva }}</span><span class="lineage__w">{{ c.word }}</span></li>
-        {% endfor %}
-      </ol>
-      <p class="sv-vision__read" data-fx="read">A business online is made the same way. It needs <strong class="el el--akasha">space</strong>: a home on the internet, your website. It needs <strong class="el el--vayu">air</strong>: a voice that travels, your social media. It needs <strong class="el el--agni">fire</strong>: design and film that make people feel something. It needs <strong class="el el--jala">water</strong>: search that brings customers to you, slowly and deeply. And it needs <strong class="el el--prithvi">earth</strong>: ads that give you ground you can measure.</p>
-      <p class="sv-vision__p" data-fx="lines">Most businesses get one or two of these from one agency and the rest from somewhere else. We built Webessy so all five come from one team, and each one makes the next stronger. That is the idea behind every colour, every effect and every page of this site.</p>
-    </div>
-  </div>
-</section>
+   Shared with the About page (v2/vision.njk, styles in vision.css). Home's "Read the vision" links here (#vision). #}
+{% include "v2/vision.njk" %}
 
 {% include "v2/talk.njk" %}

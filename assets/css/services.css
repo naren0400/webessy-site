@@ -1,4 +1,5 @@
-/* Webessy services (P4): the title, the five chapters on one WebGL stage, how it works, the vision.
+/* Webessy services (P4): the title, the five chapters on one WebGL stage, how it works.
+   The vision (the last section) is shared with About: vision.css.
    Loaded on the Services page only. "Let's talk" and the footer are frame.css; the behaviour is services.js.
 
    Contrast over the moving scene: chapter text always sits on Space at 90% or more (the scrim on big
@@ -226,23 +227,3 @@
 .sv-step p { margin-top: 12px; color: var(--quiet); }
 @media (max-width: 1099px) { .sv-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 48px; } }
 @media (max-width: 599px) { .sv-steps { grid-template-columns: minmax(0, 1fr); } }
-
-/* ------------------------------------------------------------ the vision (last section) */
-.sv-vision .label .deva { font-size: 1.5em; line-height: 1; }
-.sv-vision__body { max-width: 1120px; margin-top: clamp(36px, 4.4vw, 64px); }
-.sv-vision__p { max-width: 40em; font-size: var(--fs-lead); line-height: 1.6; color: var(--quiet); }
-.lineage { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: clamp(44px, 5vw, 72px) 0; }
-.lineage li { position: relative; display: grid; gap: 6px; padding: 18px 12px 0 0; color: var(--el); }
-.lineage li::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: linear-gradient(90deg, var(--el), rgb(var(--cloud-rgb) / .14)); }
-.lineage li + li::after {   /* each one born from the one before */
-  content: ""; position: absolute; left: -4px; top: -3px; width: 7px; height: 7px; border-radius: 50%; background: var(--el);
-}
-.js:not(.rm) .lineage li[data-fx] { transition-delay: calc(var(--i) * 140ms); }
-.lineage .deva { font-size: clamp(30px, 3.4vw, 56px); line-height: 1.15; }
-.lineage__w { font: 400 var(--fs-label)/1.4 var(--hud); letter-spacing: .2em; text-transform: uppercase; }
-.sv-vision__read {
-  margin-bottom: clamp(36px, 4.4vw, 64px); max-width: 27em; font-size: clamp(24px, 2.5vw, 42px); font-weight: 500;
-  line-height: 1.24; letter-spacing: -.018em; text-wrap: pretty;
-}
-.sv-vision__read strong { font-weight: 700; }
-@media (max-width: 759px) { .lineage { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 28px; } }

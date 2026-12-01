@@ -202,18 +202,16 @@ js: ["/assets/js/hero.js", "/assets/js/home.js"]
 </section>
 
 {# ------------------------------------------------------------ the crew: end credits (names and roles from
-   CONTENT.md "About page"). They come in with opacity, blur and a small rise only: nothing slides sideways (C9). #}
+   _data/crew.json, the About page's words). They come in with opacity, blur and a small rise only: nothing
+   slides sideways (C9). #}
 <section class="sec crew" id="crew" aria-labelledby="crewH">
   <div class="wrap">
     <p class="label" data-fx="decode">The crew</p>
     <h2 class="h2 sec__h" id="crewH" data-fx="title">End <span class="accent">credits.</span></h2>
     <dl class="credits">
-      <div class="credit" data-fx="rise"><dt>Founder</dt><dd>Narendra R</dd></div>
-      <div class="credit" data-fx="rise"><dt>Co-founder · Technical Head · Research Lead and Strategist</dt><dd>Jayanth Harish</dd></div>
-      <div class="credit" data-fx="rise"><dt>Co-founder · Head of Ads and Marketing</dt><dd>Chinmayi S</dd></div>
-      <div class="credit" data-fx="rise"><dt>Co-founder · Head of Sales and Business Operations</dt><dd>Mohammad Hamza</dd></div>
-      <div class="credit" data-fx="rise"><dt>Co-founder · Head of Branding and Social Media</dt><dd>Navaneeth HD</dd></div>
-      <div class="credit" data-fx="rise"><dt>Co-founder · Head of Visual Production · Creative Director</dt><dd>Akash MS</dd></div>
+      {% for p in crew %}
+      <div class="credit" data-fx="rise"><dt>{{ p.role }}</dt><dd>{{ p.name }}</dd></div>
+      {% endfor %}
     </dl>
     <a class="link sec__more" href="{{ base }}/about/">Meet the crew</a>
   </div>

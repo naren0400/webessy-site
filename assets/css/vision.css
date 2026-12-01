@@ -1,0 +1,20 @@
+/* Webessy: the vision, long (v2/vision.njk). Services (the last section) and About (after the crew).
+   Text on plain Space. The read paragraph is 24px and up, so its unlit words need 3:1 (base.css). */
+.vision--long .label .deva { font-size: 1.5em; line-height: 1; }
+.vision__body { max-width: 1120px; margin-top: clamp(36px, 4.4vw, 64px); }
+.vision__p { max-width: 40em; font-size: var(--fs-lead); line-height: 1.6; color: var(--quiet); }
+.lineage { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: clamp(44px, 5vw, 72px) 0; }
+.lineage li { position: relative; display: grid; gap: 6px; padding: 18px 12px 0 0; color: var(--el); }
+.lineage li::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: linear-gradient(90deg, var(--el), rgb(var(--cloud-rgb) / .14)); }
+.lineage li + li::after {   /* each one born from the one before */
+  content: ""; position: absolute; left: -4px; top: -3px; width: 7px; height: 7px; border-radius: 50%; background: var(--el);
+}
+.js:not(.rm) .lineage li[data-fx] { transition-delay: calc(var(--i) * 140ms); }
+.lineage .deva { font-size: clamp(30px, 3.4vw, 56px); line-height: 1.15; }
+.lineage__w { font: 400 var(--fs-label)/1.4 var(--hud); letter-spacing: .2em; text-transform: uppercase; }
+.vision__read {
+  margin-bottom: clamp(36px, 4.4vw, 64px); max-width: 27em; font-size: clamp(24px, 2.5vw, 42px); font-weight: 500;
+  line-height: 1.24; letter-spacing: -.018em; text-wrap: pretty;
+}
+.vision__read strong { font-weight: 700; }
+@media (max-width: 759px) { .lineage { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 28px; } }

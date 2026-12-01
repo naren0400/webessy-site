@@ -3,7 +3,7 @@
 The real build. No more prototypes. One phase per Claude Code session.
 Claude: read this file first, then only the files the current phase lists. Tick boxes as you finish them.
 
-**Current phase: P6** (Claude updates this line at the end of each phase.)
+**Current phase: P7** (Claude updates this line at the end of each phase.)
 
 ---------------------------------------------------------------------------------------------------
 ## P0 · Setup (Naren does this once, about 10 minutes, no Claude needed)
@@ -103,11 +103,11 @@ Read: CONTENT "Pricing page", DESIGN C1, C10, `pricing.json`.
 **Prompt:** `Phase P6. Read docs/redesign/PLAN.md (P6) and the files it lists. Build it now, no plan.`
 
 Read: CONTENT "About page", DESIGN C9, C11, prototype credits code.
-- [ ] Studio intro. C11: one full-screen title card per founder (name huge, role, 2–3 lines, light sweep).
-- [ ] C11: classic end credits roll, scroll-linked, departments, last line "Starring: Your business".
-- [ ] C9: on phones nothing slides sideways; only opacity, blur and a small upward move.
-- [ ] Vision (long) and "What you can count on".
-- [ ] No photos until Naren sends real ones. Checked at 390 and 1440.
+- [x] Studio intro. C11: one full-screen title card per founder (name huge, role, 2–3 lines, light sweep). (`_src/v2/about.njk`, `assets/css/about.css`, `assets/js/about.js`. The studio paragraph lights up as you read, like Home's. The crew is one "film" on a screen that holds still while the page scrolls: each founder's card takes its turn (one card per 0.8 of a screen), comes into focus, a band of warm light crosses the name and a glint runs along the line under it. A small HUD at the bottom: "The crew", 01 / 06, a progress line. Names, roles, lines and credits now live in `_src/_data/crew.json`; Home's crew list reads the same file.)
+- [x] C11: classic end credits roll, scroll-linked, departments, last line "Starring: Your business". (After the cards, on the same screen. The credits move up exactly with the scroll and come into focus as they rise; "Starring: Your business" stops in the middle, holds, and a low sun glows behind it. Nothing snaps.)
+- [x] C9: on phones nothing slides sideways; only opacity, blur and a small upward move. (Same film on phones. When the cards don't fit the screen (a phone on its side), the crew becomes plain blocks that come into focus as you scroll. Reduced motion and no script: plain blocks, nothing moves.)
+- [x] Vision (long) and "What you can count on". (The long vision is now one shared partial, `v2/vision.njk` with `assets/css/vision.css`, used by Services and About, so the words can't drift apart. Services renders exactly as before. "What you can count on": four big rows with a drawn ochre line; 24 and 45 roll like the prices.)
+- [x] No photos until Naren sends real ones. Checked at 390 and 1440. (Also 360, 430, 1024×700, 844×390, reduced motion. No sideways scroll, no phone text under 14px, console clean. About page CSS 43.0 KB, JS 58.3 KB. Everything sits on Space: lowest is "Starring" in Solar on the sun glow, 5.0:1. Also done: the footnote "Need more than Legendary? Ask us about the Boss plan." removed from `pricing.json`, as Naren asked.)
 
 ## P7 · Work, Contact, legal, 404 (Sonnet)
 **Prompt:** `Phase P7. Read docs/redesign/PLAN.md (P7) and the files it lists. Build it now, no plan.`

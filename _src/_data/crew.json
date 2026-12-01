@@ -1,0 +1,38 @@
+[
+  {
+    "name": "Narendra R",
+    "role": "Founder",
+    "text": "Started Webessy to give ambitious businesses the kind of presence big brands take for granted. Sets the direction and the standard for everything we make.",
+    "credit": "Directed by"
+  },
+  {
+    "name": "Jayanth Harish",
+    "role": "Co-founder · Technical Head · Research Lead and Strategist",
+    "text": "Builds the technology behind our sites and campaigns, and does the research that decides the strategy before anything is made.",
+    "credit": "Technology, research and strategy:"
+  },
+  {
+    "name": "Chinmayi S",
+    "role": "Co-founder · Head of Ads and Marketing",
+    "text": "Plans and runs the campaigns, and reads the numbers so every rupee of ad spend has a job.",
+    "credit": "Ads and marketing:"
+  },
+  {
+    "name": "Mohammad Hamza",
+    "role": "Co-founder · Head of Sales and Business Operations",
+    "text": "Usually your first conversation with us. Turns what you need into a clear plan, a written quote and a schedule we keep.",
+    "credit": "Sales and business operations:"
+  },
+  {
+    "name": "Navaneeth HD",
+    "role": "Co-founder · Head of Branding and Social Media",
+    "text": "Shapes how your brand looks and sounds, and keeps your social media moving every week.",
+    "credit": "Branding and social media:"
+  },
+  {
+    "name": "Akash MS",
+    "role": "Co-founder · Head of Visual Production · Creative Director",
+    "text": "Directs the shoots, the films and the look of everything we make.",
+    "credit": "Visual production and creative direction:"
+  }
+]
