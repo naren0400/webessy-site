@@ -1,0 +1,175 @@
+---
+layout: layouts/v2.njk
+title: "Work · Webessy Studios"
+description: "Yauvana Estate, a concept website for premium plotted land in Malnad: renders, a 3D model and a scroll sequence that show what the land becomes."
+css: ["/assets/css/work.css"]
+js: ["/assets/js/work.js"]
+---
+{# Work (P7). Words: the Yauvana copy in the old WEBSITE-CONTENT.md (Work: The problem / The decision / What was
+   built / What it proves, and "We are early. That is the offer."), as CONTENT.md "Work page" asks. The accent words
+   are the ones the old page used; the view labels and the alt text are the old page's too.
+   Order (DESIGN §4): title block → the case study → we are early → Let's talk (v2/talk.njk).
+   "What was built" is a film viewer (work.js): on computers one picture frame stays in the middle of the screen while
+   the five notes scroll past beside it, showing the view each note talks about. Note 1 is the scroll sequence itself:
+   its three frames change as you scroll. On phones each note has its picture above it (the first one's frames change
+   as it passes). Reduced motion or no script: every picture with its note, still. The pictures are the old site's
+   images/work/, copied unchanged to /assets/img/work/. #}
+{% set base = urlBase or "" %}
+{% set live = "https://naren0400.github.io/yauvana-site/" %}
+{% set img = "/assets/img/work/yauvana-" %}
+
+{# ------------------------------------------------------------ title block and the still #}
+<section class="wk-head" aria-labelledby="wkH">
+  <div class="wrap">
+    <p class="label" data-fx="decode">Work</p>
+    <h1 class="power wk-head__h" id="wkH" data-fx="title">Yauvana <span class="accent">Estate</span></h1>
+    <div class="wk-head__meta">
+      <dl class="wk-tb">
+        <div><dt class="label">Project</dt><dd>Yauvana Estate</dd></div>
+        <div><dt class="label">Type</dt><dd>Concept</dd></div>
+        <div><dt class="label">Status</dt><dd>Live</dd></div>
+      </dl>
+      <p class="wk-head__place">Premium plotted land · Thirthahalli, Malnad</p>
+      <a class="link wk-head__live" href="{{ live }}" target="_blank" rel="noopener">naren0400.github.io/yauvana-site</a>
+    </div>
+  </div>
+  <div class="wrap">
+    {# The one picture with no loading="lazy": it is on screen the moment the page opens (390px: top 596 of 844; on
+       computers it sits just under the fold), so it is the page's biggest paint and should load first. #}
+    <figure class="wk-still frame">
+      <img class="pic" src="{{ img }}hero-1440.webp"
+           srcset="{{ img }}hero-720.webp 720w, {{ img }}hero-1080.webp 1080w, {{ img }}hero-1440.webp 1440w"
+           sizes="calc(100vw - 2 * clamp(16px, 4.4vw, 72px))" width="1440" height="810" decoding="async" fetchpriority="high"
+           alt="The Yauvana Estate website on a desktop: its home page, with misty Malnad hills behind the headline “Breathe young.”">
+    </figure>
+  </div>
+</section>
+
+{# ------------------------------------------------------------ the problem #}
+<section class="sec wk-problem" aria-labelledby="probH">
+  <div class="wrap">
+    <h2 class="label" id="probH" data-fx="decode">The problem</h2>
+    <p class="statement wk-problem__head" data-fx="read">Land buyers in Malnad cannot see what they are buying.</p>
+    <div class="wk-cols" data-fx="lines">
+      <p>Plots are sold from a paper layout and a site visit that eats a whole day. Most property sites in the region are a photo gallery and a phone number. They show the land as it is today&nbsp;— trees, mud, a boundary stone. They do not show what it becomes.</p>
+      <p>So the buyer is asked to imagine, and then to trust. Most of them do neither.</p>
+    </div>
+  </div>
+</section>
+
+{# ------------------------------------------------------------ the decision #}
+<section class="sec wk-decision" aria-labelledby="decH">
+  <div class="wrap">
+    <h2 class="label" id="decH" data-fx="decode">The decision</h2>
+    <p class="h2 wk-decision__line" data-fx="title">Photographs were the <span class="accent">wrong</span> proof.</p>
+    <div class="wk-cols" data-fx="lines">
+      <p>You cannot photograph a house that has not been built. For plotted land, the product is the future, not the present&nbsp;— which means renders and a 3D model are the honest way to show it, not decoration on top of photos.</p>
+      <p>That one decision shaped the whole build.</p>
+    </div>
+  </div>
+</section>
+
+{# ------------------------------------------------------------ what was built: the film viewer. Each view comes just
+   before its note, so phones show them in turn; on computers work.js stacks the views in one frame (.is-viewer).
+   The last view repeats note 5 as a picture of the title block, so screen readers skip it. #}
+<section class="sec wk-built" aria-labelledby="builtH">
+  <div class="wrap">
+    <h2 class="label" id="builtH" data-fx="decode">What was built</h2>
+    <div class="built" id="built">
+
+      <figure class="view view--seq">
+        <figcaption class="view__cap"><span class="label">View A — Desktop / Scroll</span><span class="view__n" aria-hidden="true"><span class="view__ticks"><i class="is-on"></i><i></i><i></i></span>01 / 05</span></figcaption>
+        <div class="view__frame frame"><div class="view__pic">
+          <img class="view__img is-on" src="{{ img }}entrance-1080.webp" srcset="{{ img }}entrance-720.webp 720w, {{ img }}entrance-1080.webp 1080w, {{ img }}entrance-1440.webp 1440w" sizes="(min-width: 900px) 56vw, 100vw" width="1440" height="810" loading="lazy" decoding="async"
+               alt="Frame from the Yauvana scroll sequence: a render of the main entrance arch and gatehouse">
+          <img class="view__img" src="{{ img }}avenue-1080.webp" srcset="{{ img }}avenue-720.webp 720w, {{ img }}avenue-1080.webp 1080w, {{ img }}avenue-1440.webp 1440w" sizes="(min-width: 900px) 56vw, 100vw" width="1440" height="810" loading="lazy" decoding="async"
+               alt="Frame from the Yauvana scroll sequence: a render of a tree-lined avenue with kerb lighting">
+          <img class="view__img" src="{{ img }}clubhouse-1080.webp" srcset="{{ img }}clubhouse-720.webp 720w, {{ img }}clubhouse-1080.webp 1080w, {{ img }}clubhouse-1440.webp 1440w" sizes="(min-width: 900px) 56vw, 100vw" width="1440" height="810" loading="lazy" decoding="async"
+               alt="Frame from the Yauvana scroll sequence: a render of the clubhouse and pool at dusk">
+        </div></div>
+      </figure>
+      <div class="part"><div class="part__in">
+        <p class="part__n" aria-hidden="true">01</p>
+        <h3 class="h3 part__h">Land that <span class="accent">reveals</span> itself</h3>
+        <p class="part__t">A scroll-driven image sequence that moves through the estate as you read, instead of sitting in a gallery.</p>
+      </div></div>
+
+      <figure class="view">
+        <figcaption class="view__cap"><span class="label">View B — Desktop / 3D model</span><span class="view__n" aria-hidden="true">02 / 05</span></figcaption>
+        <div class="view__frame frame"><div class="view__pic">
+          <img class="view__img" src="{{ img }}3d-model-1080.webp" srcset="{{ img }}3d-model-720.webp 720w, {{ img }}3d-model-1080.webp 1080w, {{ img }}3d-model-1440.webp 1440w" sizes="(min-width: 900px) 56vw, 100vw" width="1440" height="782" loading="lazy" decoding="async"
+               alt="Interactive 3D layout model of the estate, turned at an angle: plots, tree-lined avenues and the clubhouse">
+        </div></div>
+      </figure>
+      <div class="part"><div class="part__in">
+        <p class="part__n" aria-hidden="true">02</p>
+        <h3 class="h3 part__h">A layout you can <span class="accent">turn</span></h3>
+        <p class="part__t">An interactive 3D layout model&nbsp;— buyers look at it from any angle, instead of squinting at a flat PDF.</p>
+      </div></div>
+
+      <figure class="view view--fit">
+        <figcaption class="view__cap"><span class="label">View C — Desktop / Enquiry</span><span class="view__n" aria-hidden="true">03 / 05</span></figcaption>
+        <div class="view__frame frame"><div class="view__pic">
+          <img class="view__img" src="{{ img }}enquiry-1080.webp" srcset="{{ img }}enquiry-720.webp 720w, {{ img }}enquiry-1080.webp 1080w, {{ img }}enquiry-1440.webp 1440w" sizes="(min-width: 900px) 56vw, 100vw" width="1440" height="669" loading="lazy" decoding="async"
+               alt="Yauvana Estate enquiry section on a computer: the heading “Ask us anything.”, the site office’s contact details, and a form for name, phone, where you live and site size, with a “Send enquiry” button">
+        </div></div>
+      </figure>
+      <div class="part"><div class="part__in">
+        <p class="part__n" aria-hidden="true">03</p>
+        <h3 class="h3 part__h">Enquiries, <span class="accent">straight</span> to the seller</h3>
+        <p class="part__t">An enquiry form wired to the seller. No dashboard, no middleman.</p>
+      </div></div>
+
+      <figure class="view view--fit view--phone">
+        <figcaption class="view__cap"><span class="label">View D — Phone / Home</span><span class="view__n" aria-hidden="true">04 / 05</span></figcaption>
+        <div class="view__frame frame"><div class="view__pic">
+          <img class="view__img" src="{{ img }}phone-540.webp" srcset="{{ img }}phone-540.webp 540w, {{ img }}phone-780.webp 780w" sizes="(min-width: 900px) 15vw, 56vw" width="780" height="1688" loading="lazy" decoding="async"
+               alt="Yauvana Estate site on a mobile phone, showing the headline “Breathe young.”">
+        </div></div>
+      </figure>
+      <div class="part"><div class="part__in">
+        <p class="part__n" aria-hidden="true">04</p>
+        <h3 class="h3 part__h">Motion that feels <span class="accent">considered</span></h3>
+        <p class="part__t">Built with GSAP and Lenis, so scrolling never feels mechanical.</p>
+      </div></div>
+
+      <figure class="view view--live" aria-hidden="true">
+        <figcaption class="view__cap"><span class="label">Status</span><span class="view__n">05 / 05</span></figcaption>
+        <div class="view__frame frame"><div class="view__pic">
+          <p class="view__live"><span class="view__dot"></span>Live</p>
+          <p class="view__url">naren0400.github.io/yauvana-site</p>
+        </div></div>
+      </figure>
+      <div class="part"><div class="part__in">
+        <p class="part__n" aria-hidden="true">05</p>
+        <h3 class="h3 part__h">Built, shipped, <span class="accent">live</span></h3>
+        <p class="part__t">Deployed and hosted end to end.</p>
+        <p class="part__link"><a class="link" href="{{ live }}" target="_blank" rel="noopener">naren0400.github.io/yauvana-site</a></p>
+      </div></div>
+
+    </div>
+  </div>
+</section>
+
+{# ------------------------------------------------------------ what it proves #}
+<section class="sec wk-proves" aria-labelledby="provesH">
+  <div class="wrap">
+    <h2 class="label" id="provesH" data-fx="decode">What it proves</h2>
+    <p class="lead wk-proves__text" data-fx="lines">Everything above is running, not mocked up. The 3D model, the scroll sequence and the motion are the parts most local studios will not attempt, and they are the parts that make a buyer stay long enough to enquire.</p>
+    <p class="h2 wk-proves__lines"><span class="wk-proves__l" data-fx="title">The estate is a concept.</span> <span class="wk-proves__l" data-fx="title">The craft is <span class="accent">not.</span></span></p>
+  </div>
+</section>
+
+{# ------------------------------------------------------------ the honest line #}
+<section class="sec wk-early" aria-labelledby="earlyH">
+  <div class="wrap">
+    <h2 class="h2 wk-early__h" id="earlyH" data-fx="title">We are <span class="accent">early.</span> That is the offer.</h2>
+    <div class="wk-early__body" data-fx="lines">
+      <p>Webessy is new. That is not a disclaimer, it is the reason to work with us now.</p>
+      <p>Early clients get the whole of our attention, not a slot in a queue. They get the pricing of a studio that is building its name, and the work of one that intends to keep it. In a year, both of those change.</p>
+      <p class="wk-early__kick">If you want a studio that treats your project like it matters, catch us early.</p>
+    </div>
+  </div>
+</section>
+
+{% include "v2/talk.njk" %}

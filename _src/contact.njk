@@ -1,0 +1,93 @@
+---
+layout: layouts/v2.njk
+title: "Contact · Webessy Studios"
+description: "Tell us about your business on WhatsApp, by email or with the short form. We reply within 24 hours, then you get a written quote."
+css: ["/assets/css/contact.css"]
+js: ["/assets/js/contact.js"]
+---
+{# Contact (P7). Words: CONTENT.md "Contact page"; contact details and the Web3Forms key from _data/studio.json.
+   Order (DESIGN §4): Let's talk → WhatsApp first (the one button) → email and Instagram → the short form → what
+   happens next. The first section is "Let's talk" with its H1: foot.js lights it like the one at the end of the
+   other pages (sparks, a low sun behind the horizon line), so this page needs no other "Let's talk".
+   The form sends to the studio's inbox through Web3Forms, as on the old site (contact.js: checks, the spam trap,
+   the 3-second rule, plain lines when something is wrong). Without script the browser checks the two required
+   fields and posts it itself. Its lines and messages are the old form's. A test send is an email to Naren: stub
+   fetch when testing. #}
+{% set wa = studio.whatsappLink %}
+
+<section class="talk ct" aria-labelledby="ctH">
+  <canvas class="talk__fire" aria-hidden="true"></canvas>
+  <div class="talk__sun" aria-hidden="true"></div>
+  <div class="wrap talk__grid">
+    <div>
+      <p class="label" data-fx="decode">Contact</p>
+      <h1 class="talk__h ct__h" id="ctH" data-fx="ignite">Let’s <span class="accent">talk.</span></h1>
+      <p class="lead talk__lead">Tell us about your business on WhatsApp. You will hear back within 24 hours.</p>
+      <p class="talk__cta"><a class="btn btn--primary btn--xl" href="{{ wa }}" target="_blank" rel="noopener" data-embers>{{ studio.cta }}</a></p>
+    </div>
+    <div class="talk__side">
+      <dl class="talk__reach ct__reach">
+        <div><dt class="label">WhatsApp</dt><dd><a class="link" href="{{ wa }}" target="_blank" rel="noopener">{{ studio.whatsapp }}</a></dd></div>
+        <div><dt class="label">Email</dt><dd><a class="link" href="mailto:{{ studio.email }}">{{ studio.email }}</a></dd></div>
+        <div><dt class="label">Instagram</dt><dd><a class="link" href="{{ studio.instagramLink }}" target="_blank" rel="noopener">{{ studio.instagram }}</a></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+{# ------------------------------------------------------------ the short form. The trap box (botcheck) is Web3Forms':
+   people never see it, so a tick means a bot. Name and number are required. "What you need" is a set of boxes;
+   contact.js sends the ticked ones as one line. #}
+<section class="sec ct-form" aria-labelledby="formH">
+  <div class="wrap ct-form__grid">
+    <h2 class="h3 ct-form__h" id="formH">Or fill this in and we will come to you.</h2>
+    <div class="ct-form__box">
+      <form class="cform" action="https://api.web3forms.com/submit" method="POST" aria-labelledby="formH">
+        <input type="hidden" name="access_key" value="{{ studio.formKey }}">
+        <input type="hidden" name="subject" value="New enquiry from the website">
+        <input type="hidden" name="from_name" value="Webessy Studios website">
+        <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" hidden>
+        <div class="field">
+          <label class="field__l" for="cf-name">Name</label>
+          <input class="field__in" id="cf-name" name="name" type="text" autocomplete="name" required aria-describedby="cf-name-msg" data-empty="Add your name.">
+          <p class="field__msg" id="cf-name-msg"></p>
+        </div>
+        <div class="field">
+          <label class="field__l" for="cf-phone">WhatsApp or phone</label>
+          <input class="field__in" id="cf-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="cf-phone-msg" data-empty="Add a WhatsApp or phone number." data-short="That number looks too short.">
+          <p class="field__msg" id="cf-phone-msg"></p>
+        </div>
+        <div class="field">
+          <label class="field__l" for="cf-business">Business</label>
+          <input class="field__in" id="cf-business" name="business" type="text" autocomplete="organization">
+        </div>
+        <fieldset class="field field--need">
+          <legend class="field__l">What you need</legend>
+          <div class="chips">
+            {% for need in ["Websites", "Social media", "Design and video", "SEO", "Ads", "Not sure"] %}
+            <label class="chip"><input type="checkbox" name="need" value="{{ need }}"><span>{{ need }}</span></label>
+            {% endfor %}
+          </div>
+        </fieldset>
+        <p class="cform__go"><button class="btn btn--line cform__send" type="submit" data-sending="Sending…">Send</button></p>
+        <p class="cform__fail" role="alert" hidden>That did not send. <a class="link" href="{{ wa }}" target="_blank" rel="noopener">Message on WhatsApp</a></p>
+      </form>
+      <div class="cform__done" tabindex="-1" hidden>
+        <p class="cform__done-h">Sent.</p>
+        <p class="lead">We reply within 24 hours.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{# ------------------------------------------------------------ what happens next #}
+<section class="sec ct-next" aria-labelledby="nextH">
+  <div class="wrap">
+    <h2 class="label" id="nextH" data-fx="decode">What happens next</h2>
+    <ol class="ct-steps">
+      <li class="ct-step" data-fx="rise" style="--i:0"><span class="ct-step__n" aria-hidden="true">01</span><p class="ct-step__t">You message us.</p></li>
+      <li class="ct-step" data-fx="rise" style="--i:1"><span class="ct-step__n" aria-hidden="true">02</span><p class="ct-step__t">We reply within <span class="odo" data-odo>24</span> hours.</p></li>
+      <li class="ct-step" data-fx="rise" style="--i:2"><span class="ct-step__n" aria-hidden="true">03</span><p class="ct-step__t">You get a written quote.</p></li>
+    </ol>
+  </div>
+</section>

@@ -1,0 +1,160 @@
+/* Webessy about (P6): the title and the studio, the crew (C11: title cards, then the end credits), what you can
+   count on. The vision is vision.css; "Let's talk" and the footer are frame.css; the behaviour is about.js.
+   Every word sits on plain Space: Cloud 17:1, Star 11.9:1, Ochre 9.2:1, Quiet 8.3:1, Solar 6.3:1. The light that
+   crosses a name and the glint on its line pass in about a second and leave nothing behind. The low sun behind
+   "Your business" stays: at its brightest (Space with 20% Solar) Solar on it is still 5.0:1. */
+
+/* ------------------------------------------------------------ title and the studio */
+.ab-title { padding-top: calc(var(--nav-h) + clamp(64px, 11vw, 168px)); padding-bottom: clamp(88px, 11vw, 180px); }
+.ab-title__h { margin-top: 22px; max-width: 12.5em; }
+.ab-title__text { margin-top: clamp(48px, 6vw, 96px); }
+
+/* ------------------------------------------------------------ the crew (C11)
+   As plain blocks (no script, reduced motion, a screen too short): the heading, the six cards, then the credits.
+   .is-pinned (about.js): a stage as tall as the screen holds still while its run scrolls past; the cards take
+   turns on it, then the credits roll up it. The names are sized to the longest one: --nm1 is its width in em on
+   one line (wide screens), --nm2 the longest single word (phones, where a name may take two lines). Measured in
+   Chrome (Archivo 250 at 125% width, .12em apart, with the .12em padding): MOHAMMAD HAMZA 14.51em, NAVANEETH
+   8.96em. Both get 4% to spare. */
+.crew { position: relative; overflow-x: clip; --nm1: 15.1; --nm2: 9.3; }   /* clip (not hidden) keeps the stage sticky */
+.crew__h { text-align: center; }
+.crew__n, .crew__bar { display: none; }
+.cards { container-type: inline-size; }
+.card { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.card__role {
+  order: -1; max-width: 72em; font: 400 var(--fs-label)/1.7 var(--hud);
+  letter-spacing: .2em; text-transform: uppercase; color: var(--ochre); text-wrap: balance;
+}
+.card__name {
+  position: relative; max-width: 100%; margin-top: clamp(12px, 2svh, 26px); padding-left: .12em;   /* the padding centres it: each line ends in .12em of spacing */
+  font-weight: 250; font-stretch: 125%; line-height: 1.04; letter-spacing: .12em; text-transform: uppercase; text-wrap: balance;
+  font-size: min(calc((100vw - 2 * var(--pad)) / var(--nm1)), 16svh);
+  font-size: min(calc(100cqi / var(--nm1)), 16svh);
+}
+/* the unseen copy of a name that a band of light crosses (it lies exactly over the name) */
+.card__glint {
+  position: absolute; inset: 0; padding-left: inherit; color: transparent; opacity: 0; pointer-events: none;
+  background: linear-gradient(100deg, transparent 38%, var(--fire-white) 47%, var(--fire-gold) 52%, transparent 61%) 100% 0 / 400% 100% no-repeat;
+  -webkit-background-clip: text; background-clip: text;
+}
+.card__hz {   /* a horizon under the name; a glint of light runs along it */
+  position: relative; display: block; width: min(100%, 720px); height: 1px; margin-top: clamp(16px, 2.6svh, 34px);
+  background: linear-gradient(to right, rgb(var(--cloud-rgb) / 0), rgb(var(--cloud-rgb) / .42) 18%, rgb(var(--cloud-rgb) / .42) 82%, rgb(var(--cloud-rgb) / 0));
+}
+.card__hz::after {
+  content: ""; position: absolute; left: 0; top: -2px; width: 34%; height: 5px; border-radius: 50%; opacity: 0;
+  background: radial-gradient(closest-side, var(--fire-white), rgb(var(--solar-rgb) / .55) 55%, rgb(var(--solar-rgb) / 0));
+}
+.card__text { max-width: 33em; margin-top: clamp(16px, 2.6svh, 34px); font-size: var(--fs-lead); line-height: 1.55; color: var(--quiet); text-wrap: pretty; }
+@media (max-width: 759px) {
+  .card__name {
+    font-size: calc((100vw - 2 * var(--pad)) / var(--nm2));
+    font-size: calc(100cqi / var(--nm2));
+  }
+}
+
+/* the end credits */
+.roll__list { position: relative; display: grid; justify-items: center; gap: clamp(56px, 8vw, 120px); padding-inline: var(--gl) var(--gr); text-align: center; }
+.roll__it { position: relative; display: grid; justify-items: center; gap: 14px; max-width: 100%; }
+.roll__d { max-width: 36em; font: 400 var(--fs-label)/1.6 var(--hud); letter-spacing: .2em; text-transform: uppercase; color: var(--quiet); text-wrap: balance; }
+.roll__n {
+  display: block; max-width: 100%; padding-left: .1em; font-weight: 250; font-stretch: 125%;
+  font-size: clamp(25px, 3.4vw, 56px); line-height: 1.08; letter-spacing: .1em; text-transform: uppercase; text-wrap: balance;
+}
+.roll__it--open .roll__n { padding-left: .26em; font-size: clamp(18px, 1.7vw, 28px); letter-spacing: .26em; color: var(--star); }
+.roll__it--made { margin-top: clamp(16px, 3vw, 48px); }
+.roll__it--star { isolation: isolate; margin-top: clamp(40px, 7vw, 120px); gap: 20px; }
+.roll__it--star .roll__d { color: var(--solar); }
+.roll__star {
+  position: relative; padding-left: 0; font-weight: 900; font-stretch: 112%; font-size: clamp(54px, 9vw, 170px);   /* YOUR BUSINESS: 9.47em, one line */
+  line-height: .84; letter-spacing: -.04em; color: var(--solar);
+}
+@media (max-width: 759px) { .roll__star { font-stretch: 76%; font-size: 20.5vw; } }   /* two lines: BUSINESS is 4.09em */
+.crew.is-pinned .roll__it--star::before {   /* pinned only: a low sun comes up behind "Your business" once it stands in the middle */
+  content: ""; position: absolute; z-index: -1; left: 50%; top: 62%; width: min(150vw, 1500px); height: min(80vw, 760px);
+  border-radius: 50%; transform: translate(-50%, -50%); opacity: 0; pointer-events: none;
+  background: radial-gradient(closest-side, rgb(var(--solar-rgb) / .2), rgb(var(--solar-rgb) / .06) 55%, rgb(var(--solar-rgb) / 0));
+}
+
+/* plain blocks: the frame around them */
+.crew:not(.is-pinned) .crew__run { padding-block: clamp(80px, 9vw, 150px); }
+.crew:not(.is-pinned) .crew__hud { padding-inline: var(--gl) var(--gr); }
+.crew:not(.is-pinned) .cards { display: grid; gap: clamp(88px, 11vw, 168px); margin-top: clamp(56px, 7vw, 112px); padding-inline: var(--gl) var(--gr); }
+.crew:not(.is-pinned) .roll { margin-top: clamp(120px, 15vw, 240px); }
+
+/* plain blocks with motion (about.js, .is-flow): each comes into focus as it comes up the screen */
+.crew.is-flow .card > *, .crew.is-flow .roll__it { opacity: 0; transform: translate3d(0, 22px, 0); filter: blur(8px); }
+.crew.is-flow .card.is-in > *, .crew.is-flow .roll__it.is-in {
+  opacity: 1; transform: none; filter: none;
+  transition: opacity 1s var(--d, 0s), transform 1.3s var(--ease) var(--d, 0s), filter 1s var(--d, 0s);
+}
+
+/* ------------------------------------------------------------ pinned: the stage */
+.crew.is-pinned .crew__stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.crew.is-pinned .crew__stage::after {   /* the credits come up out of the dark under the HUD */
+  content: ""; position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; height: 160px; pointer-events: none;
+  background: linear-gradient(to top, var(--space) 48%, rgb(var(--space-rgb) / 0)); opacity: 0; transition: opacity .8s;
+}
+.crew.is-pinned .crew__stage.is-roll::after { opacity: 1; }
+.crew.is-pinned .crew__hud {
+  position: absolute; z-index: 3; left: var(--gl); right: var(--gr); bottom: max(22px, env(safe-area-inset-bottom, 0px));
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 12px 24px;
+}
+.crew.is-pinned .crew__h { text-align: left; }
+.crew.is-pinned .crew__n {
+  display: block; font: 400 var(--fs-label)/1.5 var(--hud); letter-spacing: .2em; color: var(--quiet);
+  font-variant-numeric: tabular-nums; transition: opacity .6s;
+}
+.crew__n b { font-weight: 400; color: var(--cloud); }
+.crew.is-pinned .is-roll .crew__n { opacity: 0; }
+.crew.is-pinned .crew__bar { display: block; grid-column: 1 / -1; height: 1px; overflow: hidden; background: var(--line); }
+.crew__bar i { display: block; height: 100%; background: var(--ochre); transform: scaleX(0); transform-origin: 0 50%; }
+
+/* pinned: the title cards. Each part comes into focus with a small upward move, one after the other; a card that
+   has had its turn goes on upward. Nothing slides sideways (C9). */
+.crew.is-pinned .cards { position: absolute; z-index: 1; left: var(--gl); right: var(--gr); top: calc(var(--nav-h) + 16px); bottom: 96px; }
+.crew.is-pinned .card { position: absolute; inset: 0; justify-content: center; }
+.card__name { --d: .05s; }
+.card__role { --d: .3s; }
+.card__hz { --d: .45s; }
+.card__text { --d: .6s; }
+.crew.is-pinned .card > * { opacity: 0; transform: translate3d(0, 28px, 0); filter: blur(12px); transition: opacity .45s, transform .7s var(--ease), filter .45s; }
+.crew.is-pinned .card.is-past > * { transform: translate3d(0, -22px, 0); }
+.crew.is-pinned .card.is-on > * {
+  opacity: 1; transform: none; filter: none;
+  transition: opacity 1s var(--d), transform 1.5s var(--ease) var(--d), filter 1.1s var(--d);
+}
+.crew.is-pinned .card:not(.is-on) > .card__hz { transform: scaleX(0); filter: none; }
+.crew.is-pinned .card.is-on .card__glint { animation: crew-sweep 1.4s cubic-bezier(.45, 0, .4, 1) .8s both; }
+.crew.is-pinned .card.is-on .card__hz::after { animation: crew-glint 1.9s cubic-bezier(.45, 0, .4, 1) .95s both; }
+@keyframes crew-sweep { from { opacity: 1; background-position: 100% 0; } to { opacity: 1; background-position: 0 0; } }
+@keyframes crew-glint { 0% { opacity: 0; transform: translateX(-100%); } 25%, 75% { opacity: 1; } 100% { opacity: 0; transform: translateX(300%); } }
+
+/* pinned: the end credits roll up the stage (about.js moves the list). Each credit comes into focus with a small
+   upward move as it rises past the lower part of the screen, and goes soft again if it goes back down. */
+.crew.is-pinned .roll { position: absolute; z-index: 1; left: 0; right: 0; top: 0; }
+.crew.is-pinned .roll__list { transform: translate3d(0, 110svh, 0); will-change: transform; }
+.crew.is-pinned .roll__it { opacity: 0; transform: translate3d(0, 22px, 0); filter: blur(10px); transition: opacity .5s, transform .8s var(--ease), filter .5s; }
+.crew.is-pinned .roll__it.is-in { opacity: 1; transform: none; filter: none; transition: opacity 1.1s, transform 1.4s var(--ease), filter 1.1s; }
+.crew.is-pinned .roll__it--star { margin-top: 26svh; }
+.crew.is-pinned .roll__it--star::before { transition: opacity 2.4s ease; }
+.crew.is-pinned .roll__it--star.is-lit::before { opacity: 1; }
+.crew.is-pinned .roll__it--star.is-lit .card__glint { animation: crew-sweep 1.6s cubic-bezier(.45, 0, .4, 1) .3s both; }
+
+/* ------------------------------------------------------------ what you can count on */
+.count__list { max-width: 1320px; margin-top: clamp(40px, 5vw, 72px); border-top: 1px solid var(--line); }
+.count__it {
+  position: relative; display: grid; grid-template-columns: clamp(48px, 7vw, 120px) minmax(0, 1fr); column-gap: clamp(12px, 2vw, 32px);
+  align-items: baseline; padding: clamp(24px, 2.8vw, 44px) 0; border-bottom: 1px solid var(--line);
+}
+.count__it::after {   /* an ochre line draws along the row as it comes in */
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--ochre);
+  transform: scaleX(0); transform-origin: 0 50%; transition: transform 1.6s var(--ease) calc(.3s + var(--i) * 120ms);
+}
+.count__it.is-in::after, .rm .count__it::after, html:not(.js) .count__it::after { transform: none; }
+.js:not(.rm) .count__it[data-fx] { transition-delay: calc(var(--i) * 120ms); }
+.count__n { font: 400 var(--fs-label)/1.5 var(--hud); letter-spacing: .2em; color: var(--ochre); }
+.count__t { font-weight: 650; font-size: clamp(28px, 3.7vw, 64px); line-height: 1.05; letter-spacing: -.028em; text-wrap: balance; }
+.count__t .odo { color: var(--ochre); }
+.count__sub { display: block; margin-top: 12px; font-size: var(--fs-lead); font-weight: 400; line-height: 1.4; letter-spacing: 0; color: var(--quiet); }
+@media (max-width: 759px) { .count__it { grid-template-columns: minmax(0, 1fr); row-gap: 10px; } }

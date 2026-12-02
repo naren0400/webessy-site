@@ -1,0 +1,68 @@
+{# Everything inside <head> for the v2 pages. A page gives, in its front matter:
+     title, description              always
+     ogTitle, ogDescription          only when the link preview should say something else
+     css: ["/assets/css/x.css"]      extra stylesheets for this page only
+     js: ["/assets/js/x.js"]         extra scripts for this page only (they run after core.js and nav.js)
+     canonical: false                a page with no address of its own (the 404): no canonical, no link preview
+     noindex: true                   keep the page out of search engines
+     baseAtRoot: true                read every link and file from the top of the site (the 404)
+   The site's address (site.url) comes from tools/set-domain.js. -#}
+<meta charset="utf-8">
+{% if baseAtRoot %}
+<!-- The server shows this page at any address that does not exist, even a deep one like /old/page/, so every link
+     and file is read from the top of the site. (Every address on the v2 pages starts with / already: this is the
+     safety net. It would also send a link to "#main" to the home page, so the page fixes its skip link.) -->
+<base href="/">
+{% endif %}
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{ title }}</title>
+<meta name="description" content="{{ description }}">
+{% if noindex %}
+<meta name="robots" content="noindex">
+{% endif %}
+{% if canonical != false %}
+<link rel="canonical" href="{{ site.url }}{{ page.url }}">
+{% endif %}
+<meta name="theme-color" content="#07080D"><!-- the Space colour: a meta tag cannot read the CSS token -->
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+{% if canonical != false %}
+<!-- link previews (WhatsApp, Facebook, LinkedIn, X) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Webessy Studios">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="{{ ogTitle or title }}">
+<meta property="og:description" content="{{ ogDescription or description }}">
+<meta property="og:url" content="{{ site.url }}{{ page.url }}">
+<meta property="og:image" content="{{ site.url }}/assets/img/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Webessy Studios logo and the words “Dominate your business game.” beside the sun rising over the curve of the Earth, seen from space">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ ogTitle or title }}">
+<meta name="twitter:description" content="{{ ogDescription or description }}">
+<meta name="twitter:image" content="{{ site.url }}/assets/img/og-image.jpg">
+<meta name="twitter:image:alt" content="The Webessy Studios logo and the words “Dominate your business game.” beside the sun rising over the curve of the Earth, seen from space">
+{% endif %}
+<!-- "js" and "rm" (reduced motion) are set before the first paint, so the CSS knows. If core.js has not
+     started after 8 seconds, "js" is taken away again and the page shows as plain, readable content. -->
+<script>(function(r){r.classList.add('js');try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)r.classList.add('rm')}catch(e){}setTimeout(function(){if(!r.classList.contains('wx'))r.classList.remove('js')},8000)})(document.documentElement)</script>
+<link rel="preload" href="/assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/michroma-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/base.css">
+<link rel="stylesheet" href="/assets/css/frame.css">
+{% for file in css %}
+<link rel="stylesheet" href="{{ file }}">
+{% endfor %}
+<script src="/assets/vendor/lenis.min.js" defer></script>
+<script src="/assets/js/core.js" defer></script>
+<script src="/assets/js/nav.js" defer></script>
+<script src="/assets/js/foot.js" defer></script>
+{% for file in js %}
+<script src="{{ file }}" defer></script>
+{% endfor %}

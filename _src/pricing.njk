@@ -1,0 +1,168 @@
+---
+layout: layouts/v2.njk
+title: "Pricing · Webessy Studios"
+description: "Clear numbers. Website plans are paid once, social media plans are monthly, and every price is agreed in writing before you pay."
+override:css: ["/assets/css/pricing.css"]
+js: ["/assets/js/pricing.js"]
+---
+{# Pricing (P5). Words: CONTENT.md "Pricing page". Every price, row, best-for line, note and footnote comes from
+   _data/pricing.json: nothing with a number in it is typed here. A price inside a sentence ("Add-on ₹2,299 / mo")
+   gets the odometer through the odo filter (eleventy.config.js).
+   Order: title → the two plan sets behind one toggle (C10) → Let's talk (v2/talk.njk).
+   Each set: its label and words → the levels (one list of plans) → website notes, or the social table, its
+   footnotes and the glossary "What these words mean" (C1).
+   pricing.js runs the toggle (the address /pricing/#websites or /pricing/#social picks the set) and the levels:
+   pinned on big screens (the plans rise like monoliths, a spotlight moves from plan to plan as you scroll, the
+   lit plan's best-for line shows under the horizon like a film subtitle), a swipe row of cards on phones.
+   Without script both sets show, one under the other, each labelled "Website · one-time" or "Social media ·
+   per month" (C1). -#}
+{% set W = pricing.websites %}
+{% set S = pricing.social %}
+{% set glossary = [
+  { t: "Reel", d: "A short vertical video for Instagram and Facebook." },
+  { t: "Post", d: "A single picture or design on your feed. A carousel is a post people swipe through, several slides in one." },
+  { t: "Story", d: "A short post that shows for 24 hours." },
+  { t: "Shoot visit", d: "A day our team comes to your place to shoot photos and video." },
+  { t: "Motion graphics reel", d: "A reel made with animated text and graphics instead of camera footage." },
+  { t: "Brand video", d: "A longer film about your business, to use anywhere." },
+  { t: "Product / photo shoot", d: "Professional photos of your products or place, edited and ready to use." },
+  { t: "Reel ideas, hooks and trending audio", d: "We plan what to post, how each reel opens, and which sounds are trending." },
+  { t: "Content calendar", d: "The plan for the month, shared with you before we post. “Trends” and “festival & offers” mean we also plan around trends, festivals and your offers." },
+  { t: "Profile setup / full refresh", d: "We set up your profile; on higher plans we redesign it fully." },
+  { t: "Meta ads management", d: "We plan, run and adjust your Instagram and Facebook ads. Ad spend is paid by you directly to Meta." },
+  { t: "Report", d: "What worked, in plain words, on the schedule of your plan, with a call on higher plans." }
+] %}
+
+{# One plan set's levels: LEVEL 01 to the top plan. set = pricing.websites or pricing.social; more = the
+   "More than Legendary" step (social only), drawn as a dashed level above the top; wa = the WhatsApp link.
+   The HUD (pinned) and the swipe count (phones) are pictures of the scroll, so screen readers skip them. #}
+{% macro levels(set, more, wa, name) %}
+{% set n = set.plans | length %}
+<div class="lv-run" style="--n:{{ n }};--cols:{{ n + (1 if more else 0) }}">
+  <div class="lv-stage">
+    <p class="lv-hud" aria-hidden="true"><span class="lv-hud__t">Level</span><b class="lv-hud__n">01</b><span class="lv-hud__of">/ 0{{ n }}</span><span class="lv-hud__bar"><i></i></span></p>
+    <div class="lv-field">
+      <i class="lv-spot" aria-hidden="true"></i>
+      <ol class="lv" aria-label="{{ name }}">
+        {% for p in set.plans %}
+        {% set i = loop.index0 %}
+        {% set shown = p.display or p.price %}
+        <li class="lv__it" style="--i:{{ i }}">
+          <span class="lv__col" aria-hidden="true"></span>
+          <div class="lv__head">
+            <p class="lv__lvl"><span class="lv__meter" aria-hidden="true">{% for k in range(0, n) %}<i style="--k:{{ k }}"{% if k <= i %} class="on"{% endif %}></i>{% endfor %}</span><span>Level 0{{ i + 1 }}</span>{% if p.badge %} <span class="lv__badge">{{ p.badge }}</span>{% endif %}</p>
+            <h3 class="lv__name">{{ p.name }}</h3>
+            {% if shown %}
+            <p class="lv__price">{% if p.from %}<span class="lv__pre">from</span> {% endif %}<span class="odo" data-odo>{{ shown }}</span> <span class="lv__per">{{ set.billing }}</span></p>
+            {% else %}
+            <p class="lv__talk">{{ p.talk }}</p>
+            {% endif %}
+          </div>
+          <p class="lv__best">{{ p.best }}</p>
+        </li>
+        {% endfor %}
+        {% if more %}
+        <li class="lv__it lv__it--more" style="--i:{{ n }}">
+          <span class="lv__col" aria-hidden="true"></span>
+          <div class="lv__head">
+            <h3 class="lv__more">{{ more.name }}</h3>
+            <p class="lv__ask"><a class="link" href="{{ wa }}" target="_blank" rel="noopener">{{ more.best }}</a></p>
+          </div>
+        </li>
+        {% endif %}
+      </ol>
+      <i class="lv-ground" aria-hidden="true"></i>
+    </div>
+    <p class="lv-swipe" aria-hidden="true"><span class="lv-swipe__n"><b>01</b> / 0{{ n }}</span><span class="lv-swipe__bar"><i></i></span></p>
+  </div>
+</div>
+{% endmacro %}
+
+{# ------------------------------------------------------------ title #}
+<section class="pr-title" aria-labelledby="prH">
+  <div class="wrap">
+    <p class="label" data-fx="decode">Pricing</p>
+    <h1 class="h2 pr-title__h" id="prH" data-fx="title">Clear numbers. <span class="accent">In writing.</span></h1>
+    <p class="lead pr-title__lead" data-fx="lines">Two kinds of plans. Websites are paid once. Social media is a monthly plan. Every price is agreed in writing before you pay.</p>
+  </div>
+</section>
+
+{# ------------------------------------------------------------ the two plan sets. The toggle stays at the top
+   of the screen while the sets are on it (pricing.js makes it a tab pair; without script it is not shown). #}
+<section class="pr" id="plans" aria-labelledby="prH">
+  <div class="pr__tog wrap">
+    <div class="ptab" aria-labelledby="prH">
+      <button class="ptab__b" type="button" id="tabWeb" data-set="websites">Website · <span>{{ W.billing }}</span></button>
+      <button class="ptab__b" type="button" id="tabSoc" data-set="social">Social media · <span>{{ S.billing }}</span></button>
+      <i class="ptab__pill" aria-hidden="true"></i>
+    </div>
+  </div>
+
+  {# ---------------------------------------------------------- Website · one-time #}
+  <div class="pset" id="websites">
+    <div class="pset__head wrap">
+      <h2 class="label pset__label" data-fx="decode">Website · {{ W.billing }}</h2>
+      <p class="pset__h" data-fx="rise">{{ W.intro }}</p>
+    </div>
+    {{ levels(W, null, studio.whatsappLink, "Website · " + W.billing) }}
+    <ul class="notes wrap">
+      {% for note in W.notes %}
+      <li>{{ note | odo | safe }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  {# ---------------------------------------------------------- Social media · per month #}
+  <div class="pset" id="social">
+    {% set hw = S.heading.split(" ") %}
+    <div class="pset__head wrap">
+      <h2 class="label pset__label" data-fx="decode">Social media · {{ S.billing }}</h2>
+      <p class="pset__h" data-fx="rise">{{ hw.slice(0, -1).join(" ") }} <span class="accent">{{ hw | last }}</span></p>
+      <p class="lead pset__lead" data-fx="rise">{{ S.intro }}</p>
+    </div>
+    {{ levels(S, S.more, studio.whatsappLink, "Social media · " + S.billing) }}
+
+    {# the full comparison. Its rows draw in one by one (pricing.js). On phones each row becomes a block:
+       the row's name, then the five plans with their value (the plan names there are for the eye only). #}
+    <div class="cmp wrap" style="--n:{{ S.plans | length }}">
+      <table class="cmp__t" role="table">
+        <caption class="sr-only">Social media · {{ S.billing }}</caption>
+        <thead role="rowgroup">
+          <tr class="cmp__r cmp__r--h" role="row">
+            <td class="cmp__c0" role="cell"></td>
+            {% for p in S.plans %}
+            <th scope="col" role="columnheader" style="--c:{{ loop.index }}"><span class="cmp__lvl" aria-hidden="true">Level 0{{ loop.index }}</span> <span class="cmp__name">{{ p.name }}</span> <span class="cmp__price"><span class="odo" data-odo>{{ p.display }}</span></span></th>
+            {% endfor %}
+          </tr>
+        </thead>
+        <tbody role="rowgroup">
+          {% for r in S.rows %}
+          <tr class="cmp__r cmp__r--b" role="row">
+            <th scope="row" role="rowheader">{{ r.label }}</th>
+            {% for v in r.values %}
+            <td role="cell" style="--c:{{ loop.index }}"><span class="cmp__p" aria-hidden="true">{{ S.plans[loop.index0].name }}</span>{% if v %}<span class="cmp__v">{{ v | odo | safe }}</span>{% else %}<span class="cmp__v cmp__v--no"><span aria-hidden="true">—</span><span class="sr-only">Not included</span></span>{% endif %}</td>
+            {% endfor %}
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <ul class="fn wrap">
+      {% for f in S.footnotes %}
+      <li>{{ f }}</li>
+      {% endfor %}
+    </ul>
+
+    {# C1: the words in the table, in plain English #}
+    <div class="gl wrap">
+      <h3 class="gl__h" data-fx="title">What these words mean</h3>
+      <dl class="gl__list">
+        {% for g in glossary %}
+        <div class="gl__it"><dt>{{ g.t }}</dt><dd>{{ g.d }}</dd></div>
+        {% endfor %}
+      </dl>
+    </div>
+  </div>
+</section>
+
+{% include "v2/talk.njk" %}

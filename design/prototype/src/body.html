@@ -1,0 +1,351 @@
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- opening title card (first visit, motion only) -->
+<div class="intro" id="intro" aria-hidden="true">
+  <p class="intro__line"><span data-decode>A Webessy Studios production</span></p>
+</div>
+
+<canvas class="sky" id="sky" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+
+<nav class="nav" id="nav" aria-label="Main">
+  <a class="nav__mark" href="#top" aria-label="Webessy Studios, back to the top">{{NAVMARK}}</a>
+  <div class="nav__links" id="navLinks">
+    <a href="#services">Services</a>
+    <a href="#work">Work</a>
+    <a href="#process">Process</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#crew">Crew</a>
+  </div>
+  <a class="btn btn--nav" href="{{WA}}" target="_blank" rel="noopener">Start your project</a>
+  <button class="nav__menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+</nav>
+
+<div class="menu" id="menu" hidden>
+  <nav class="menu__links" aria-label="Menu">
+    <a href="#services"><span>01</span>Services</a>
+    <a href="#work"><span>02</span>Work</a>
+    <a href="#process"><span>03</span>Process</a>
+    <a href="#pricing"><span>04</span>Pricing</a>
+    <a href="#crew"><span>05</span>Crew</a>
+    <a href="#contact"><span>06</span>Contact</a>
+  </nav>
+  <a class="btn" href="{{WA}}" target="_blank" rel="noopener">Start your project</a>
+</div>
+
+<!-- 01 · THE ASCENT — the film plays as you scroll; the page then slides over the living sun -->
+<div class="hero-wrap" id="heroWrap">
+  <header class="hero" id="top">
+    <canvas class="hero__layer" id="hFrames" aria-hidden="true"></canvas>
+    <canvas class="hero__layer hero__live" id="hLive" aria-hidden="true"></canvas>
+    <canvas class="hero__layer hero__live" id="hFx" aria-hidden="true"></canvas>
+    <div class="hero__veil" aria-hidden="true"></div>
+
+    <div class="beat beat--1" id="beat1">
+      <p class="hud-kicker"><span class="ink" data-ink="small">Webessy Studios · Digital marketing agency</span></p>
+      <h1 class="b1">
+        <span class="b1__big"><span class="ink" data-ink="big" data-split="chars">Dominate</span></span>
+        <span class="b1__thin"><span class="ink" data-ink="big" data-split="chars">your business game.</span></span>
+      </h1>
+    </div>
+
+    <div class="beat beat--2" id="beat2">
+      <p class="b2">
+        <span class="b2__thin"><span class="ink" data-ink="big" data-split="chars">Rise above</span></span>
+        <span class="b2__big"><span class="ink" data-ink="big" data-split="chars">the competition.</span></span>
+      </p>
+    </div>
+
+    <div class="beat beat--3" id="beat3">
+      <p class="b3">
+        <span class="b3__big"><span class="ink" data-ink="big" data-split="chars">Lead your</span></span>
+        <span class="b3__big"><span class="ink ink--accent" data-ink="accent" data-split="chars">industry.</span></span>
+      </p>
+      <p class="b3__sub"><span class="ink" data-ink="small">Give your business an unfair advantage online.</span></p>
+      <div class="b3__cta">
+        <a class="btn" href="{{WA}}" target="_blank" rel="noopener">Start your project</a>
+        <a class="link b3__more" href="#services"><span class="ink" data-ink="small">See what we do</span></a>
+      </div>
+    </div>
+
+    <div class="hud" aria-hidden="true">
+      <p class="hud__label"><span class="ink" data-ink="small">Altitude</span></p>
+      <p class="hud__value"><span class="ink" data-ink="small"><b id="altV">001.2</b> km</span></p>
+      <p class="hud__layer"><span class="ink" data-ink="small" id="altL">Troposphere</span></p>
+    </div>
+    <a class="cue" id="cue" href="#studio"><span class="ink" data-ink="small"><span class="cue__t">Scroll to ascend</span><i aria-hidden="true"></i></span></a>
+    <div class="hero__shade" id="hShade" aria-hidden="true"></div>
+  </header>
+</div>
+
+<main id="main">
+
+  <!-- the studio: what Webessy is, read as you scroll -->
+  <section class="studio" id="studio" aria-labelledby="studioH">
+    <div class="wind" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="wrap">
+      <h2 class="label" id="studioH" data-fx="decode">The studio</h2>
+      <p class="statement" data-fx="read">Webessy Studios is a digital marketing agency. We build your <span class="el el--akasha">website</span>, run your <span class="el el--vayu">social media</span>, create your <span class="el el--agni">design and video</span>, get you found on <span class="el el--jala">search</span> and grow you with <span class="el el--prithvi">ads</span>. One team, every element, so your business leads instead of follows.</p>
+      <dl class="facts">
+        <div class="fact" data-fx="rise"><dt class="label">Reply</dt><dd>Within 24 hours</dd></div>
+        <div class="fact" data-fx="rise"><dt class="label">Quote</dt><dd>In writing, before you pay</dd></div>
+        <div class="fact" data-fx="rise"><dt class="label">Ownership</dt><dd>Everything in your name</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <div class="marquee" id="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <span>Websites</span><i>✦</i><span class="o">Social media</span><i>✦</i><span>Design</span><i>✦</i><span class="o">Video</span><i>✦</i><span>SEO</span><i>✦</i><span class="o">Paid ads</span><i>✦</i>
+    </div>
+  </div>
+
+  <!-- 02 · THE FIVE ELEMENTS — one pinned stage, five chapters -->
+  <section class="elements" id="services" aria-labelledby="elH">
+    <div class="wrap elements__intro">
+      <p class="label" data-fx="decode">The five elements · पञ्चभूत</p>
+      <h2 class="h2" id="elH" data-fx="title">Five elements. <span class="accent">One studio.</span></h2>
+      <p class="lead" data-fx="lines">Indian philosophy says everything is made of five elements: space, air, fire, water and earth. The Upanishads name them in that order, each born from the one before. We built Webessy the same way. Five crafts, one team, each making the next one stronger.</p>
+    </div>
+
+    <div class="stage" id="stage">
+      <div class="stage__pin">
+        <canvas class="stage__gl" id="stageGl" aria-hidden="true"></canvas>
+        <div class="stage__scrim" aria-hidden="true"></div>
+        <svg class="stage__glyph" id="glyph" viewBox="0 0 1000 560" aria-hidden="true">
+          <text x="500" y="400" class="g g--0 is-on">आकाश</text>
+          <text x="500" y="400" class="g g--1">वायु</text>
+          <text x="500" y="400" class="g g--2">अग्नि</text>
+          <text x="500" y="400" class="g g--3">जल</text>
+          <text x="500" y="400" class="g g--4">पृथ्वी</text>
+        </svg>
+        <div class="stage__words" aria-hidden="true">
+          <span class="sw" data-i="0">Akasha</span>
+          <span class="sw" data-i="1">Vayu</span>
+          <span class="sw" data-i="2">Agni</span>
+          <span class="sw" data-i="3">Jala</span>
+          <span class="sw" data-i="4">Prithvi</span>
+        </div>
+        <ol class="stage__index" id="stageIndex">
+          <li class="is-on"><a href="#ch-0"><b>01</b> Akasha <span lang="sa">आकाश</span></a></li>
+          <li><a href="#ch-1"><b>02</b> Vayu <span lang="sa">वायु</span></a></li>
+          <li><a href="#ch-2"><b>03</b> Agni <span lang="sa">अग्नि</span></a></li>
+          <li><a href="#ch-3"><b>04</b> Jala <span lang="sa">जल</span></a></li>
+          <li><a href="#ch-4"><b>05</b> Prithvi <span lang="sa">पृथ्वी</span></a></li>
+        </ol>
+
+        <div class="stage__panels">
+          <article class="panel panel--0 is-on" id="ch-0" aria-labelledby="ch0h">
+            <p class="sw-static" aria-hidden="true">Akasha</p>
+            <p class="label panel__k">01 · Space · Websites</p>
+            <h3 class="panel__h" id="ch0h">Your space online.</h3>
+            <p class="panel__p">A website that makes the first impression for you. Fast, made for phones, and built to turn visitors into enquiries.</p>
+            <ul class="panel__list"><li>Business websites</li><li>Landing pages</li><li>Online stores</li><li>Care plan</li></ul>
+            <a class="link" href="#pricing">See website plans</a>
+          </article>
+          <article class="panel panel--1" id="ch-1" aria-labelledby="ch1h">
+            <p class="sw-static" aria-hidden="true">Vayu</p>
+            <p class="label panel__k">02 · Air · Social media and content</p>
+            <h3 class="panel__h" id="ch1h">Your voice, carried everywhere.</h3>
+            <p class="panel__p">Content planned, shot and edited in-house, then posted on a rhythm your audience starts to expect.</p>
+            <ul class="panel__list"><li>Content strategy</li><li>Reels and posts</li><li>Shooting and editing</li><li>Account management</li></ul>
+            <a class="link" href="#contact">Plan your content</a>
+          </article>
+          <article class="panel panel--2" id="ch-2" aria-labelledby="ch2h">
+            <p class="sw-static" aria-hidden="true">Agni</p>
+            <p class="label panel__k">03 · Fire · Branding, design and video</p>
+            <h3 class="panel__h" id="ch2h">Work that stops the scroll.</h3>
+            <p class="panel__p">Brand identities, posters and films with the heat to make people look twice, and the craft to make them remember.</p>
+            <ul class="panel__list"><li>Brand identity</li><li>Posters and creatives</li><li>Video production</li><li>Motion graphics</li></ul>
+            <a class="link" href="#crew">Meet the crew</a>
+          </article>
+          <article class="panel panel--3" id="ch-3" aria-labelledby="ch3h">
+            <p class="sw-static" aria-hidden="true">Jala</p>
+            <p class="label panel__k">04 · Water · SEO</p>
+            <h3 class="panel__h" id="ch3h">Be the first choice.</h3>
+            <p class="panel__p">When someone searches for what you do, your name should be the one they find first. Like water, search works slowly and deeply, and it keeps working.</p>
+            <ul class="panel__list"><li>Google Business Profile</li><li>Search optimisation</li><li>Local search</li><li>Content that ranks</li></ul>
+            <a class="link" href="#contact">Get found first</a>
+          </article>
+          <article class="panel panel--4" id="ch-4" aria-labelledby="ch4h">
+            <p class="sw-static" aria-hidden="true">Prithvi</p>
+            <p class="label panel__k">05 · Earth · Paid ads</p>
+            <h3 class="panel__h" id="ch4h">Ground you can measure.</h3>
+            <p class="panel__p">Meta and Google campaigns, planned and run against real numbers and reported in plain words. You see where every rupee goes.</p>
+            <ul class="panel__list"><li>Meta ads</li><li>Google ads</li><li>Campaign strategy</li><li>Clear reporting</li></ul>
+            <a class="link" href="#contact">Start a campaign</a>
+          </article>
+        </div>
+        <div class="stage__bar" aria-hidden="true"><i id="stageBar"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 · WORK — one project shown properly -->
+  <section class="work" id="work" aria-labelledby="workH">
+    <div class="wrap work__head">
+      <p class="label" data-fx="decode">Work</p>
+      <h2 class="h2" id="workH" data-fx="title">Land that <span class="accent">reveals</span> itself.</h2>
+    </div>
+    <div class="wrap case">
+      <figure class="shot shot--main ripple" data-fx="rise">
+        <img src="img/yauvana-hero.webp" width="1080" height="608" loading="lazy" decoding="async" alt="Yauvana Estate website on a desktop: the home page with the entrance arch">
+        <figcaption>View A · Desktop · Home</figcaption>
+      </figure>
+      <figure class="shot shot--model ripple" data-fx="rise">
+        <img src="img/yauvana-model.webp" width="1080" height="587" loading="lazy" decoding="async" alt="The interactive 3D layout model of the Yauvana plots">
+        <figcaption>View B · 3D layout model</figcaption>
+      </figure>
+      <figure class="shot shot--phone ripple" data-fx="rise">
+        <img src="img/yauvana-phone.webp" width="540" height="1169" loading="lazy" decoding="async" alt="The Yauvana Estate site on a phone">
+        <figcaption>View C · Phone</figcaption>
+      </figure>
+      <div class="case__text">
+        <dl class="titleblock" data-fx="rise">
+          <div><dt>Project</dt><dd>Yauvana Estate</dd></div>
+          <div><dt>Type</dt><dd>Concept</dd></div>
+          <div><dt>Status</dt><dd>Live</dd></div>
+        </dl>
+        <p class="case__place">Premium plotted land · Thirthahalli, Malnad</p>
+        <div data-fx="lines">
+          <p>Land buyers in Malnad cannot see what they are buying. Plots are sold from a paper layout and a site visit that eats a whole day.</p>
+          <p>Photographs were the wrong proof, because the product is what the land becomes. So we built renders, a 3D layout model buyers can turn, and a scroll sequence that moves through the estate as you read.</p>
+        </div>
+        <p class="case__proof">The estate is a concept. The craft is not.</p>
+        <a class="link" href="https://naren0400.github.io/yauvana-site/" target="_blank" rel="noopener">Visit the live site</a>
+      </div>
+    </div>
+
+    <div class="wrap early">
+      <p class="early__big" data-fx="title">We are early. <span class="accent">That is the offer.</span></p>
+      <p class="early__p" data-fx="lines">Early clients get the whole of our attention, not a slot in a queue. They get the pricing of a studio that is building its name, and the work of one that intends to keep it.</p>
+    </div>
+  </section>
+
+  <!-- 04 · HOW IT WORKS — a flight plan in four steps -->
+  <section class="process" id="process" aria-labelledby="procH">
+    <svg class="contours contours--process" data-contours="process" aria-hidden="true"></svg>
+    <div class="wrap process__grid">
+      <div class="process__head">
+        <p class="label" data-fx="decode">How it works</p>
+        <h2 class="h2" id="procH" data-fx="title">No <span class="accent">surprises.</span></h2>
+        <p class="lead" data-fx="lines">You know the price, the plan and the date before any money changes hands.</p>
+      </div>
+      <div class="flight">
+        <svg class="flight__line" viewBox="0 0 40 1000" preserveAspectRatio="none" aria-hidden="true">
+          <path class="flight__base" d="M20 0 V1000"/>
+          <path class="flight__lit" id="flightLit" d="M20 0 V1000" pathLength="1"/>
+        </svg>
+        <ol class="steps">
+          <li class="step"><span class="step__n">01</span><div><h3>We talk</h3><p>A call or a WhatsApp chat about your business, your customers and what you want to achieve. Free, with no pitch and no pressure.</p></div></li>
+          <li class="step"><span class="step__n">02</span><div><h3>You get a written quote</h3><p>One message with what we will make, one final number and the date. That number does not change later.</p></div></li>
+          <li class="step"><span class="step__n">03</span><div><h3>We plan and make it</h3><p>Pay 40% and the work starts. Send your photos, logo and content while we plan, because what you have shapes what we build.</p></div></li>
+          <li class="step"><span class="step__n">04</span><div><h3>You see it first, then we launch</h3><p>A private preview of the real thing, your changes, then launch. The balance is paid after the work, and websites get 45 days of free changes.</p></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 · PRICING — numbers rise like ground -->
+  <section class="pricing" id="pricing" aria-labelledby="priceH">
+    <svg class="contours contours--pricing" data-contours="pricing" aria-hidden="true"></svg>
+    <div class="wrap">
+      <p class="label" data-fx="decode">Pricing</p>
+      <h2 class="h2" id="priceH" data-fx="title">Clear numbers. <span class="accent">In writing.</span></h2>
+      <p class="lead" data-fx="lines">Website plans start here. Every project is quoted to what you actually need, and the number is agreed before you pay.</p>
+      <div class="plans">
+        <article class="plan" data-fx="rise">
+          <h3 class="plan__name">Starter</h3>
+          <p class="plan__price"><span class="plan__from">from</span><span class="odo" aria-label="₹6,499">₹6,499</span></p>
+          <a class="btn btn--plan" href="{{WA}}" target="_blank" rel="noopener">Start your project</a>
+        </article>
+        <article class="plan" data-fx="rise">
+          <h3 class="plan__name">Business</h3>
+          <p class="plan__price"><span class="plan__from">from</span><span class="odo" aria-label="₹9,999">₹9,999</span></p>
+          <a class="btn btn--plan" href="{{WA}}" target="_blank" rel="noopener">Start your project</a>
+        </article>
+        <article class="plan" data-fx="rise">
+          <h3 class="plan__name">Advanced</h3>
+          <p class="plan__price"><span class="plan__from">from</span><span class="odo" aria-label="₹18,499">₹18,499</span></p>
+          <a class="btn btn--plan" href="{{WA}}" target="_blank" rel="noopener">Start your project</a>
+        </article>
+        <article class="plan plan--boss" data-fx="rise">
+          <h3 class="plan__name">Boss</h3>
+          <p class="plan__talk">Let’s talk scope and ideas directly.</p>
+          <a class="btn btn--plan" href="{{WA}}" target="_blank" rel="noopener">Start your project</a>
+        </article>
+      </div>
+      <p class="plans__note">Special pricing for startups.</p>
+      <div class="extras">
+        <div class="extra" data-fx="rise"><h3>45 days, included</h3><p>Every website comes with 45 days of free changes after launch. Anything broken stays free forever.</p></div>
+        <div class="extra" data-fx="rise"><h3>Care, ₹699 a month</h3><p>Monthly checks, backups, content updates and small fixes. Optional. Cancel anytime.</p></div>
+        <div class="extra" data-fx="rise"><h3>Social media, SEO and ads</h3><p>Planned around your goals and quoted in writing. Tell us what you need.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 · THE CREW — end credits -->
+  <section class="crew" id="crew" aria-labelledby="crewH">
+    <div class="wrap crew__head">
+      <p class="label" data-fx="decode">The crew</p>
+      <h2 class="h2" id="crewH" data-fx="title">End <span class="accent">credits.</span></h2>
+      <p class="lead" data-fx="lines">Six founders. Every element covered by the people who do the work.</p>
+    </div>
+    <ol class="credits">
+      <li class="credit"><p class="credit__role">Founder</p><h3 class="credit__name">Narendra R</h3></li>
+      <li class="credit"><p class="credit__role">Co-founder · Technical Head · Research Lead and Strategist</p><h3 class="credit__name">Jayanth Harish</h3></li>
+      <li class="credit"><p class="credit__role">Co-founder · Head of Ads and Marketing</p><h3 class="credit__name">Chinmayi S</h3></li>
+      <li class="credit"><p class="credit__role">Co-founder · Head of Sales and Business Operations</p><h3 class="credit__name">Mohammad Hamza</h3></li>
+      <li class="credit"><p class="credit__role">Co-founder · Head of Branding and Social Media</p><h3 class="credit__name">Navaneeth HD</h3></li>
+      <li class="credit"><p class="credit__role">Co-founder · Head of Visual Production · Creative Director</p><h3 class="credit__name">Akash MS</h3></li>
+      <li class="credit credit--star"><p class="credit__role">Starring</p><h3 class="credit__name">Your business</h3></li>
+    </ol>
+  </section>
+
+  <!-- 07 · CONTACT — ignition -->
+  <section class="contact" id="contact" aria-labelledby="contactH">
+    <canvas class="contact__fire" id="fire" aria-hidden="true"></canvas>
+    <div class="contact__sun" aria-hidden="true"></div>
+    <div class="wrap contact__grid">
+      <div>
+        <p class="label" data-fx="decode">Contact</p>
+        <h2 class="contact__big" id="contactH" data-fx="ignite">Let’s talk.</h2>
+        <p class="lead">Tell us about your business on WhatsApp. You will hear back within 24 hours.</p>
+        <div class="contact__cta"><a class="btn btn--xl" id="ctaFinal" href="{{WA}}" target="_blank" rel="noopener">Start your project</a></div>
+      </div>
+      <div class="contact__side">
+        <ol class="after">
+          <li><b>01</b>You message us.</li>
+          <li><b>02</b>We reply within 24 hours.</li>
+          <li><b>03</b>You get a written quote.</li>
+        </ol>
+        <dl class="reach">
+          <div><dt class="label">WhatsApp</dt><dd><a class="link" href="{{WA}}" target="_blank" rel="noopener">+91 80500 82158</a></dd></div>
+          <div><dt class="label">Email</dt><dd><a class="link" href="mailto:0400webessy@gmail.com">0400webessy@gmail.com</a></dd></div>
+          <div><dt class="label">Instagram</dt><dd><a class="link" href="https://www.instagram.com/0400webessy/" target="_blank" rel="noopener">@0400webessy</a></dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot" id="foot">
+  <p class="foot__giant" id="footGiant" aria-hidden="true">Webessy</p>
+  <div class="wrap foot__grid">
+    <img class="foot__logo" src="img/logo-lockup.svg" width="521" height="323" loading="lazy" alt="0400, The Webessy Studios">
+    <nav class="foot__nav" aria-label="Footer">
+      <a href="#services">Services</a><a href="#work">Work</a><a href="#process">Process</a><a href="#pricing">Pricing</a><a href="#crew">Crew</a><a href="#contact">Contact</a>
+    </nav>
+    <p class="foot__base">Bengaluru, India. Working with businesses anywhere.</p>
+    <p class="foot__legal">© 2026 Webessy Studios · <a href="https://webessy.com/privacy.html" target="_blank" rel="noopener">Privacy</a> · <a href="https://webessy.com/terms.html" target="_blank" rel="noopener">Terms</a></p>
+  </div>
+</footer>
+
+<a class="btn fab" id="fab" href="{{WA}}" target="_blank" rel="noopener">Start your project</a>
+
+<svg width="0" height="0" class="defs" aria-hidden="true">
+  <filter id="water" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence id="waterTurb" type="fractalNoise" baseFrequency="0.009 0.02" numOctaves="2" seed="4" result="n"/>
+    <feDisplacementMap id="waterMap" in="SourceGraphic" in2="n" scale="0" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>

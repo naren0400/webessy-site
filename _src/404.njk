@@ -1,30 +1,31 @@
 ---
-layout: layouts/base.njk
+layout: layouts/v2.njk
 permalink: 404.html
-htmlClass: nav-in nav-done page-doc
-htmlTheme: black
-title: "Page not found | Webessy Studios"
+title: "Page not found · Webessy Studios"
 description: "This page does not exist. Go back to the Webessy Studios home page."
-themeColor: "#05060F"
 baseAtRoot: true
 noindex: true
 canonical: false
-nav:
-  home: index.html
-  sections: index.html
+css: ["/assets/css/lost.css"]
+js: ["/assets/js/lost.js"]
 ---
-<!-- the main page's nav (index.html), its links pointing back there -->
-{% include "nav.njk" %}
+{# 404 (P7): "Lost in space". Words: CONTENT.md "404". One screen: the words low on the left, and stars drifting
+   slowly towards you behind them (lost.js; reduced motion: still stars; no script: plain Space). The way home is a
+   text link (the one button is "Start your project", in the nav). The server shows this page at any address that
+   does not exist (GitHub Pages serves /404.html for any missing address), so it has a base (head.njk) and no
+   canonical address. #}
+{% set base = urlBase or "" %}
+<script>
+  // With the base, "#main" would mean the home page: point the skip link at this address instead.
+  (function (s) { if (s) s.setAttribute('href', location.pathname + location.search + '#main'); })(document.querySelector('.skip'));
+</script>
 
-<!-- 404 — one black screen: the words low on the left, the way home under them, as a text link
-     (the one button style is for "Start your project", in the nav). No canonical address and
-     no link preview: this page has no address of its own. -->
-<main class="lost" data-theme="black">
-  <div class="container">
-    <p class="label">404</p>
-    <h1 class="display lost__title">Page not <em>found</em></h1>
-    <p class="lost__text">The link may be old, or the address may have a typo.</p>
-    <p class="lost__home"><a class="link" href="index.html">Back to home</a></p>
+<section class="lost" aria-labelledby="lostH">
+  <canvas class="lost__sky" aria-hidden="true"></canvas>
+  <div class="wrap lost__in">
+    <p class="label" data-fx="decode">Error 404</p>
+    <h1 class="power lost__h" id="lostH" data-fx="title">Lost in <span class="accent">space.</span></h1>
+    <p class="lead lost__text" data-fx="lines">This page drifted out of orbit. Head back to base.</p>
+    <p class="lost__home"><a class="link" href="{{ base }}/">Back to home</a></p>
   </div>
-</main>
-
+</section>

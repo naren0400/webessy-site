@@ -1,0 +1,79 @@
+---
+layout: layouts/v2.njk
+title: "About · Webessy Studios"
+description: "Six founders, one table. Meet the crew behind Webessy Studios: websites, social media, design and video, SEO and ads, made by the people you talk to."
+override:css: ["/assets/css/about.css", "/assets/css/vision.css"]
+js: ["/assets/js/about.js"]
+---
+{# About (P6). Words: CONTENT.md "About page"; the crew's names, roles, lines and credits are _data/crew.json
+   (Home's crew list reads the same file). Order (DESIGN §4): title and the studio → the crew (C11) → the vision,
+   long (v2/vision.njk, shared with Services) → what you can count on → Let's talk (v2/talk.njk).
+   The crew is one "film" (about.js): on a screen that holds still while the page scrolls, each founder gets a
+   full-screen title card, then the end credits roll up in step with the scroll and stop on "Starring: Your
+   business". Things only fade, come into focus and move a little upward; nothing slides sideways (C9).
+   Reduced motion, no script, or a screen too short for the cards: the cards and credits are plain blocks.
+   No photos until Naren sends real ones. -#}
+{% set base = urlBase or "" %}
+
+{# ------------------------------------------------------------ title and the studio (lit as you read) #}
+<section class="ab-title" aria-labelledby="abH">
+  <div class="wrap">
+    <p class="label" data-fx="decode">About</p>
+    <h1 class="h2 ab-title__h" id="abH" data-fx="title">The studio behind businesses that <span class="accent">lead.</span></h1>
+    <p class="statement ab-title__text" data-fx="read">Webessy Studios is a digital marketing agency from Bengaluru, working with businesses anywhere. Six founders, one table: <span class="el el--akasha">websites</span>, <span class="el el--vayu">social media</span>, <span class="el el--agni">design and video</span>, <span class="el el--jala">SEO</span> and <span class="el el--prithvi">ads</span>, made by the people you talk to.</p>
+  </div>
+</section>
+
+{# ------------------------------------------------------------ the crew (C11): title cards, then the end credits.
+   Each name has an unseen copy (.card__glint) that a band of light crosses when its card comes up.
+   The count and the bar are pictures of the scroll, so screen readers skip them. #}
+<section class="crew" id="crew" aria-labelledby="crewH">
+  <div class="crew__run">
+    <div class="crew__stage">
+      <div class="crew__hud">
+        <h2 class="label crew__h" id="crewH">The crew</h2>
+        <p class="crew__n" aria-hidden="true"><b>01</b> / 0{{ crew | length }}</p>
+        <span class="crew__bar" aria-hidden="true"><i></i></span>
+      </div>
+      <ol class="cards">
+        {% for p in crew %}
+        <li class="card">
+          <h3 class="card__name"><span class="card__nm">{{ p.name }}</span><span class="card__glint" aria-hidden="true">{{ p.name }}</span></h3>
+          <p class="card__role">{{ p.role }}</p>
+          <span class="card__hz" aria-hidden="true"></span>
+          <p class="card__text">{{ p.text }}</p>
+        </li>
+        {% endfor %}
+      </ol>
+      <div class="roll">
+        <ol class="roll__list" aria-label="End credits">
+          <li class="roll__it roll__it--open"><span class="roll__n">A Webessy Studios production</span></li>
+          {% for p in crew %}
+          {% set c = p.credit %}
+          <li class="roll__it"><span class="roll__d">{% if c.endsWith(":") %}{{ c.slice(0, -1) }}<span class="sr-only">:</span>{% else %}{{ c }}{% endif %}</span> <span class="roll__n">{{ p.name }}</span></li>
+          {% endfor %}
+          <li class="roll__it roll__it--made"><span class="roll__d">Made in Bengaluru, India</span></li>
+          <li class="roll__it roll__it--star"><span class="roll__d">Starring<span class="sr-only">:</span></span> <span class="roll__n roll__star"><span class="roll__nm">Your business</span><span class="card__glint" aria-hidden="true">Your business</span></span></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% include "v2/vision.njk" %}
+
+{# ------------------------------------------------------------ what you can count on. The two numbers roll like
+   the prices do (odometer). #}
+<section class="sec count" id="count-on" aria-labelledby="countH">
+  <div class="wrap">
+    <h2 class="label" id="countH" data-fx="decode">What you can count on</h2>
+    <ol class="count__list">
+      <li class="count__it" data-fx="rise" style="--i:0"><span class="count__n" aria-hidden="true">01</span><p class="count__t">Reply within <span class="odo" data-odo>24</span> hours</p></li>
+      <li class="count__it" data-fx="rise" style="--i:1"><span class="count__n" aria-hidden="true">02</span><p class="count__t">Your quote in writing before you pay</p></li>
+      <li class="count__it" data-fx="rise" style="--i:2"><span class="count__n" aria-hidden="true">03</span><p class="count__t">Everything in your name <span class="count__sub">(domain, accounts, files)</span></p></li>
+      <li class="count__it" data-fx="rise" style="--i:3"><span class="count__n" aria-hidden="true">04</span><p class="count__t"><span class="odo" data-odo>45</span> days of free changes on every website</p></li>
+    </ol>
+  </div>
+</section>
+
+{% include "v2/talk.njk" %}

@@ -5,6 +5,7 @@
   "main": "index.js",
   "scripts": {
     "build": "eleventy",
+    "check": "node tools/check-build.js",
     "start": "eleventy --serve",
     "clean": "rm -rf _site"
   },

@@ -1,0 +1,18 @@
+/* Webessy 404 (P7): "Lost in space". One screen; the stars are a canvas (lost.js) kept away from the words by a
+   soft mask, so every word sits on plain Space: Cloud 17:1, Ochre 9.2:1, Solar 6.3:1. */
+.lost { position: relative; overflow: hidden; min-height: 100svh; display: grid; align-items: end; }
+.lost__sky {
+  position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
+  -webkit-mask: radial-gradient(ellipse 70% 75% at 68% 34%, #000 35%, transparent 100%);
+  mask: radial-gradient(ellipse 70% 75% at 68% 34%, #000 35%, transparent 100%);
+}
+.lost__in { position: relative; padding-top: calc(var(--nav-h) + 96px); padding-bottom: clamp(72px, 10svh, 140px); }
+.lost__h { margin-top: 22px; }
+.lost__text { margin-top: clamp(24px, 3vw, 40px); }
+.lost__home { margin-top: 18px; }
+@media (max-width: 759px) {
+  .lost__sky {
+    -webkit-mask: linear-gradient(#000 30%, transparent 62%);
+    mask: linear-gradient(#000 30%, transparent 62%);
+  }
+}

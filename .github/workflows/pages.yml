@@ -1,0 +1,59 @@
+# Builds the site with Eleventy and publishes _site/ to GitHub Pages. Only _site/ is ever published:
+# the notes, the prototype and the tools stay in the repo and never go online.
+#
+#   Pull request into main   -> build and check only. Nothing is published.
+#   Push to main (a merge)   -> build, check, then publish.
+#   "Run workflow" button    -> the same, on the branch you pick (it publishes only from main).
+#
+# One-time setting (the repo owner, before the first merge):
+#   GitHub -> Settings -> Pages -> Build and deployment -> Source: GitHub Actions.
+# The custom domain (webessy.com) stays set under Settings -> Pages. CNAME is also kept inside _site/.
+
+name: Build and publish
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      # Stops here (and publishes nothing) if a page, link, picture or the sitemap is broken.
+      - run: npm run check
+      - if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  publish:
+    # Only a push (or a manual run) on main publishes. A pull request never does.
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

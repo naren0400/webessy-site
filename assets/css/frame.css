@@ -1,0 +1,194 @@
+/* Webessy v2 page frame: the glass nav (C12), the phone menu, "Let's talk" and the footer (C5, C6).
+   Loaded on every page. The behaviour is in nav.js (nav, menu) and foot.js ("Let's talk", footer).
+
+/* ------------------------------------------------------------ the glass bar (the only glass on the site) */
+.nav {
+  position: fixed; z-index: var(--z-nav);
+  top: calc(10px + env(safe-area-inset-top, 0px));
+  left: max(10px, env(safe-area-inset-left, 0px));
+  right: calc(max(10px, env(safe-area-inset-right, 0px)) + var(--sbw, 0px));
+  height: var(--nav-h);
+  display: flex; align-items: center; gap: 20px; padding: 0 10px 0 20px;
+  border: 1px solid rgb(var(--cloud-rgb) / .1); border-radius: 18px;
+  background: rgb(var(--space-rgb) / .72);
+  -webkit-backdrop-filter: blur(18px) saturate(150%); backdrop-filter: blur(18px) saturate(150%);
+  box-shadow: 0 20px 50px -30px rgb(var(--shade-rgb) / .8);
+  transition: transform .6s var(--ease);
+}
+.nav.is-hidden { transform: translateY(calc(-100% - 24px - env(safe-area-inset-top, 0px))); }   /* hides on scroll down */
+
+.nav__mark { display: flex; align-items: center; flex: none; height: 44px; padding: 0 4px; }
+.nav__mark svg { display: block; height: 20px; width: auto; }
+
+.nav__links { position: relative; display: flex; gap: 30px; margin-left: auto; }
+.nav__links a {
+  position: relative; display: grid; align-items: center; min-height: 44px;
+  color: var(--cloud); text-decoration: none; white-space: nowrap;
+  font: 400 var(--fs-label)/1 var(--hud); letter-spacing: .18em; text-transform: uppercase;
+}
+/* nav.js scrambles the letters on hover. This hidden copy holds the width, so the links never shuffle. */
+.nav__links a[data-t]::before { content: attr(data-t); grid-area: 1 / 1; visibility: hidden; }
+.nav__links a > [aria-hidden] { grid-area: 1 / 1; }
+/* Without nav.js the current page still gets its line. */
+.nav:not(.is-fx) .nav__links a[aria-current="page"]::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 6px; height: 2px; background: var(--solar);
+}
+/* One line that slides to the link you point at, and back to the current page. */
+.nav__ind {
+  position: absolute; left: 0; bottom: 6px; width: 1px; height: 2px; pointer-events: none;
+  background: var(--solar); transform-origin: 0 50%;
+  transform: translateX(var(--x, 0px)) scaleX(var(--w, 0)); opacity: 0;
+  transition: transform .55s var(--ease), opacity .3s;
+}
+.nav__ind.is-on { opacity: 1; }
+.nav__ind.no-slide { transition: opacity .3s; }   /* appear in place, do not slide in from the last spot */
+
+/* the Solar scroll-progress line on the lower edge */
+.nav__progress { position: absolute; left: 18px; right: 18px; bottom: -1px; height: 2px; overflow: hidden; pointer-events: none; }
+.nav__progress i { position: absolute; inset: 0; background: var(--solar); transform-origin: 0 50%; transform: scaleX(0); will-change: transform; }
+
+.nav__menu {
+  display: none; margin-left: auto; min-height: 44px; padding: 0 18px 0 calc(18px + .2em);
+  border: 1px solid var(--line-2); border-radius: 999px; background: transparent; cursor: pointer;
+  color: var(--cloud); font: 400 var(--fs-label)/1 var(--hud); letter-spacing: .2em; text-transform: uppercase;
+}
+.nav__menu .t-close, .nav__menu[aria-expanded="true"] .t-open { display: none; }
+.nav__menu[aria-expanded="true"] .t-close { display: inline; }
+
+@media (max-width: 980px) {
+  .nav { gap: 12px; padding: 0 8px 0 16px; }
+  .nav__links, .nav__cta { display: none; }
+  .nav__menu { display: inline-flex; align-items: center; }
+  html:not(.js) .nav__menu { display: none; }   /* no script, no menu: the footer lists every page */
+}
+
+/* ------------------------------------------------------------ the phone menu: a curtain, then big links one by one */
+.menu {
+  position: fixed; inset: 0; z-index: var(--z-menu);
+  visibility: hidden; pointer-events: none; transition: visibility 0s .7s;
+}
+.menu.is-open { visibility: visible; pointer-events: auto; transition: visibility 0s; }
+.menu__curtain {
+  position: absolute; inset: 0; background: var(--space);
+  transform: translateY(-101%); transition: transform .6s var(--ease);
+}
+.menu__curtain::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; background: var(--solar); }
+.menu.is-open .menu__curtain { transform: none; transition-duration: .75s; }
+.menu__panel {
+  position: relative; height: 100%; overflow-y: auto; overscroll-behavior: contain;
+  display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 44px;
+  padding: calc(var(--nav-h) + 40px + env(safe-area-inset-top, 0px)) var(--gr) calc(40px + env(safe-area-inset-bottom, 0px)) var(--gl);
+}
+.menu__links li { overflow: hidden; }                       /* the mask the links rise out of */
+.menu.is-settled .menu__links li { overflow: visible; }     /* once they have risen, so focus rings are not clipped */
+.menu__links a {
+  display: flex; align-items: baseline; gap: 16px; min-height: 44px; padding: 6px 0;
+  color: var(--cloud); text-decoration: none; text-transform: uppercase;
+  font-weight: 850; font-stretch: 100%; font-size: clamp(40px, 11vw, 76px); line-height: 1; letter-spacing: -.035em;
+  transform: translateY(105%); transition: transform .35s var(--ease);
+}
+.menu.is-open .menu__links a { transform: none; transition: transform .8s var(--ease) calc(.28s + var(--i) * .07s); }
+.menu__n { font: 400 var(--fs-label)/1 var(--hud); letter-spacing: .2em; color: var(--ochre); }
+.menu .btn { opacity: 0; transition: opacity .3s; }
+.menu.is-open .btn { opacity: 1; transition: opacity .6s .75s; }
+
+/* ------------------------------------------------------------ "Let's talk" (v2/talk.njk): the last section of a page */
+/* Text over the low sun: its glow is at most 34% Solar, under the bottom edge. Where the small text sits it is
+   about 20%: Cloud 13:1, Ochre 7.5:1 there. */
+.talk { position: relative; overflow: hidden; padding-top: clamp(120px, 14vw, 240px); padding-bottom: clamp(110px, 12vw, 200px); }
+.talk__fire { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+/* the low sun: foot.js lifts it as the section comes up (--rise 0 to 1). Without script it is simply up. */
+.talk__sun {
+  position: absolute; left: 50%; bottom: 0; width: 130vw; height: 130vw; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgb(var(--solar-rgb) / .34), rgb(var(--solar-rgb) / .13) 48%, rgb(var(--solar-rgb) / .04) 66%, rgb(var(--solar-rgb) / 0) 74%);
+  transform: translate(-50%, calc(78% - var(--rise, 1) * 22%)); opacity: calc(.3 + var(--rise, 1) * .7);
+}
+.talk__grid { position: relative; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(40px, 5vw, 96px); align-items: end; }
+.talk__h { font-weight: 900; font-stretch: 112%; font-size: clamp(72px, 13vw, 232px); line-height: .82; letter-spacing: -.05em; text-transform: uppercase; }
+.talk__lead { margin-top: 30px; }
+.talk__cta { margin-top: 34px; }
+.talk__steps { display: grid; gap: 12px; }
+.talk__steps li { display: flex; align-items: baseline; gap: 16px; font-size: clamp(18px, 1.5vw, 22px); font-weight: 500; line-height: 1.35; }
+.talk__n { flex: none; font: 400 var(--fs-label)/1 var(--hud); letter-spacing: .2em; color: var(--ochre); }
+.talk__reach { display: grid; gap: 10px; margin-top: 40px; }
+.talk__reach dd { margin: 0; font-size: clamp(17px, 1.4vw, 20px); overflow-wrap: anywhere; }
+@media (max-width: 860px) { .talk__grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* ------------------------------------------------------------ the footer (v2/footer.njk) */
+.foot {
+  position: relative; z-index: 1; overflow: hidden; background: var(--space); border-top: 1px solid var(--line);
+  padding-top: clamp(80px, 10vw, 160px); padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+}
+.foot__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px clamp(40px, 6vw, 120px); align-items: end; }
+.foot__line { font-size: var(--fs-lead); line-height: 1.4; max-width: 28em; }
+.foot__nav, .foot__contact { display: flex; flex-wrap: wrap; gap: 0 28px; }
+.foot__nav { margin-top: 18px; }
+.foot__nav a, .foot__contact a {
+  display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; color: var(--cloud); text-decoration: none;
+}
+.foot__nav a { font: 400 var(--fs-label)/1 var(--hud); letter-spacing: .18em; text-transform: uppercase; }
+.foot__legal { display: flex; flex-wrap: wrap; align-items: center; column-gap: 10px; padding-top: 10px; color: var(--quiet); font-size: 14px; line-height: 1.5; }
+.foot__legal a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; color: var(--cloud); text-decoration: none; }
+@media (hover: hover) { .foot a:hover { color: var(--solar); } }
+@media (max-width: 860px) { .foot__grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* C5 the logo. The digits are inline SVG, the name is an image in the same coordinates, the fire is a canvas
+   that foot.js adds (it reaches above the mark, for the embers). foot.js arms it (.is-armed: hidden), then
+   .is-drawing (the line of light), .is-burning (fire, glow), .is-settled (the exact colours), .is-named. */
+.ign { position: relative; width: min(100%, 400px); aspect-ratio: 521.6 / 323.472; }
+.ign__mark, .ign__name { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.ign__fire { position: absolute; left: -12%; top: -60%; width: 124%; max-width: none; height: 160%; pointer-events: none; transition: opacity 1.2s ease; }
+.ign::before {   /* the heat glow behind the mark while it burns */
+  content: ""; position: absolute; left: -4%; right: -4%; top: -16%; height: 78%; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgb(var(--solar-rgb) / .3), rgb(var(--solar-rgb) / 0)); opacity: 0; transition: opacity 1.6s;
+}
+.ign.is-burning::before { opacity: 1; transition-duration: .5s; }
+.ign.is-armed .ign__solid { opacity: 0; }
+.ign.is-armed .ign__name { opacity: 0; transform: translateY(8px); }
+.ign.is-settled .ign__solid { opacity: 1; transition: opacity 1.1s ease; }
+.ign.is-settled .ign__fire, .ign.is-settled .ign__line { opacity: 0; }
+.ign.is-named .ign__name { opacity: 1; transform: none; transition: opacity 1.3s ease, transform 1.6s var(--ease); }
+.ign__line { transition: opacity .9s; }
+.ign__line path { fill: none; stroke-dasharray: 1; stroke-dashoffset: 1; stroke-linejoin: round; }
+.ign__line .glow { stroke: var(--solar); stroke-opacity: .45; stroke-width: 6; }
+.ign__line .core { stroke: var(--fire-white); stroke-width: 1.6; }
+.ign.is-drawing .ign__line path { stroke-dashoffset: 0; transition: stroke-dashoffset 1.4s cubic-bezier(.55, 0, .3, 1); }
+@media (max-width: 860px) { .ign { width: min(100%, 300px); } }
+
+/* C6 WEBESSY on the horizon. foot.js sizes the word to the width, arms it (.is-armed: letters below the
+   line) and sets .is-in when it comes into view: the line draws out, the letters rise one by one, a band of
+   sunlight crosses them (and a glint runs along the line), then everything holds still. */
+.foot__rise { position: relative; overflow: hidden; margin-top: clamp(72px, 9vw, 140px); padding-top: 3vw; }
+.foot__rise::before {   /* the sky glows where the sun comes up */
+  content: ""; position: absolute; left: 50%; bottom: 0; width: 110vw; height: 26vw; border-radius: 50%; pointer-events: none;   /* half of it shows: kept lower than the word, so it fades out before the top edge */
+  transform: translate(-50%, 50%);
+  background: radial-gradient(closest-side, rgb(var(--solar-rgb) / .24), rgb(var(--solar-rgb) / .07) 55%, rgb(var(--solar-rgb) / 0));
+}
+.foot__word {
+  position: relative; text-align: center; white-space: nowrap; user-select: none; color: var(--cloud);
+  font-weight: 850; font-stretch: 112%; font-size: 15.4vw; line-height: .74; letter-spacing: -.04em; text-transform: uppercase;
+}
+.foot__horizon {
+  position: relative; display: block; height: 1px;
+  background: linear-gradient(to right, rgb(var(--cloud-rgb) / 0), rgb(var(--cloud-rgb) / .5) 15%, rgb(var(--cloud-rgb) / .5) 85%, rgb(var(--cloud-rgb) / 0));
+}
+.foot__horizon::after {   /* the glint of sunlight that runs along the horizon */
+  content: ""; position: absolute; left: 0; top: -2px; width: 28vw; height: 5px; border-radius: 50%; opacity: 0;
+  background: radial-gradient(closest-side, var(--fire-white), rgb(var(--solar-rgb) / .55) 55%, rgb(var(--solar-rgb) / 0));
+}
+.foot__word .ch { position: relative; }
+.foot__word .ch::after {   /* the sunlight sweep: the same letter, lit by a warm band that crosses it */
+  content: attr(data-c); position: absolute; left: 0; top: 0; color: transparent; pointer-events: none; opacity: 0;
+  background: linear-gradient(100deg, transparent 38%, var(--fire-white) 47%, var(--fire-gold) 52%, transparent 61%) 100% 0 / 400% 100% no-repeat;
+  -webkit-background-clip: text; background-clip: text;
+}
+.foot__rise.is-armed::before { opacity: 0; }
+.foot__rise.is-armed .foot__horizon { transform: scaleX(0); }
+.foot__rise.is-armed .foot__word .ch { transform: translateY(106%); }
+.foot__rise.is-in::before { opacity: 1; transition: opacity 2.6s ease .3s; }
+.foot__rise.is-in .foot__horizon { transform: none; transition: transform 1.5s var(--ease); }
+.foot__rise.is-in .foot__word .ch { transform: none; transition: transform 1.3s var(--ease) calc(.35s + var(--i) * 90ms); }
+.foot__rise.is-in .foot__word .ch::after { animation: sweep 1.15s cubic-bezier(.45, 0, .4, 1) calc(1.55s + var(--i) * 105ms) both; }
+.foot__rise.is-in .foot__horizon::after { animation: glint 2s cubic-bezier(.45, 0, .4, 1) 1.5s both; }
+@keyframes sweep { from { opacity: 1; background-position: 100% 0; } to { opacity: 1; background-position: 0 0; } }
+@keyframes glint { 0% { opacity: 0; transform: translateX(-28vw); } 20%, 80% { opacity: 1; } 100% { opacity: 0; transform: translateX(100vw); } }

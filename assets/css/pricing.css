@@ -1,0 +1,319 @@
+/* Webessy pricing (P5): the title, the two plan sets behind one toggle (C10), their levels, the comparison table,
+   the website notes and the glossary (C1). Pricing page only; the behaviour is pricing.js.
+
+   The levels (.lv, one list of plans per set) have three layouts:
+   - under 900px wide: a swipe row of plan cards that snap into place, with a count under it;
+   - 900px and wider: the cards stand side by side, each level a step higher (no script, reduced motion, or a
+     screen too small for the sequence);
+   - pinned (pricing.js puts .is-pinned on .lv-run: 900×600 or more, motion allowed, everything fits): the plans
+     are monoliths on a horizon, LEVEL 01 the lowest. They rise when the stage arrives (.is-up), a spotlight moves
+     from plan to plan as the page scrolls, and the lit plan (.is-lit) shows its best-for line under the horizon
+     like a film subtitle. Only transforms and opacity move.
+
+   Contrast (worked out, WCAG): Cloud on Surface 15.7:1 · Quiet on Surface 7.6:1 · Ochre on Surface 8.4:1 ·
+   Space on Solar 6.3:1 (the pill) · Solar on Space 6.3:1. A plan that is not lit turns Quiet, never a faded colour,
+   so its small text stays AA. On the lit monolith (Solar 16% over Surface) Cloud is 13.0:1, Ochre 7.0:1, Quiet
+   6.3:1; lower down, where the face lets the spotlight and the horizon glow through, Quiet is still 6.3:1. The
+   subtitle and the HUD sit on plain Space (Cloud 17.1:1, Quiet 8.3:1). */
+
+/* ------------------------------------------------------------ title */
+.pr-title { padding-top: calc(var(--nav-h) + clamp(64px, 11vw, 168px)); padding-bottom: clamp(28px, 4vw, 56px); }
+.pr-title__h { margin-top: 22px; max-width: 12.5em; }
+.pr-title__lead { margin-top: 28px; color: var(--quiet); }
+
+/* ------------------------------------------------------------ the toggle: one Solar pill slides between the sets.
+   It stays at the top of the screen while the sets are on it, and moves down under the nav when the nav is out. */
+.pr { position: relative; padding-bottom: clamp(80px, 9vw, 150px); }
+.pr__tog {
+  position: sticky; z-index: 6; top: calc(12px + env(safe-area-inset-top, 0px));
+  display: none; pointer-events: none; transition: top .6s var(--ease);
+}
+.js .pr__tog { display: block; }
+html:has(.nav:not(.is-hidden)) .pr__tog { top: calc(var(--nav-h) + 22px + env(safe-area-inset-top, 0px)); }
+.ptab {
+  position: relative; display: grid; grid-template-columns: 1fr 1fr; width: min(100%, 520px);
+  padding: 4px; border: 1px solid var(--line-2); border-radius: 999px;
+  background: var(--space); box-shadow: 0 18px 40px -16px rgb(var(--shade-rgb) / .9);
+  pointer-events: auto;
+}
+.ptab__b {
+  position: relative; z-index: 1; min-height: 48px; padding: 8px 14px; border: 0; border-radius: 999px;
+  background: none; cursor: pointer; color: var(--cloud); font-weight: 600; font-size: 15px; line-height: 1.25;
+  transition: color .4s;
+}
+.ptab__b span { white-space: nowrap; }   /* a narrow phone breaks "Social media ·" / "per month", never inside them */
+.ptab:not(.is-2) .ptab__b:first-of-type, .ptab.is-2 .ptab__b:nth-of-type(2) { color: var(--space); }   /* on the pill */
+@media (hover: hover) {
+  .ptab:not(.is-2) .ptab__b:nth-of-type(2):hover, .ptab.is-2 .ptab__b:first-of-type:hover { color: var(--solar); }
+}
+.ptab__pill {
+  position: absolute; left: 4px; top: 4px; bottom: 4px; width: calc(50% - 4px);
+  border-radius: 999px; background: var(--solar); transition: transform .6s var(--ease);
+}
+.ptab.is-2 .ptab__pill { transform: translateX(100%); }
+
+/* ------------------------------------------------------------ a plan set: its label, its words */
+.pset { padding-top: clamp(44px, 6vw, 88px); }
+.pset + .pset { margin-top: clamp(64px, 8vw, 120px); border-top: 1px solid var(--line); }   /* no script: one under the other */
+.js .pset + .pset { margin-top: 0; border-top: 0; }
+.pset:focus-visible { outline-offset: -2px; box-shadow: none; }
+/* Before pricing.js has run, show only the set it will show: the one the address names, or websites. */
+.js .pr:not(.is-ready) #social { display: none; }
+.js .pr:not(.is-ready):has(#social:target) #social { display: block; }
+.js .pr:not(.is-ready):has(#social:target) #websites { display: none; }
+.pset__h {
+  margin-top: 18px; max-width: 19em; font-weight: 500; font-stretch: 100%; font-size: var(--fs-statement);
+  line-height: 1.1; letter-spacing: -.022em; text-wrap: balance;
+}
+.pset__lead { margin-top: 24px; color: var(--quiet); }
+
+/* ------------------------------------------------------------ the levels: phones (a swipe row) */
+.lv-run { margin-top: clamp(36px, 5vw, 64px); }
+.lv-stage { position: relative; }
+.lv-hud, .lv-spot, .lv-ground { display: none; }
+.lv-field { position: relative; }
+.lv {
+  display: flex; gap: 12px; overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scroll-padding-inline: var(--gl) var(--gr);
+  padding: 2px var(--gr) 6px var(--gl); scrollbar-width: none;
+}
+.lv::-webkit-scrollbar { display: none; }
+.lv:focus-visible { outline-offset: -2px; box-shadow: none; }
+.lv__it {
+  position: relative; flex: 0 0 min(84vw, 360px); display: flex; flex-direction: column; gap: 20px;
+  padding: 22px 20px 24px; scroll-snap-align: start;
+}
+.lv__col {   /* the card's face; pinned, the monolith */
+  position: absolute; inset: 0; border: 1px solid var(--line); border-top: 2px solid var(--ochre);
+  background: linear-gradient(to bottom, var(--surface) 55%, rgb(var(--space-rgb) / 0));
+}
+.lv__head, .lv__best { position: relative; }
+.lv__head { display: flex; flex-direction: column; gap: 12px; }
+.lv__lvl {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px;
+  font: 400 var(--fs-label)/1.3 var(--hud); letter-spacing: .2em; text-transform: uppercase; color: var(--ochre);
+}
+.lv__meter { display: inline-flex; align-items: flex-end; gap: 3px; height: 14px; }   /* a small altitude meter */
+.lv__meter i { width: 4px; height: calc(30% + var(--k) * 17.5%); background: var(--line-2); }
+.lv__meter i.on { background: var(--ochre); }
+.lv__badge { padding: 3px 10px; border: 1px solid var(--line-2); border-radius: 999px; color: var(--cloud); letter-spacing: .14em; white-space: nowrap; }
+.lv__name {
+  font-weight: 850; font-stretch: 100%; font-size: clamp(30px, 8.4vw, 44px); line-height: .9;
+  letter-spacing: -.035em; text-transform: uppercase; overflow-wrap: break-word;
+}
+.lv__price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.lv__pre, .lv__per { font-size: 15px; line-height: 1.3; color: var(--quiet); }
+.lv__per { flex-basis: 100%; }
+.lv__price .odo {
+  font-weight: 800; font-stretch: 105%; font-size: clamp(36px, 9.6vw, 52px); line-height: 1;
+  letter-spacing: -.03em; color: var(--ochre); white-space: nowrap;
+}
+.lv__talk { font-size: 18px; font-weight: 500; line-height: 1.4; }
+.lv__best { margin-top: auto; padding-top: 18px; border-top: 1px solid var(--line); font-size: 16px; line-height: 1.55; }
+/* "More than Legendary": a level drawn with a dashed line, above the top */
+.lv__it--more { justify-content: center; }
+.lv__it--more .lv__col { border: 1px dashed var(--line-2); background: none; }
+.lv__more { font: 400 var(--fs-label)/1.45 var(--hud); letter-spacing: .2em; text-transform: uppercase; color: var(--quiet); }
+.lv__ask .link {
+  display: inline; padding-block: 8px; background: none; font-size: 17px; line-height: 1.5;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em;
+}
+.lv__ask .link::after { display: inline-block; margin-left: 6px; vertical-align: -.18em; }
+@media (max-width: 899px) {
+  .lv__it--more { flex-basis: min(66vw, 260px); }
+  .js .lv-swipe {   /* which card is in view, under the row */
+    display: flex; align-items: center; gap: 16px; margin: 18px var(--gr) 0 var(--gl);
+    font: 400 var(--fs-label)/1 var(--hud); letter-spacing: .2em; color: var(--quiet);
+  }
+}
+@media (max-width: 759px) { .lv__name { font-stretch: 88%; } }
+.lv-swipe { display: none; }
+.lv-swipe b { font-weight: 400; color: var(--cloud); }
+.lv-swipe__bar { position: relative; flex: 1; height: 2px; overflow: hidden; background: var(--line-2); }
+.lv-swipe__bar i { position: absolute; left: 0; top: 0; bottom: 0; width: calc(100% / var(--cols)); background: var(--solar); }
+
+/* ------------------------------------------------------------ the levels: wide windows, standing still.
+   Names and prices are sized to the column. Measured in Chrome: LEGENDARY, the longest word, is 5.90 times its font
+   size wide at 92% width (5.78 at 90%), and ₹47,999 is 4.07 times at 105% (3.88 at 100%); the divisors below leave
+   a little room over those. A longer plan name added later wraps inside its card rather than spill out. */
+.lv-run {
+  --gap: clamp(10px, 1vw, 16px);
+  --cwv: calc((100vw - var(--gl) - var(--gr) - (var(--cols) - 1) * var(--gap)) / var(--cols));   /* one pinned column */
+  --cwf: calc((100vw - var(--gl) - var(--gr) - (var(--n) - 1) * var(--gap)) / var(--n));         /* one still column */
+  --padf: clamp(14px, 1.4vw, 22px);
+}
+@media (min-width: 900px) {
+  .lv {
+    display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); align-items: stretch; gap: var(--gap);
+    overflow: visible; scroll-snap-type: none; padding: 0 var(--gr) 0 var(--gl);
+  }
+  /* each level stands a step higher: the tops climb by a fixed step, the bottoms share one line */
+  .lv__it { margin-top: calc((var(--n) - 1 - var(--i)) * clamp(24px, 3vw, 44px)); padding: 22px var(--padf) 24px; }
+  .lv__name { font-size: clamp(18px, calc((var(--cwf) - 2 * var(--padf)) / 6.25), 40px); font-stretch: 92%; }
+  .lv__price .odo { font-size: clamp(22px, calc((var(--cwf) - 2 * var(--padf)) / 4.35), 48px); }
+  .lv__it--more { grid-column: 1 / -1; margin-top: 0; padding-block: 14px; }
+  .lv__it--more .lv__head { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 4px 24px; }
+}
+
+/* ------------------------------------------------------------ the levels: pinned (big screens, motion allowed) */
+.lv-run.is-pinned {
+  --ftop: 168px;                                       /* clear of the toggle, also when the nav is out */
+  --fbot: clamp(128px, 18vh, 176px);                   /* room for the subtitle under the horizon */
+  --h0: 176px;                                         /* LEVEL 01's height */
+  --fh: calc(100vh - var(--ftop) - var(--fbot));
+  --step: max(18px, min(96px, calc((var(--fh) - var(--h0) - 12px) / (var(--cols) - 1))));
+  --cw: calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));
+  height: calc(100vh + (var(--n) - 1) * 48vh + 40vh);  /* the scroll the spotlight travels along */
+}
+.is-pinned .lv-stage { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+.is-pinned .lv-stage::before {   /* a faint glow along the horizon */
+  content: ""; position: absolute; left: 0; right: 0; bottom: var(--fbot); height: 46vh; pointer-events: none;
+  background: radial-gradient(60% 100% at 50% 100%, rgb(var(--cobalt-rgb) / .13), rgb(var(--cobalt-rgb) / 0) 72%);
+}
+.is-pinned .lv-field { position: absolute; left: var(--gl); right: var(--gr); top: var(--ftop); bottom: var(--fbot); }
+.is-pinned .lv { display: block; position: absolute; inset: 0; padding: 0; overflow: visible; }
+.is-pinned .lv__it {
+  position: absolute; bottom: 0; left: calc(var(--i) * (var(--cw) + var(--gap)));
+  display: block; width: var(--cw); height: calc(var(--h0) + var(--i) * var(--step)); min-height: 0; margin: 0; padding: 0;
+}
+/* the monolith: it grows out of the horizon; lit, its top burns Solar and its face takes the light */
+.is-pinned .lv__col {
+  border-top-color: rgb(var(--ochre-rgb) / .6); border-bottom: 0;
+  background: linear-gradient(to bottom, var(--surface) 40%, rgb(var(--space-rgb) / 0));
+  transform-origin: 50% 100%; transform: scaleY(0);
+  transition: transform 1.25s var(--ease) calc(var(--i) * .11s);
+}
+.is-pinned .lv__col::after {
+  content: ""; position: absolute; inset: -2px -1px 0; border-top: 2px solid var(--solar);
+  background: linear-gradient(to bottom, rgb(var(--solar-rgb) / .16), rgb(var(--solar-rgb) / 0) 72%);
+  opacity: 0; transition: opacity .6s;
+}
+.is-pinned .is-lit .lv__col::after { opacity: 1; }
+.is-pinned .lv__it::before {   /* the level's altitude line, back to the left edge */
+  content: ""; position: absolute; top: 0; right: 100%; width: calc(var(--i) * (100% + var(--gap)));
+  border-top: 1px dashed var(--line); opacity: 0; transition: opacity 1s calc(var(--i) * .11s + .6s);
+}
+.is-pinned .lv__it.is-lit::before { border-top-color: rgb(var(--ochre-rgb) / .45); }
+.is-pinned .lv__head {
+  position: absolute; left: 0; right: 0; top: 0; gap: 8px; padding: 14px 14px 0;
+  opacity: 0; transform: translateY(18px);
+  transition: opacity .7s calc(var(--i) * .11s + .45s), transform 1s var(--ease) calc(var(--i) * .11s + .45s);
+}
+.is-pinned.is-up .lv__col, .is-pinned.is-up .lv__head { transform: none; }
+.is-pinned.is-up .lv__head, .is-pinned.is-up .lv__it::before { opacity: 1; }
+.lv-run.no-tr, .lv-run.no-tr * { transition: none !important; }
+.is-pinned .lv__meter { display: none; }
+.is-pinned .lv__lvl { font-size: 12px; gap: 6px 10px; color: var(--quiet); transition: color .5s; }
+.is-pinned .lv__name {
+  font-size: clamp(16px, calc((var(--cwv) - 28px) / 6.1), 36px); font-stretch: 90%;
+  overflow-wrap: normal;   /* a name too wide must show as too wide (pricing.js then does not pin), not break */
+  color: var(--quiet); transition: color .5s;
+}
+.is-pinned .lv__price { gap: 2px 8px; }
+.is-pinned .lv__price .odo { font-size: clamp(20px, calc((var(--cwv) - 28px) / 4.3), 40px); font-stretch: 100%; color: var(--quiet); transition: color .5s; }
+.is-pinned .lv__pre, .is-pinned .lv__per { font-size: 14px; }
+.is-pinned .lv__talk { font-size: 15px; line-height: 1.35; color: var(--quiet); transition: color .5s; }
+.is-pinned .is-lit .lv__lvl, .is-pinned .is-lit .lv__price .odo { color: var(--ochre); }
+.is-pinned .is-lit .lv__name, .is-pinned .is-lit .lv__talk { color: var(--cloud); }
+/* the subtitle: the lit plan's best-for line, centred under the horizon */
+.is-pinned .lv__best {
+  --fw: calc(var(--cols) * (100% + var(--gap)) - var(--gap));   /* the width of the field */
+  position: absolute; top: calc(100% + clamp(18px, 3vh, 30px)); left: calc(var(--i) * -1 * (100% + var(--gap)));
+  width: var(--fw); margin: 0; padding: 0 max(0px, calc((var(--fw) - 40em) / 2)); border: 0;
+  font-size: var(--fs-lead); font-weight: 500; line-height: 1.5; text-align: center; text-wrap: balance;
+  opacity: 0; transform: translateY(10px); transition: opacity .4s, transform .7s var(--ease);
+}
+.is-pinned.is-up .is-lit .lv__best { opacity: 1; transform: none; transition-delay: .12s; }
+.is-pinned .lv__it--more .lv__col { background: none; border: 1px dashed var(--line-2); border-bottom: 0; }
+.is-pinned .lv__it--more .lv__col::after { display: none; }
+.is-pinned .lv__more { font-size: 12px; }
+.is-pinned .lv__ask .link { font-size: 15px; }
+/* the spotlight: a column of light that comes down on the lit plan (pricing.js moves it) */
+.is-pinned .lv-spot {
+  display: block; position: absolute; left: 0; bottom: 0; top: calc(-1 * var(--ftop)); width: var(--cw);
+  pointer-events: none; will-change: transform;
+  background: linear-gradient(to right, rgb(var(--ochre-rgb) / 0), rgb(var(--ochre-rgb) / .18) 50%, rgb(var(--ochre-rgb) / 0));
+  -webkit-mask: linear-gradient(to bottom, transparent, #000 75%); mask: linear-gradient(to bottom, transparent, #000 75%);
+  opacity: 0; transition: opacity 1.2s .5s;
+}
+.is-pinned.is-up .lv-spot { opacity: 1; }
+.is-pinned .lv-ground {
+  display: block; position: absolute; bottom: 0; left: calc(-1 * var(--gl)); right: calc(-1 * var(--gr)); height: 1px;
+  background: linear-gradient(to right, rgb(var(--cloud-rgb) / 0), var(--line-2) 10%, var(--line-2) 90%, rgb(var(--cloud-rgb) / 0));
+}
+/* the HUD: which level is lit, level with the toggle */
+.is-pinned .lv-hud {
+  display: flex; align-items: center; gap: 10px; position: absolute; right: var(--gr); height: 58px;
+  top: calc(12px + env(safe-area-inset-top, 0px)); transition: top .6s var(--ease);
+  font: 400 12px/1 var(--hud); letter-spacing: .2em; text-transform: uppercase; color: var(--quiet);
+}
+html:has(.nav:not(.is-hidden)) .is-pinned .lv-hud { top: calc(var(--nav-h) + 22px + env(safe-area-inset-top, 0px)); }
+.lv-hud__n { font-weight: 400; font-size: 20px; letter-spacing: .06em; color: var(--cloud); }
+.lv-hud__bar { position: relative; width: clamp(80px, 9vw, 140px); height: 2px; margin-left: 8px; overflow: hidden; background: var(--line-2); }
+.lv-hud__bar i { position: absolute; inset: 0; background: var(--solar); transform-origin: 0 50%; transform: scaleX(0); }
+
+/* ------------------------------------------------------------ website notes */
+.notes {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px clamp(24px, 3vw, 56px);
+  margin-top: clamp(56px, 7vw, 104px);
+}
+.notes li { padding-top: 18px; border-top: 1px solid var(--line-2); font-size: clamp(17px, 1.25vw, 19px); line-height: 1.5; }
+.notes li:first-child { border-top-color: var(--solar); }
+.notes .odo { font-weight: 700; color: var(--ochre); }
+@media (max-width: 759px) { .notes { grid-template-columns: minmax(0, 1fr); } }
+
+/* ------------------------------------------------------------ the comparison table (social). Each row is its own
+   grid with the same columns. pricing.js draws the rows in one by one (.cmp-fx, then .is-in). */
+.cmp { margin-top: clamp(64px, 8vw, 120px); }
+.cmp__t, .cmp__t thead, .cmp__t tbody { display: block; width: 100%; }
+.cmp__r {
+  position: relative; display: grid; column-gap: clamp(12px, 1.6vw, 28px);
+  grid-template-columns: minmax(170px, 1.25fr) repeat(var(--n, 5), minmax(0, 1fr));
+}
+.cmp__r::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--line); transform-origin: 0 50%; }
+.cmp__r--h::after { background: var(--line-2); }
+.cmp th, .cmp td { display: block; padding: 14px 0 15px; text-align: left; font-weight: 400; font-size: 15px; line-height: 1.4; }
+.cmp tbody th { font-weight: 600; }
+.cmp__r--h th { display: flex; flex-direction: column; gap: 6px; padding-bottom: 18px; }
+.cmp__lvl { font: 400 12px/1.3 var(--hud); letter-spacing: .2em; text-transform: uppercase; color: var(--quiet); }
+.cmp__name { font-weight: 700; font-size: 17px; line-height: 1.2; }
+.cmp__price .odo { font-weight: 800; font-size: clamp(22px, 1.9vw, 30px); line-height: 1; letter-spacing: -.02em; color: var(--ochre); }
+.cmp__p { display: none; }
+.cmp__v--no { color: var(--quiet); }
+.cmp-fx .cmp__r > * {
+  opacity: 0; transform: translateY(12px);
+  transition: opacity .6s calc(var(--d, 0s) + var(--c, 0) * 50ms), transform .9s var(--ease) calc(var(--d, 0s) + var(--c, 0) * 50ms);
+}
+.cmp-fx .cmp__r::after { transform: scaleX(0); transition: transform 1.2s var(--ease) var(--d, 0s); }
+.cmp-fx .cmp__r.is-in > *, .cmp-fx .cmp__r.is-in::after { opacity: 1; transform: none; }
+@media (min-width: 900px) {
+  .cmp { margin-top: clamp(170px, 13vw, 200px); }
+  /* The plan names stay at the top while the rows go by, just under the toggle. The row's top padding is
+     Space and reaches up to the top of the screen (the negative margin keeps it out of the layout), so no
+     row shows above it. --tz: the toggle's place (12px, or under the nav when the nav is out) + its 58px. */
+  .cmp thead {
+    --tz: calc(12px + 58px + 4px + env(safe-area-inset-top, 0px));
+    position: sticky; z-index: 2; top: 0; margin-top: calc(-1 * var(--tz)); padding-top: var(--tz);
+    background: var(--space);
+  }
+  html:has(.nav:not(.is-hidden)) .cmp thead { --tz: calc(var(--nav-h) + 22px + 58px + 4px + env(safe-area-inset-top, 0px)); }
+}
+@media (max-width: 899px) {   /* each row a block: its name, then the five plans and their values */
+  .cmp thead { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .cmp__r { display: block; padding: 22px 0 16px; }
+  .cmp tbody th { padding: 0 0 8px; font: 400 var(--fs-label)/1.4 var(--hud); letter-spacing: .16em; text-transform: uppercase; color: var(--ochre); }
+  .cmp td { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 6px 0; }
+  .cmp__p { display: block; flex: none; color: var(--quiet); }
+  .cmp__v { text-align: right; }
+}
+.fn { display: grid; gap: 8px; margin-top: 28px; font-size: 15px; line-height: 1.5; color: var(--quiet); }
+
+/* ------------------------------------------------------------ the glossary (C1) */
+.gl { margin-top: clamp(80px, 10vw, 150px); }
+.gl__h { font-weight: 700; font-stretch: 100%; font-size: var(--fs-h3); line-height: 1.1; letter-spacing: -.02em; }
+.gl__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(28px, 3.4vw, 64px); margin-top: clamp(24px, 3vw, 40px); }
+.gl__it { padding: 18px 0 22px; border-top: 1px solid var(--line); }
+.gl__it dt { font-weight: 600; font-size: 17px; line-height: 1.35; }
+.gl__it dd { margin-top: 6px; font-size: 16px; line-height: 1.55; color: var(--quiet); }
+@media (max-width: 1199px) { .gl__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 699px) { .gl__list { grid-template-columns: minmax(0, 1fr); } }

@@ -1,0 +1,55 @@
+/* Webessy legal pages (P7): Privacy and Terms. A title, then the contents (they stay in view on computers) beside
+   the text. Every word sits on plain Space: Cloud 17:1, Quiet 8.3:1, Ochre 9.2:1, links Cobalt-lite 6.2:1.
+   Reading text is 18px with short lines; nothing here moves except the title's effects (core.js). */
+.doc { padding-top: calc(var(--nav-h) + clamp(64px, 9vw, 140px)); padding-bottom: clamp(80px, 9vw, 150px); }
+.doc__h { margin-top: 22px; max-width: 12em; }
+.doc__lead { margin-top: 28px; }
+.doc__grid {
+  display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 48px clamp(40px, 6vw, 120px);
+  margin-top: clamp(56px, 7vw, 112px); padding-top: clamp(32px, 3vw, 48px); border-top: 1px solid var(--line); align-items: start;
+}
+
+/* the contents: numbered like the HUD, the current reading place is not tracked (no script needed) */
+.doc__toc { position: sticky; top: calc(var(--nav-h) + 28px); }
+.doc__toc ol { counter-reset: toc; display: grid; }
+.doc__toc a {
+  display: flex; align-items: center; gap: 16px; min-height: 44px; padding: 4px 0;
+  color: var(--quiet); font-size: 16px; line-height: 1.3; text-decoration: none; transition: color .3s;
+}
+.doc__toc a::before {
+  counter-increment: toc; content: counter(toc, decimal-leading-zero); flex: none; width: 2.6em;
+  font: 400 var(--fs-label)/1 var(--hud); letter-spacing: .2em; color: var(--ochre);
+}
+@media (hover: hover) { .doc__toc a:hover { color: var(--cloud); } }
+/* With a mouse the links can be a little shorter, so all 18 of the Terms fit beside the text on a laptop (top + 18 × 34
+   = 704px); a screen shorter than that lets the list scroll away with the page. */
+@media (hover: hover) and (pointer: fine) { .doc__toc a { min-height: 34px; padding: 2px 0; } }
+@media (max-height: 719px) { .doc__toc { position: static; } }
+
+/* the text */
+.doc__body { font-size: 18px; line-height: 1.65; }
+.doc__body section { scroll-margin-top: calc(var(--nav-h) + 24px); }
+.doc__body section + section { margin-top: clamp(44px, 5vw, 72px); padding-top: clamp(36px, 4vw, 56px); border-top: 1px solid var(--line); }
+.doc__body h2 { font-weight: 700; font-size: clamp(24px, 2.2vw, 34px); line-height: 1.15; letter-spacing: -.015em; text-wrap: balance; }
+.doc__body h3 { margin-top: 28px; font-weight: 650; font-size: 19px; line-height: 1.3; color: var(--ochre); }
+.doc__body p, .doc__body ul { max-width: 40em; }
+.doc__body p { margin-top: 16px; }
+.doc__body h2 + p, .doc__body h3 + p, .doc__body h3 + ul { margin-top: 14px; }
+.doc__body ul { display: grid; gap: 12px; margin-top: 16px; }
+.doc__body li { position: relative; padding-left: 28px; }
+.doc__body li::before { content: ""; position: absolute; left: 2px; top: .8em; width: 12px; height: 1px; background: var(--ochre); }
+.doc__body strong { font-weight: 650; }
+.doc__body a { color: var(--cobalt-lite); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; overflow-wrap: anywhere; }
+@media (hover: hover) { .doc__body a:hover { color: var(--cloud); } }
+/* On a touch screen a link inside a sentence still gets a 44px-tall tap area: padding on an inline link grows the area
+   you can hit, not the line (19px of text + 2 × 13px). */
+@media (pointer: coarse) { .doc__body a { padding-block: 13px; } }
+.doc__body .odo { font-weight: 600; }
+
+@media (max-width: 899px) {
+  .doc__grid { grid-template-columns: minmax(0, 1fr); }
+  .doc__toc { position: static; }
+}
+@media (max-width: 759px) {
+  .doc__body { font-size: 17px; }
+}
