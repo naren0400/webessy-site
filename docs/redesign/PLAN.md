@@ -3,7 +3,7 @@
 The real build. No more prototypes. One phase per Claude Code session.
 Claude: read this file first, then only the files the current phase lists. Tick boxes as you finish them.
 
-**Current phase: P9** (Claude updates this line at the end of each phase.)
+**Current phase: P9, built and tested. Only the merge (the last box) is left, and it is Naren's.** (Claude updates this line at the end of each phase.)
 
 ---------------------------------------------------------------------------------------------------
 ## P0 · Setup (Naren does this once, about 10 minutes, no Claude needed)
@@ -130,10 +130,19 @@ Read: CONTENT "Work", "Contact", "404"; old `WEBSITE-CONTENT.md` (Work section o
 
 ## P9 · Launch (Sonnet)
 **Prompt:** `Phase P9. Read docs/redesign/PLAN.md (P9). Plan first and wait for my go.`
-- [ ] Move the v2 pages from `/v2/` to the real addresses; old site files removed from the build.
-- [ ] GitHub Actions workflow: build with Eleventy and publish `_site` to GitHub Pages (keeps `CNAME`).
-- [ ] `sitemap.xml`, `robots.txt` for the new pages; `node tools/set-domain.js` run.
-- [ ] Naren merges `redesign` into `main` himself after checking the preview.
+- [x] Move the v2 pages from `/v2/` to the real addresses; old site files removed from the build. (The nine pages sit in `_src/` and build at `/`, `/services/`, `/work/`, `/pricing/`, `/about/`, `/contact/`, `/privacy.html`, `/terms.html`, `/404.html`. `_src/v2/` and `v2.json` are gone; `urlBase` is now empty (the templates still read it, harmless). The old addresses `/`, `/privacy.html`, `/terms.html` did not change, so no redirects. Deleted from the folder, all still in git history: root `index.html`, `privacy.html`, `terms.html`, `404.html`, `ignition.html`, `.htaccess`, `robots.txt`, `sitemap.xml`, the folders `css js fonts images frames`, `tools/build-deploy.js` (the Hostinger zip tool), and the old page templates with their head/nav/footer parts. The build copies only `assets`, the icons and `CNAME`: the site is 9.6 MB, it was 20.)
+- [x] GitHub Actions workflow: build with Eleventy and publish `_site` to GitHub Pages (keeps `CNAME`). (`.github/workflows/pages.yml`. A pull request into `main` builds and runs `npm run check` only. A push to `main` builds, checks, then publishes `_site/` and nothing else. Node 24; checkout v7, setup-node v7, upload-pages-artifact v5, deploy-pages v5, each input checked against the action's own file. It has not run yet: it cannot until it is on GitHub.)
+- [x] `sitemap.xml`, `robots.txt` for the new pages; `node tools/set-domain.js` run. (Templates `_src/sitemap.njk` and `_src/robots.njk` read the domain, so they cannot go stale; the 404 is left out. `tools/set-domain.js` now only checks the address against `CNAME` and says OK for `https://webessy.com`. New: `tools/check-build.js` (`npm run check`, also run by the workflow) checks the build: pages, files, links, pictures, fonts, CSS urls, "/page/#part" links, nothing loaded from other websites, titles, canonicals, analytics once and last, banned words, sitemap, robots, CNAME, 120 + 120 hero frames. I planted eight faults to prove it catches them; it did.)
+- [x] Tested on the built site: clean build, `npm run check` all good (9 pages, 313 files). Layout audit on all nine pages at 390 and 1440: no sideways scroll, no small taps, console clean. All nine pages answer 200; the nav marks the right page; `/pricing/#social` opens the social plans; `/services/#vision` lands under the nav; a made-up address shows the 404 page with a real 404 status; the old `/css/`, `/frames/` and `/v2/` are gone. `npm start` works the same. (The audit server now answers a missing address with `404.html`, like GitHub does; the audit tools' default prefix is empty.)
+- [ ] Naren merges `redesign` into `main` himself after checking the preview. **Launch day, in this order:**
+  1. Look at `assets/img/og-image.jpg`. The new link-preview card goes public with the site and is not approved yet.
+  2. `npm start`, open http://localhost:8080. On your phone use the "On Your Network" address it prints.
+  3. Commit and push `redesign` (include the new hidden `.github` folder: `git add -A` does). On GitHub open a pull request into `main`. Wait for its "Build and publish" run to go green (it only builds and checks).
+  4. Save the old site: `git fetch origin`, then `git push origin origin/main:refs/heads/old-site`.
+  5. GitHub, Settings, Pages, Build and deployment, Source: **GitHub Actions**. Do this **before** merging. Left on "Deploy from a branch", the merge would publish the whole repo as it is, notes and prototype included. The custom domain stays as it is.
+  6. Merge the pull request. Watch the Actions tab (about 2 to 3 minutes). If the publish step stops on the `github-pages` environment, open Settings, Environments, github-pages and allow the `main` branch.
+  7. Open https://webessy.com on phone and computer (hard refresh). Send one real test from the Contact form: every earlier test used a stubbed send. In Google Search Console submit `https://webessy.com/sitemap.xml`.
+  8. Something badly wrong? Settings, Pages, Source, "Deploy from a branch", branch `old-site`. The old site is back in a minute or two. Then fix on a branch.
 
 ---------------------------------------------------------------------------------------------------
 ## Optional · a real fire video from Flow

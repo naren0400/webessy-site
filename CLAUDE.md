@@ -22,19 +22,31 @@ Explain everything to Naren in simple, plain English. Short sentences.
 ## Commands
 - `npm start`: build and serve at http://localhost:8080, rebuilds on save.
 - `npm run build`: build `_site/`.
+- `npm run check`: check the built `_site/` (pages, links, files, titles, canonicals, analytics, sitemap).
+  Run it after `npm run build` before telling Naren a change is done. The publish workflow runs it too.
 
 ## Folders
-- `_src/` pages (`.njk`), `_src/_includes/` layouts and partials, `_src/_data/` data.
+- `_src/` pages (`.njk`, one per address: `about.njk` is `/about/`), `_src/_includes/` layouts and partials,
+  `_src/_data/` data. `sitemap.njk` and `robots.njk` build `sitemap.xml` and `robots.txt`.
 - `assets/css/`, `assets/js/`, `assets/fonts/` (self-hosted, OFL), `assets/vendor/lenis.min.js`,
   `assets/film/d|m/` (hero film frames, 120 each), `assets/img/`.
 - `_src/_data/site.js` (already in the repo) gives `site.url`, read from `tools/set-domain.js`, the one
   place the domain lives. Keep it. Contact details are `studio.*` (from `studio.json`), never `site.*`.
-- Old site (`css/`, `js/`, `frames/`, `images/`, root `.html` files) stays until launch (Phase 9).
-  Don't edit the old site. You may copy from it (e.g. `images/work/` Yauvana pictures, the 0400 SVG,
-  Cloudflare snippet, Web3Forms setup).
+- The old site is gone from the folder (removed at launch, P9). It is saved in the git branch `old-site`
+  and in history: read it with `git show old-site:index.html` if you ever need it.
+
+## Launch and deploy (since P9)
+- Live at https://webessy.com on GitHub Pages. The domain is in `CNAME` and in `tools/set-domain.js`
+  (`node tools/set-domain.js` checks they match). Pages, link previews, sitemap and robots all read it.
+- `.github/workflows/pages.yml`: a pull request into `main` only builds and checks; a push to `main`
+  (Naren's merge) builds, runs `npm run check`, then publishes `_site/`. Only `_site/` is ever published:
+  notes, `docs/`, `design/` and `tools/` never reach the website.
+- A new page appears in the sitemap by itself (unless its front matter says `noindex: true`), and
+  `npm run check` needs no change for it. `urlBase` in the templates is empty now: leave it.
+- GitHub Pages ignores `.htaccess` and fixes caching at 10 minutes, so no server settings live in the repo.
 
 ## Hard rules
-- **Never push to `main`** (main is the live site on GitHub Pages). Work on branch `redesign`.
+- **Never push to `main`**: a push to `main` publishes the live site. Work on a branch, not on `main`.
   **Don't commit or push unless Naren asks**; he does git.
 - **Never read, copy from, or commit `RATES.md`.**
 - **No fake content:** no invented reviews, clients, numbers, stats or team facts. Drafts marked
@@ -47,7 +59,8 @@ Explain everything to Naren in simple, plain English. Short sentences.
   "Special pricing for startups", never "negotiable"; no guarantees.
 - One call to action everywhere: "Start your project" (opens WhatsApp, link in studio.json), same button
   style. Everything else is a text link. A form's own Send stays a button.
-- Analytics: Cloudflare Web Analytics snippet, exactly as on the old pages, before `</body>` on every page.
+- Analytics: Cloudflare Web Analytics snippet (`_src/_includes/analytics.njk`, shared by every page), exactly as
+  given, before `</body>` on every page. `npm run check` fails if it is missing, doubled or not last.
   The privacy policy must describe what the site really does; update it first if anything is added.
 
 ## Design rules (details in DESIGN.md)

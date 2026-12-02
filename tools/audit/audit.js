@@ -6,7 +6,7 @@
 //         nojs      no JavaScript (scripts stripped by the server): hidden text, contrast
 //         focus     Tab through every page on a computer: is there a focus ring, is it clipped or covered
 //         menu      the phone menu opened: taps, contrast, focus, Esc
-// Env: WXPORT (server port, 8097), WXPREFIX (address prefix, "/v2" until launch, "" after), WXCDP (Chrome port).
+// Env: WXPORT (server port, 8097), WXPREFIX (address prefix, "" since launch: the pages are at /), WXCDP (Chrome port).
 // Results: a summary on screen and the full JSON in the temp folder.
 const { launch, connect, kill, sleep } = require('./cdp');
 const fs = require('fs');
@@ -14,7 +14,7 @@ const os = require('os');
 const path = require('path');
 
 const BASE = 'http://127.0.0.1:' + (process.env.WXPORT || 8097);
-const P = process.env.WXPREFIX !== undefined ? process.env.WXPREFIX : '/v2';
+const P = process.env.WXPREFIX !== undefined ? process.env.WXPREFIX : '';
 const PAGES = { home: P + '/', services: P + '/services/', work: P + '/work/', pricing: P + '/pricing/', about: P + '/about/', contact: P + '/contact/', privacy: P + '/privacy.html', terms: P + '/terms.html', '404': P + '/404.html' };
 const VPS = { 360: { w: 360, h: 780, phone: true }, 390: { w: 390, h: 844, phone: true }, 430: { w: 430, h: 932, phone: true }, 1440: { w: 1440, h: 900, phone: false } };
 const INPAGE = fs.readFileSync(path.join(__dirname, 'inpage.js'), 'utf8');

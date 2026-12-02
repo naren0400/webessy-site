@@ -4,7 +4,7 @@ const { launch, connect, kill, sleep } = require('./cdp');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const P = process.env.WXPREFIX !== undefined ? process.env.WXPREFIX : '/v2';
+const P = process.env.WXPREFIX !== undefined ? process.env.WXPREFIX : '';
 const PAGES = { home: P + '/', services: P + '/services/', work: P + '/work/', pricing: P + '/pricing/', about: P + '/about/', contact: P + '/contact/', privacy: P + '/privacy.html', terms: P + '/terms.html', '404': P + '/404.html' };
 const VPS = { 360: [360, 780, true], 390: [390, 844, true], 430: [430, 932, true], 1440: [1440, 900, false], 1024: [1024, 700, false] };
 (async () => {

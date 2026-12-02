@@ -19,7 +19,15 @@ http.createServer((req, res) => {
   let file = path.resolve(path.join(ROOT, p));
   if (!file.startsWith(ROOT)) { res.writeHead(403); return res.end('no'); }
   if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, 'index.html');
-  if (!fs.existsSync(file)) { res.writeHead(404); return res.end('not found'); }
+  if (!fs.existsSync(file)) {
+    // Like GitHub Pages: any missing address gets the site's own 404 page, with a real 404 status.
+    const lost = path.join(ROOT, '404.html');
+    if (fs.existsSync(lost)) {
+      res.writeHead(404, { 'Content-Type': MIME['.html'], 'Cache-Control': 'no-store' });
+      return fs.createReadStream(lost).pipe(res);
+    }
+    res.writeHead(404); return res.end('not found');
+  }
   const ext = path.extname(file).toLowerCase();
   const headers = { 'Content-Type': MIME[ext] || 'application/octet-stream', 'Cache-Control': 'no-store' };
   if (ext === '.html' && u.searchParams.has('nojs')) {

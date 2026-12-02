@@ -1,6 +1,7 @@
 {# The nav: the glass bar and the phone menu. One copy, used by every v2 page. The links, the button
    text and the WhatsApp address come from _data/studio.json.
-   urlBase is "/v2" while the v2 pages live in _src/v2/ (set in _src/v2/v2.json). After launch it is empty. -#}
+   urlBase is an address prefix. It was "/v2" until launch (P9), when the pages moved out of _src/v2/; now it is
+   empty. Leave it: every link below goes through it. -#}
 {% set base = urlBase or "" %}
 <header class="nav" id="nav">
   <a class="nav__mark" href="{{ base }}/" aria-label="Webessy Studios, home">{% include "v2/mark.njk" %}</a>
