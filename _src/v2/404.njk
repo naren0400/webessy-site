@@ -1,0 +1,31 @@
+---
+layout: layouts/v2.njk
+permalink: "{{ urlBase }}/404.html"
+title: "Page not found · Webessy Studios"
+description: "This page does not exist. Go back to the Webessy Studios home page."
+baseAtRoot: true
+noindex: true
+canonical: false
+css: ["/assets/css/lost.css"]
+js: ["/assets/js/lost.js"]
+---
+{# 404 (P7): "Lost in space". Words: CONTENT.md "404". One screen: the words low on the left, and stars drifting
+   slowly towards you behind them (lost.js; reduced motion: still stars; no script: plain Space). The way home is a
+   text link (the one button is "Start your project", in the nav). The server shows this page at any address that
+   does not exist, so it has a base (head.njk) and no canonical address. While the v2 pages live in /v2/ it is
+   /v2/404.html; when they move (P9) it becomes /404.html by itself. #}
+{% set base = urlBase or "" %}
+<script>
+  // With the base, "#main" would mean the home page: point the skip link at this address instead.
+  (function (s) { if (s) s.setAttribute('href', location.pathname + location.search + '#main'); })(document.querySelector('.skip'));
+</script>
+
+<section class="lost" aria-labelledby="lostH">
+  <canvas class="lost__sky" aria-hidden="true"></canvas>
+  <div class="wrap lost__in">
+    <p class="label" data-fx="decode">Error 404</p>
+    <h1 class="power lost__h" id="lostH" data-fx="title">Lost in <span class="accent">space.</span></h1>
+    <p class="lead lost__text" data-fx="lines">This page drifted out of orbit. Head back to base.</p>
+    <p class="lost__home"><a class="link" href="{{ base }}/">Back to home</a></p>
+  </div>
+</section>

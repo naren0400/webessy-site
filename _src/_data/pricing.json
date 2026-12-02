@@ -1,8 +1,9 @@
 {
-  "_note": "Single source for every price on the site. Website plans: one-time, from Naren's locked pricing (Oct 2026). Social media plans: per month, copied exactly from Naren's sheet 'Content that keeps your business seen' (29 Nov 2026). Change prices here only. 'best' is each plan's best-for line (CONTENT.md, Pricing page): it repeats some numbers from the rows, so change it with them.",
+  "_note": "Single source for every price on the site. Website plans: one-time, from Naren's locked pricing (Oct 2026). Social media plans: per month, copied exactly from Naren's sheet 'Content that keeps your business seen' (29 Nov 2026). Change prices here only. 'best' is each plan's best-for line (CONTENT.md, Pricing page): it repeats some numbers from the rows, so change it with them. 'care' is the Care plan's monthly price (the Terms page reads it); the third website note repeats it, so change both.",
   "websites": {
     "label": "Website plans",
     "billing": "one-time",
+    "care": "₹699",
     "intro": "Every website is quoted to what you actually need, in writing, before you pay.",
     "plans": [
       { "id": "w-starter",  "name": "Starter",  "from": 6499,  "price": "₹6,499",

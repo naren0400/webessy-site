@@ -1,6 +1,6 @@
 # Webessy v2 — content (every word on the site)
 
-Status: approved by Naren on 29 Nov 2026 (all drafts confirmed; no "made with AI" line, no raw footage line,
+Status: approved by Naren on 29 Nov 2026 (2 Dec 2026: 50% to start, 50% after launch, so How it works says "Pay 50%"; all drafts confirmed; no "made with AI" line, no raw footage line,
 no revision-rounds line). Prices come from `_src/_data/pricing.json`, contact details from `_src/_data/studio.json`.
 Copy rules: never "small businesses"; not limited to Bengaluru; no delivery promises; no guarantees;
 "Special pricing for startups", never "negotiable". Never explain what 0400 means.
@@ -32,7 +32,7 @@ Facts: Reply — Within 24 hours · Quote — In writing, before you pay · Owne
 **How it works** (label) · H2 "No *surprises.*" · lead "You know the price, the plan and the date before any money changes hands."
 1. **We talk.** A call or a WhatsApp chat about your business, your customers and what you want to achieve. Free, with no pitch and no pressure.
 2. **You get a written quote.** One message with what we will make, one final number and the date. That number does not change later.
-3. **We plan and make it.** Pay 40% and the work starts. Send your photos, logo and content while we plan, because what you have shapes what we build.
+3. **We plan and make it.** Pay 50% and the work starts. Send your photos, logo and content while we plan, because what you have shapes what we build.
 4. **You see it first, then we launch.** A private preview of the real thing, your changes, then launch. The balance is paid after the work, and websites get 45 days of free changes.
 
 **Pricing teaser**: label "Pricing" · H2 "Clear numbers. *In writing.*" · toggle Website · one-time / Social media · per month · link "See every plan"

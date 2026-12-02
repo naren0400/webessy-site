@@ -2,7 +2,7 @@
    - Motion allowed and every title card fits the screen: the crew is pinned (.is-pinned). One stage, as tall as the
      screen, holds still while the page scrolls through a run made long enough for the whole film:
      1. The title cards. Each founder's card takes its turn (.is-on; the cards before it are .is-past), one card for
-        every 0.8 of a screen scrolled. It comes into focus with a small upward move, a band of light crosses the
+        every third of a screen scrolled. It comes into focus with a small upward move, a band of light crosses the
         name and a glint runs along the line under it (about.css).
      2. The end credits. They roll up the screen in step with the scroll (a pixel for a pixel). Each credit comes
         into focus as it rises past the lower part of the screen, until "Starring: Your business" stands in the
@@ -27,7 +27,7 @@
   if (!run || !stage || !box || !cards.length || !list || !star) return;
 
   var N = cards.length;
-  var DWELL = 0.8;   // screens of scroll for each title card
+  var DWELL = 0.33;  // screens of scroll for each title card (0.8 until 2 Dec 2026: the film was ~8 screens, now ~5)
   var HOLD = 0.45;   // screens of scroll that "Starring: Your business" stands still in the middle
   var LINE = 0.86;   // a credit comes into focus when it rises above this part of the screen
   var mode = '', H = 0, A = 0, B = 0, span = 1, y0 = 0, y1 = 0, mids = [];

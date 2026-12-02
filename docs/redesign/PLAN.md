@@ -3,7 +3,7 @@
 The real build. No more prototypes. One phase per Claude Code session.
 Claude: read this file first, then only the files the current phase lists. Tick boxes as you finish them.
 
-**Current phase: P7** (Claude updates this line at the end of each phase.)
+**Current phase: P8** (Claude updates this line at the end of each phase.)
 
 ---------------------------------------------------------------------------------------------------
 ## P0 · Setup (Naren does this once, about 10 minutes, no Claude needed)
@@ -113,10 +113,11 @@ Read: CONTENT "About page", DESIGN C9, C11, prototype credits code.
 **Prompt:** `Phase P7. Read docs/redesign/PLAN.md (P7) and the files it lists. Build it now, no plan.`
 
 Read: CONTENT "Work", "Contact", "404"; old `WEBSITE-CONTENT.md` (Work section only); old `js/sections.js` (the two forms only); `_src/privacy.njk`, `_src/terms.njk`.
-- [ ] Work: Yauvana case study with the `images/work/` pictures copied to `assets/img/work/`.
-- [ ] Contact: Let's talk, WhatsApp first, email, Instagram, the short form (Web3Forms, honeypot, 3-second rule, plain error lines, inputs 16px+).
-- [ ] Privacy and Terms on the v2 layout, updated for the new services (social, ads, SEO). Ask Naren where the old wording no longer fits.
-- [ ] 404 "Lost in space" with `<base href="/">`.
+- [x] Work: Yauvana case study with the `images/work/` pictures copied to `assets/img/work/`. (`_src/v2/work.njk`, `assets/css/work.css`, `assets/js/work.js`. Title block, then a big still that grows to full size as it rises; The problem, The decision, What was built, What it proves, "We are early", Let's talk. The accent words and alt text are the old page's. "What was built" is a film viewer: on screens 900×600 and up one frame holds in the middle of the screen while the five notes take turns beside it, one at a time like subtitles (View A to D, then a "Live" card); note 1's three scroll-sequence frames change as you scroll. Phones: each view above its note, the sequence changing as it passes. Reduced motion and no script: still pictures. Pictures copied byte for byte.)
+- [x] Contact: Let's talk, WhatsApp first, email, Instagram, the short form (Web3Forms, honeypot, 3-second rule, plain error lines, inputs 16px+). (`_src/v2/contact.njk`, `assets/css/contact.css`, `assets/js/contact.js`. "Let's talk." is the page title, lit by foot.js like the end of the other pages; then the form under the old line "Or fill this in and we will come to you." (Naren, 2 Dec): Name, WhatsApp or phone, Business, What you need as six tick boxes (sent as one line), an outlined Send; then What happens next. Inputs 18px. The Web3Forms key is `studio.formKey`. Tested with a stubbed send only: nothing reached the inbox.)
+- [x] Privacy and Terms on the v2 layout, updated for the new services (social, ads, SEO). Ask Naren where the old wording no longer fits. (`_src/v2/privacy.njk`, `_src/v2/terms.njk`, `assets/css/doc.css`. Addresses privacy.html and terms.html, so after P9 they replace the old pages at the same addresses; the footer links to them. Naren decided on 2 Dec: 50% up front and 50% after launch (Home and Services "How it works" now say "Pay 50%", CONTENT.md too), no set number of rounds of changes, monthly plans paid in advance and stopped any time. Privacy now: no review form, Instagram added, client accounts and shoots, the two session notes, GitHub Pages as host (P9). Prices from pricing.json (new `care` field). Every decision is in LEGAL-DECISIONS.md.)
+- [x] 404 "Lost in space" with `<base href="/">`. (`_src/v2/404.njk`, `assets/css/lost.css`, `assets/js/lost.js`: stars drift slowly towards you; reduced motion still stars. It is /v2/404.html now and becomes /404.html by itself in P9 (its permalink uses urlBase). The base would send the skip link to the home page, so the page points it at its own address. No index, no canonical, no link preview: v2/head.njk now takes `baseAtRoot`, `noindex`, `canonical: false`. Tested at a made-up deep address with a 404 server.)
+- Also in P7: the About crew film is about 5 screens on computers, was 8 (about.js `DWELL` 0.8 → 0.33; phones 7.4 → 4.5; the cards' light and glint run on time, so they look the same). `stub.css` deleted (no stubs left). Checked at 360, 390, 430, 1024×700, 1440, reduced motion, keyboard (404 skip link), console clean (a 404 page logs its own 404 status: expected). Per page: Work CSS 38.0 KB, JS 55.9 KB; Contact 34.8 / 55.8; Privacy and Terms 33.0 / 51.3; 404 30.7 / 54.0.
 
 ## P8 · Quality pass (Sonnet)
 **Prompt:** `Phase P8. Read docs/redesign/PLAN.md (P8). Check every v2 page against the list and fix what fails.`

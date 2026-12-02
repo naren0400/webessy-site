@@ -1,0 +1,72 @@
+/* Webessy contact (P7). The first section is "Let's talk" (frame.css, lit by foot.js) with this page's H1; then the
+   short form and what happens next, on plain Space. Behaviour: contact.js.
+   Worked out: field text Cloud on Surface 15.9:1; labels Ochre on Space 9.2:1; a field's edge (--line-2 over
+   Surface) 3.7:1 against Space and 3.4:1 against the field; a box's edge 3.3:1; a field with a problem gets a Solar edge (6.3:1 on Space) and a plain Cloud line
+   under it with a Solar dot, so the colour is never the only sign. A ticked box is Space on Cloud, 17:1.
+   Inputs are 18px (phones never zoom in on them) and every box and button is at least 44px tall. */
+
+/* ------------------------------------------------------------ Let's talk, as the page title */
+.ct { padding-top: calc(var(--nav-h) + clamp(64px, 10vw, 168px)); }
+.ct__h { margin-top: 22px; }
+.ct__reach { margin-top: 0; }
+
+/* ------------------------------------------------------------ the short form */
+.ct-form { border-top: 1px solid var(--line); }
+.ct-form__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px clamp(40px, 6vw, 120px); align-items: start; }
+.ct-form__h { max-width: 12em; text-wrap: balance; }
+.ct-form__box { max-width: 720px; }
+.cform { display: grid; gap: 26px; }
+.field { display: grid; gap: 10px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.field__l { padding: 0; font: 400 var(--fs-label)/1.5 var(--hud); letter-spacing: .2em; text-transform: uppercase; color: var(--ochre); }
+legend.field__l { margin-bottom: 12px; }
+.field__in {
+  width: 100%; min-height: 58px; padding: 14px 18px; border: 1px solid var(--line-2); border-radius: 12px;
+  background: var(--surface); color: var(--cloud); font-size: 18px; line-height: 1.3;
+  transition: border-color .3s;
+}
+.field__in:focus-visible { border-color: var(--cloud); }
+.field__in[aria-invalid="true"] { border-color: var(--solar); }
+@media (hover: hover) { .field__in:hover:not(:focus) { border-color: rgb(var(--cloud-rgb) / .62); } }
+.field__msg:empty { display: none; }
+.field__msg { display: flex; align-items: center; gap: 10px; font-size: 16px; line-height: 1.4; }
+.field__msg::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--solar); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.chip { position: relative; display: inline-flex; }
+.chip input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.chip span {
+  display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px;
+  border: 1px solid var(--line-2); border-radius: 999px; font-size: 16px; font-weight: 500; line-height: 1.2;
+  transition: background-color .3s, color .3s, border-color .3s;
+}
+.chip input:checked + span { background: var(--cloud); border-color: var(--cloud); color: var(--space); }
+.chip input:focus-visible + span { outline: 2px solid var(--cloud); outline-offset: 3px; box-shadow: 0 0 0 3px var(--space); }
+@media (hover: hover) { .chip:hover input:not(:checked) + span { border-color: rgb(var(--cloud-rgb) / .62); } }
+
+/* Send: the form's own button, outlined, so nothing competes with Start your project */
+.btn--line { background: transparent; color: var(--cloud); box-shadow: inset 0 0 0 1.5px var(--line-2); min-width: 160px; }
+@media (hover: hover) { .btn--line:hover { box-shadow: inset 0 0 0 1.5px var(--cloud); transform: translateY(-1px); } }
+.cform__go { margin-top: 6px; }
+.cform__fail { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; font-size: 17px; }
+.cform__fail[hidden] { display: none; }
+.cform__done { padding: 8px 0; }
+.cform__done:focus { outline: none; }
+.cform__done-h { font-weight: 850; font-size: var(--fs-h3); line-height: 1.1; letter-spacing: -.02em; text-transform: uppercase; }
+.cform__done .lead { margin-top: 12px; }
+@media (max-width: 899px) { .ct-form__grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* ------------------------------------------------------------ what happens next: three steps on one line that draws */
+.ct-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(24px, 3vw, 48px); margin-top: clamp(40px, 5vw, 72px); }
+.ct-step { position: relative; padding-top: 28px; border-top: 1px solid var(--line); }
+.ct-step::after {   /* an ochre line draws along the top as the step comes in */
+  content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 1px; background: var(--ochre);
+  transform: scaleX(0); transform-origin: 0 50%; transition: transform 1.6s var(--ease) calc(.3s + var(--i) * 160ms);
+}
+.ct-step.is-in::after, .rm .ct-step::after, html:not(.js) .ct-step::after { transform: none; }
+.js:not(.rm) .ct-step[data-fx] { transition-delay: calc(var(--i) * 140ms); }
+.ct-step__n { font: 400 var(--fs-label)/1.5 var(--hud); letter-spacing: .2em; color: var(--ochre); }
+.ct-step__t { margin-top: 14px; font-weight: 650; font-size: clamp(28px, 3vw, 52px); line-height: 1.05; letter-spacing: -.028em; text-wrap: balance; }
+.ct-step__t .odo { color: var(--ochre); }
+@media (max-width: 759px) {
+  .ct-steps { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+}

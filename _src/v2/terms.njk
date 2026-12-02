@@ -1,0 +1,184 @@
+---
+layout: layouts/v2.njk
+permalink: "{{ urlBase }}/terms.html"
+title: "Terms & conditions · Webessy Studios"
+description: "The terms for working with Webessy Studios: your written quote, payments, monthly plans, what you own, 45 days of free changes on websites and the Care plan."
+css: ["/assets/css/doc.css"]
+---
+{# TERMS & CONDITIONS (v2, P7). The old page (_src/terms.njk, 11 October 2026) brought up to date for the new
+   services (social media, design and video, SEO, ads) and the approved v2 copy (CONTENT.md, 29 November 2026):
+   50% to start and 50% after launch (Naren, 2 December 2026; Home and Services "How it works" say "Pay 50%"); ad spend paid by the client straight to Meta or
+   Google (Services, Pricing); no guarantees. New: payments for monthly plans, "Monthly plans", "Results". No number of rounds of changes before launch (Naren, 2 December 2026: the old three rounds are gone).
+   Kept from the old page: the quote, content and dates, 45 days, anything broken, Care, refunds, stopping a project,
+   responsibility, the laws of India and the courts in Bengaluru. Every price comes from _data/pricing.json (the
+   odometer rolls them, as everywhere). Never invent a term here; never use the word "negotiable". The decisions
+   behind these terms are in LEGAL-DECISIONS.md (git-ignored, on Naren's PC). Its address stays terms.html, so old
+   links keep working after the move (P9). #}
+{% set base = urlBase or "" %}
+{% set waPlain = studio.whatsappLink.split('?')[0] %}
+{% set W = pricing.websites %}
+{% set priced = W.plans | selectattr("price") %}
+{% set talkPlan = W.plans | rejectattr("price") | first %}
+
+<section class="doc" aria-labelledby="docH">
+  <div class="wrap">
+    <p class="label">Last updated 2 December 2026</p>
+    <h1 class="h2 doc__h" id="docH" data-fx="title">Terms &amp; <span class="accent">conditions</span></h1>
+    <p class="lead doc__lead">These terms apply when you work with us: a website, a monthly social media plan, design and video, SEO or ads. Your written quote says what we make, what it costs and, for a project, when it is finished. These terms cover the rest.</p>
+
+    <div class="doc__grid">
+      <nav class="doc__toc" aria-label="Sections of these terms">
+        <ol>
+          <li><a href="#parties">Who these terms are between</a></li>
+          <li><a href="#quote">Your quote</a></li>
+          <li><a href="#payments">Payments</a></li>
+          <li><a href="#content">Your content and your date</a></li>
+          <li><a href="#rounds">Changes before launch</a></li>
+          <li><a href="#monthly">Monthly plans</a></li>
+          <li><a href="#results">Results</a></li>
+          <li><a href="#domain">Your domain and hosting</a></li>
+          <li><a href="#own">What you own</a></li>
+          <li><a href="#days">45&nbsp;days of free changes</a></li>
+          <li><a href="#broken">Anything broken</a></li>
+          <li><a href="#care">Care</a></li>
+          <li><a href="#refunds">Refunds</a></li>
+          <li><a href="#stop">If a project stops</a></li>
+          <li><a href="#liability">Responsibility</a></li>
+          <li><a href="#law">Law and disputes</a></li>
+          <li><a href="#changes">Changes to these terms</a></li>
+          <li><a href="#questions">Questions</a></li>
+        </ol>
+      </nav>
+
+      <div class="doc__body">
+        <section id="parties">
+          <h2>Who these terms are between</h2>
+          <p>You, the client, and Webessy Studios, a digital marketing agency in Bengaluru, India, founded by Narendra R.</p>
+          <p>Any notice about these terms or your work goes in writing: yours by email to <a href="mailto:{{ studio.email }}">{{ studio.email }}</a>, ours to the email address or WhatsApp number you gave us.</p>
+        </section>
+
+        <section id="quote">
+          <h2>Your quote</h2>
+          <p>First we talk, on a call or on WhatsApp. It costs you nothing.</p>
+          <p>Within two days you get a written quote, also free. It has everything in it: what we are making, what is included, anything extra you chose, one final number and, for a project, the date it will be finished.</p>
+          <p>That number does not change later. Nothing gets added to your bill. Your date is in your quote: we give it to you in writing and we do not move it.</p>
+          <p>Website prices on this website are starting prices: {% for p in priced %}{{ p.name }} from {{ p.price | odo | safe }}{% if loop.revindex == 2 %} and {% elif not loop.last %}, {% endif %}{% endfor %}. {{ talkPlan.name }} has no starting price: we talk scope and ideas directly. Social media plans have one price a month for what each plan includes. Branding, design and video, SEO and ads are priced in your quote. Your price is the number in your quote.</p>
+          <p>If you ask for something new once your quote is agreed, we tell you in writing what it costs and whether it moves your date, before we start on it. Nothing is added unless you say yes.</p>
+        </section>
+
+        <section id="payments">
+          <h2>Payments</h2>
+          <h3>Projects: a website, a brand identity, a film</h3>
+          <ul>
+            <li>50% up front, once you are happy with the quote. The work starts then.</li>
+            <li>The other 50% after launch: once your site is live, or once we hand over the finished work.</li>
+          </ul>
+          <h3>Monthly plans: social media, SEO and ads</h3>
+          <ul>
+            <li>Each month is paid at its start, in advance. That month’s work starts once it is paid.</li>
+          </ul>
+          <p>You can pay by UPI or bank transfer, or by PayPal if you are outside India. If a payment is late, the work waits for it, and your date moves by the same number of days.</p>
+          <p>The number in your quote is the total you pay. If GST applies to your work, it is already included in that number, and your quote shows it.</p>
+          <p>Ad spend is paid by you directly to Meta or Google. Our fee covers planning and running the ads.</p>
+        </section>
+
+        <section id="content">
+          <h2>Your content and your date</h2>
+          <p>Send your content while we plan, not after: photos, logo, menu, prices, anything you already have. What you have decides how the work is built. We tell you what is usable, what needs reshooting and what we can fix ourselves.</p>
+          <p>Your date starts when your content arrives.</p>
+          <p>If your content arrives late, your date moves by the same number of days. If it still has not arrived 60&nbsp;days after we first ask for it, we may stop the project (see <a href="#stop">If a project stops</a>).</p>
+        </section>
+
+        <section id="rounds">
+          <h2>Changes before launch</h2>
+          <p>Before anyone else sees it, you see the real thing: a private link to your working site, on your phone and your laptop, or the design or film itself. Tell us what you want changed, in one clear list at a time, and we make the changes before launch.</p>
+          <p>Changes are to what is in your quote. Something new is quoted first (see <a href="#quote">Your quote</a>).</p>
+        </section>
+
+        <section id="monthly">
+          <h2>Monthly plans</h2>
+          <p>Social media plans, and SEO or ads work that runs month by month.</p>
+          <ul>
+            <li>What each month includes is in your plan (see <a href="{{ base }}/pricing/">Pricing</a>) or your quote.</li>
+            <li>We share the plan for the month with you before we post: the content calendar. Nothing goes up that you have said no to.</li>
+            <li>Shoot visits are at your place, on days we agree together. Please make sure everyone who appears in a shoot is happy to be in it.</li>
+            <li>Your accounts stay in your name. You give us the access we need to post and run ads, and you can take it back at any time.</li>
+            <li>Reports come on the schedule of your plan, in plain words.</li>
+            <li>To stop a monthly plan, tell us by email or WhatsApp before the next month starts. It stops at the end of the month you have paid for, with no fee.</li>
+          </ul>
+        </section>
+
+        <section id="results">
+          <h2>Results</h2>
+          <p>We plan, make and run everything with care, and we tell you plainly what is working and what is not. But search rankings, reach, followers and sales also depend on Google, Meta and your customers, not only on us. So we do not promise any particular result.</p>
+        </section>
+
+        <section id="domain">
+          <h2>Your domain and hosting</h2>
+          <p>Your site goes on your own domain, like yourbusiness.com, and it belongs to you. You pay for the domain directly, in your own name. We handle the whole setup, and we get your first year at a discount.</p>
+          <p>You renew the domain each year, directly and in your own name, so it never depends on us.</p>
+          <p>Hosting works the same way: the account is in your name, and you pay the hosting company directly. We set it up and put your site on it.</p>
+        </section>
+
+        <section id="own">
+          <h2>What you own</h2>
+          <p>With the final payment you get everything: the files, the accounts, the logins. All in your name. If you ever want to work with someone else, nothing is locked and nothing is held.</p>
+          <p>Once you have paid for it, the work we made for you is yours: the design and code of your site, your brand files, and the posts, reels, photos and videos. Parts made by others, such as fonts, code libraries, stock photos and music, stay under their makers’ licences: we only use ones that let you use them the way we agreed. Trending audio on a reel comes from the platform’s own library and can only be used there. We may still use our own general tools and know-how in other work.</p>
+          <p>We may show work we made for you as an example of our work, on this website and on social media. If you would rather we did not, tell us and we won’t.</p>
+        </section>
+
+        <section id="days">
+          <h2>45&nbsp;days of free changes</h2>
+          <p>Every website comes with 45&nbsp;days of free changes after launch. Text, photos, prices, hours: anything that is not quite how you pictured it. No extra invoice.</p>
+          <p>These are changes to what we built. New pages and new features are not included: we quote them first, like anything new (see <a href="#quote">Your quote</a>).</p>
+        </section>
+
+        <section id="broken">
+          <h2>Anything broken</h2>
+          <p>On a website we built, anything broken stays free forever. If it breaks, it was ours to fix.</p>
+          <p>Broken means something we built stops working the way it did at launch: a link, a form, a page that will not load, a layout that falls apart on a phone. It does not cover problems caused by changes someone else makes to your site, or by outside services, such as your hosting, your domain or WhatsApp, changing or stopping. We can fix those too, quoted first.</p>
+        </section>
+
+        <section id="care">
+          <h2>Care</h2>
+          <p>After the 45&nbsp;days, Care is {{ W.care | odo | safe }} per month. Optional. Cancel anytime. It covers monthly checks, backups, content updates and small fixes.</p>
+          <p>Care is paid monthly, in advance, by UPI or bank transfer, or by PayPal if you are outside India. To cancel, send us a message by email or WhatsApp: Care stops at the end of the month you have paid for, with no fee.</p>
+          <p>Content updates and small fixes cover up to one hour of work each month. Time you don’t use doesn’t carry over. Anything bigger, we quote first.</p>
+        </section>
+
+        <section id="refunds">
+          <h2>Refunds</h2>
+          <p>The 50% advance pays for the planning, design and writing that start straight away, so it is not refunded once the work has started. The final 50% pays for work already done, so it is not refunded either. The same goes for a month of a monthly plan once its work has started.</p>
+          <p>If we cannot finish your project for a reason on our side, we refund what you paid for the work we have not done.</p>
+        </section>
+
+        <section id="stop">
+          <h2>If a project stops</h2>
+          <p>You can stop a project at any time: tell us by email or WhatsApp. What you have paid is not refunded (see <a href="#refunds">Refunds</a>), and nothing more is due, except a payment that had already fallen due. Once that is settled, we hand over everything we have made so far.</p>
+          <p>We may stop a project on the same terms, after telling you in writing, if your content still has not arrived 60&nbsp;days after we first asked for it, or a payment is more than 60&nbsp;days late.</p>
+          <p>If we have to stop a project for any other reason, we hand over everything we have made so far, and refund what you paid for the work we have not done.</p>
+        </section>
+
+        <section id="liability">
+          <h2>Responsibility</h2>
+          <p>We fix what is ours to fix (see <a href="#broken">Anything broken</a>). Beyond that, the most we can be held responsible for is what you paid us for the work in question. We are not responsible for indirect losses, such as lost sales or profit, or for problems caused by outside services, such as Google, Meta, your hosting or your domain, or by changes made by others. Nothing here limits a responsibility that the law does not allow to be limited.</p>
+        </section>
+
+        <section id="law">
+          <h2>Law and disputes</h2>
+          <p>These terms are governed by the laws of India. If we ever disagree, we will first try to settle it by talking. If that does not settle it, only the courts in Bengaluru, Karnataka, can decide it.</p>
+        </section>
+
+        <section id="changes">
+          <h2>Changes to these terms</h2>
+          <p>If we change these terms, we update this page and the date at the top. A project keeps the version that applied on the day you accepted its quote, until it is finished, its 45&nbsp;days included. For monthly plans and Care, we tell you about a change at least a month before it applies, so you can cancel first if you prefer.</p>
+        </section>
+
+        <section id="questions">
+          <h2>Questions</h2>
+          <p>Ask us anything about these terms: email <a href="mailto:{{ studio.email }}">{{ studio.email }}</a> or message us on <a href="{{ waPlain }}" target="_blank" rel="noopener">WhatsApp</a>. How we handle your personal data is in our <a href="{{ base }}/privacy.html">privacy policy</a>.</p>
+        </section>
+      </div>
+    </div>
+  </div>
+</section>

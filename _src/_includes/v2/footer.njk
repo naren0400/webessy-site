@@ -6,7 +6,7 @@
    Reduced motion or no script: everything is simply there. The logo is webessy-logo.svg exactly: the digits
    inline (v2/digits.njk, the fire needs their shapes), the name as /assets/img/lockup-name.svg, both in the
    lockup's own coordinates, so they line up. Words: CONTENT.md "Global" and _data/studio.json.
-   Privacy and Terms are the old pages until P7 moves them to the v2 layout. -#}
+   Privacy and Terms are the v2 pages (privacy.html, terms.html: the same addresses as the old ones). -#}
 {% set base = urlBase or "" %}
 <footer class="foot">
   <div class="wrap foot__grid">
@@ -40,9 +40,9 @@
     <p class="foot__legal">
       <span>© 2026 Webessy Studios</span>
       <span aria-hidden="true">·</span>
-      <a href="/privacy.html">Privacy</a>
+      <a href="{{ base }}/privacy.html">Privacy</a>
       <span aria-hidden="true">·</span>
-      <a href="/terms.html">Terms</a>
+      <a href="{{ base }}/terms.html">Terms</a>
     </p>
   </div>
 </footer>
