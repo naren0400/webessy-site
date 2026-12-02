@@ -92,10 +92,15 @@
   seoArm();
 
   /* ------------------------------------------------------------ keyboard and the chapter links (pinned only) */
+  var kbdT = 0;
   stage.addEventListener('focusin', function (e) {
     if (!pinned) return;
     var c = e.target.closest && e.target.closest('.chp'), i = chs.indexOf(c);
-    if (i >= 0 && i !== active && e.target !== c) WX.scrollTo(chapterY(i), { immediate: true });
+    if (i >= 0 && i !== active && e.target !== c) {
+      stage.classList.add('is-kbd');   // show that chapter's words at once (services.css), not after the slow reveal
+      clearTimeout(kbdT); kbdT = setTimeout(function () { stage.classList.remove('is-kbd'); }, 1800);
+      WX.scrollTo(chapterY(i), { immediate: true });
+    }
   });
   document.addEventListener('click', function (e) {
     if (!pinned || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -387,9 +392,11 @@
     }
     if (!gl) return;
 
-    if (RM) {   // still pictures: the chapter's scene, drawn again only when the chapter or the size changes
-      var key = active + ':' + canvas.width + 'x' + canvas.height;
-      if (key !== still) { still = key; follow(active, fa); follow(active, fb); draw(active, active, 0, 1, 7, 40); }
+    // the scene shows in full while the stage is on screen, then goes as the end of the stage rises (and arrives the same way)
+    var r = w.r, vis = smooth(H, H * 0.2, r.top) * smooth(H * 0.6, H, r.bottom);
+    if (RM) {   // still pictures: the chapter's scene, drawn again only when the chapter, the size or the fade changes
+      var key = active + ':' + canvas.width + 'x' + canvas.height + ':' + Math.round(vis * 24);
+      if (key !== still) { still = key; follow(active, fa); follow(active, fb); draw(active, active, 0, vis, 7, 40); }
       return;
     }
     var a = Math.min(N - 2, Math.floor(x)), fr = x - a, b;
@@ -403,7 +410,6 @@
     if (land && landAt < 0) landAt = T;
     if (!land) landAt = -1;
     mouse[0] += (mt[0] - mouse[0]) * Math.min(1, dt * 3); mouse[1] += (mt[1] - mouse[1]) * Math.min(1, dt * 3);
-    var r = w.r, vis = smooth(H, H * 0.2, r.top) * smooth(-H * 0.02, H * 0.8, r.bottom);
     draw(a, b, mix, vis, T, land ? T - landAt : 0);
   });
 

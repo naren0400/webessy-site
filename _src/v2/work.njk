@@ -1,7 +1,7 @@
 ---
 layout: layouts/v2.njk
 title: "Work · Webessy Studios"
-description: "[TODO: meta description for Work, written in P8]"
+description: "Yauvana Estate, a concept website for premium plotted land in Malnad: renders, a 3D model and a scroll sequence that show what the land becomes."
 css: ["/assets/css/work.css"]
 js: ["/assets/js/work.js"]
 ---
@@ -34,10 +34,12 @@ js: ["/assets/js/work.js"]
     </div>
   </div>
   <div class="wrap">
+    {# The one picture with no loading="lazy": it is on screen the moment the page opens (390px: top 596 of 844; on
+       computers it sits just under the fold), so it is the page's biggest paint and should load first. #}
     <figure class="wk-still frame">
       <img class="pic" src="{{ img }}hero-1440.webp"
            srcset="{{ img }}hero-720.webp 720w, {{ img }}hero-1080.webp 1080w, {{ img }}hero-1440.webp 1440w"
-           sizes="calc(100vw - 2 * clamp(16px, 4.4vw, 72px))" width="1440" height="810" decoding="async"
+           sizes="calc(100vw - 2 * clamp(16px, 4.4vw, 72px))" width="1440" height="810" decoding="async" fetchpriority="high"
            alt="The Yauvana Estate website on a desktop: its home page, with misty Malnad hills behind the headline “Breathe young.”">
     </figure>
   </div>

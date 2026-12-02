@@ -30,9 +30,13 @@
 .stage { position: relative; }
 .stage__pin, .stage__hud { display: none; }
 .stage.is-live .stage__pin {
-  display: block; position: sticky; top: 0; height: 100vh; height: 100lvh; margin-bottom: -100vh; margin-bottom: -100lvh;
+  display: block; position: sticky; top: 0; height: 100vh; height: 100lvh;
   overflow: hidden; pointer-events: none;
 }
+/* The chapters start where the scene starts, so they are pulled up by the scene's height. The pull is on the chapters, not
+   a negative margin under the scene: a sticky box may only travel as far as its margin box allows, and that negative
+   margin let the scene (and its counter) hang a whole screen below the stage, over "How it works". */
+.stage.is-live .stage__chs { margin-top: -100vh; margin-top: -100lvh; }
 .stage__gl { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; }
 .stage.no-gl .stage__gl { display: none; }
 .stage__scrim { position: absolute; inset: 0; }
@@ -88,6 +92,9 @@
   opacity: 1; transform: none;
   transition: opacity .8s calc(.1s + var(--k, 0) * 70ms), transform 1.1s var(--ease) calc(.1s + var(--k, 0) * 70ms);
 }
+/* a chapter that keyboard focus has just brought forward (services.js adds .is-kbd for a moment) shows its words at once,
+   so the focus ring is never sitting on something that is still invisible */
+.is-pinned.is-kbd .chp.is-on .chp__text > * { transition: opacity .15s, transform .25s var(--ease); }
 .chp__text > :nth-child(2) { --k: 1; } .chp__text > :nth-child(3) { --k: 2; } .chp__text > :nth-child(4) { --k: 3; }
 .chp__text > :nth-child(5) { --k: 4; } .chp__text > :nth-child(6) { --k: 5; } .chp__text > :nth-child(7) { --k: 6; }
 .is-pinned .chp__motif { opacity: 0; transition: opacity .4s; }

@@ -41,6 +41,9 @@
 .doc__body strong { font-weight: 650; }
 .doc__body a { color: var(--cobalt-lite); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; overflow-wrap: anywhere; }
 @media (hover: hover) { .doc__body a:hover { color: var(--cloud); } }
+/* On a touch screen a link inside a sentence still gets a 44px-tall tap area: padding on an inline link grows the area
+   you can hit, not the line (19px of text + 2 × 13px). */
+@media (pointer: coarse) { .doc__body a { padding-block: 13px; } }
 .doc__body .odo { font-weight: 600; }
 
 @media (max-width: 899px) {

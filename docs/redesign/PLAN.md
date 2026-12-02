@@ -3,7 +3,7 @@
 The real build. No more prototypes. One phase per Claude Code session.
 Claude: read this file first, then only the files the current phase lists. Tick boxes as you finish them.
 
-**Current phase: P8** (Claude updates this line at the end of each phase.)
+**Current phase: P9** (Claude updates this line at the end of each phase.)
 
 ---------------------------------------------------------------------------------------------------
 ## P0 · Setup (Naren does this once, about 10 minutes, no Claude needed)
@@ -121,12 +121,12 @@ Read: CONTENT "Work", "Contact", "404"; old `WEBSITE-CONTENT.md` (Work section o
 
 ## P8 · Quality pass (Sonnet)
 **Prompt:** `Phase P8. Read docs/redesign/PLAN.md (P8). Check every v2 page against the list and fix what fails.`
-- [ ] Every text/background pair AA (work the numbers out). Focus visible everywhere.
-- [ ] 360, 390, 430, 1440: no sideways scroll, no text under 14px on phones, taps 44px.
-- [ ] Reduced motion on every page. No JavaScript: content still readable.
-- [ ] Per page JS under 150 KB, CSS under 60 KB (hero frames excluded). Images have width, height, alt, lazy.
-- [ ] Titles, meta descriptions, OG image, canonical on every page. No "small businesses" anywhere.
-- [ ] List every remaining `[CONFIRM]` and `[TODO]` for Naren.
+- [x] Every text/background pair AA (work the numbers out). Focus visible everywhere. (Measured from real screenshots, glyph by glyph, on all 9 pages at 390 and 1440, in motion, in reduced motion and with no script: nothing fails. Tab walk on a computer: a ring on every stop on all 9 pages. Fixed on the way: Services "How it works" sat on the pinned scene, which hung a whole screen below the stage (the "01 / 05" counter showed over the steps; in reduced motion bright contour lines ran through the text, down to 1.8:1) — the scene now ends with the stage (`services.css`, margin moved from the scene to the chapters) and the still picture fades out like the moving one (`services.js`); a chapter link that gets keyboard focus now shows its words in about 0.15s, not after the slow reveal.)
+- [x] 360, 390, 430, 1440: no sideways scroll, no text under 14px on phones, taps 44px. (Also the phone menu open at 360, 390, 430: taps, contrast, Esc. Only failure: links inside sentences on Privacy and Terms were 19px tall; on touch screens they now get a 44px tap area (`doc.css`). Console clean everywhere.)
+- [x] Reduced motion on every page. No JavaScript: content still readable. (Reduced motion: no looping animation on any page, no hidden words. No script: every page readable and passing contrast; the Contact form still posts. The only "hidden" words are the closed phone menu and decorative glint copies.)
+- [x] Per page JS under 150 KB, CSS under 60 KB (hero frames excluded). Images have width, height, alt, lazy. (Largest: Home CSS 54.5 KB, JS 105.5 KB; Services 49.9 / 77.1; Pricing 50.5 / 64.0; the rest less. Every picture has width, height and alt and is lazy, except the first Work picture, which is on screen when the page opens: it loads first (`fetchpriority="high"`).)
+- [x] Titles, meta descriptions, OG image, canonical on every page. No "small businesses" anywhere. (The six `[TODO]` descriptions are written: Home, Services, Pricing, Work, About, Contact, 128–158 characters, no "small businesses", no Bengaluru. Privacy and Terms had theirs. 404 has none on purpose (no index, no preview). Every page has its own title and canonical; link preview is a new card, `assets/img/og-image.jpg` (1200×630: the logo, "Dominate your business game.", the sun over the Earth), moved under `assets/` so it ships with the site; the old card stays only for the old site. Naren to look at it.)
+- [x] List every remaining `[CONFIRM]` and `[TODO]` for Naren. (None left in `_src`, `assets` or `docs/redesign`. Open items for Naren, not copy: approve the new link-preview card; send one real test from the Contact form (all tests so far used a stubbed send); the domain and sitemap/robots are P9.)
 
 ## P9 · Launch (Sonnet)
 **Prompt:** `Phase P9. Read docs/redesign/PLAN.md (P9). Plan first and wait for my go.`
